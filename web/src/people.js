@@ -71,7 +71,7 @@ function sculptHead(geo, L, r = HEAD_R) {
     if (z < 0) z *= 1.1; else z *= 0.9;
     y *= 1.14;
     // mandíbula y barbilla
-    if (y < -0.1) { const k = Math.min(1, (-0.1 - y) / 0.9); x *= 1 - 0.3 * k * k * (L.width > 1.05 ? 0.8 : 1); if (z > 0) z *= 1 - 0.12 * k; }
+    if (y < -0.1) { const k = Math.min(1, (-0.1 - y) / 0.9); x *= 1 - 0.4 * k * k * (L.width > 1.05 ? 0.8 : 1); if (z > 0) z *= 1 - 0.12 * k; }
     z += 0.07 * g(x, y, 0, -0.98, 0.22, 0.12) * front;                        // barbilla
     z += 0.07 * g(x, y, 0, 0.36, 0.5, 0.07) * front;                          // arco de las cejas
     for (const s of [-1, 1]) {
@@ -221,7 +221,7 @@ function hairTexture(L) {
 // Casco de pelo (cubre el cuero cabelludo; línea del pelo según el estilo)
 function hairCapGeo(style) {
   const r = HEAD_R, g = new THREE.SphereGeometry(r, 64, 40), p = g.attributes.position, d = new THREE.Vector3();
-  const out = { short: 1.09, messy: 1.09, long: 1.07, verylong: 1.08, medium: 1.13, bald: 1.018 }[style];
+  const out = { short: 1.1, messy: 1.11, long: 1.07, verylong: 1.08, medium: 1.13, bald: 1.018 }[style];
   function line(az) {
     const a = Math.abs(az);
     if (style === "short") return a < 1.2 ? 0.5 - 0.04 * Math.sin(az * 9) : a < 2.0 ? 0.18 - (a - 1.2) * 0.4 : -0.3;
@@ -236,7 +236,14 @@ function hairCapGeo(style) {
     const az = Math.atan2(d.x, d.z);
     // calvo: solo una corona de pelo en los lados y la nuca
     const k = style === "bald" ? clamp((Math.abs(az) - 1.05) / 0.15, 0, 1) * clamp((0.3 - d.y) / 0.06, 0, 1) * clamp((d.y + 0.42) / 0.06, 0, 1) : clamp((d.y - line(az)) / 0.05 + 0.5, 0, 1);
-    const R = r * (0.92 + (out - 0.92) * k) * (d.y > 0.3 ? 1 + 0.05 * (d.y - 0.3) : 1);
+    let R = r * (0.92 + (out - 0.92) * k) * (d.y > 0.3 ? 1 + 0.05 * (d.y - 0.3) : 1);
+    if (style === "short" || style === "messy") {
+      // pelo corto esculpido (estilo PS2): mechones en relieve y volumen arriba/delante
+      const el = Math.asin(clamp(d.y, -1, 1));
+      const clump = Math.sin(az * 7 + Math.sin(el * 5) * 1.5) * Math.sin(el * 9 + az * 2) * (style === "messy" ? 0.05 : 0.03);
+      const tuft = Math.max(0, d.y - 0.35) * Math.max(0, d.z + 0.2) * (style === "messy" ? 0.22 : 0.16);
+      R *= 1 + k * (clump + tuft + 0.02);
+    }
     p.setXYZ(i, d.x * R, d.y * R * 1.12, d.z * R * (d.z < 0 ? 1.08 : 0.94));
   }
   g.computeVertexNormals(); return g;
@@ -310,13 +317,10 @@ function hairCards(style, L) {
     for (let i = 0; i < 40; i++) { const sd = R() < 0.5 ? -1 : 1, az = sd * (1.15 + R() * 1.9), el = -0.15 + R() * 0.38; card(az, el, 0.025 + R() * 0.015, 0.035, "back"); }
     for (let i = 0; i < 5; i++) card(-0.9 + i * 0.05, 0.55 + i * 0.07, 0.06, 0.01, "comb");  // cuatro pelos peinados de lado
   } else if (style === "short") {
-    for (let i = 0; i < 90; i++) { const az = (R() - 0.5) * 2.4, el = 0.6 + R() * 0.75; card(az, el, 0.055 + R() * 0.03, 0.04, "up", 0, 0.25); }
-    // nuca y coronilla: mechones cortos que bajan pegados (antes era un casco liso)
-    for (let i = 0; i < 70; i++) { const az = Math.PI + (R() - 0.5) * 3.6, el = 0.75 + R() * 0.6; card(az, el, 0.07 + R() * 0.04, 0.045, "fall", 0.0008); }
+    // el volumen lo da el casco esculpido; solo unas puntas sueltas en el tupé
+    for (let i = 0; i < 26; i++) { const az = (R() - 0.5) * 1.6, el = 0.75 + R() * 0.4; card(az, el, 0.035 + R() * 0.02, 0.03, "up", 0, 0.2); }
   } else {
-    for (let i = 0; i < 45; i++) { const az = (R() - 0.5) * Math.PI * 1.5, el = 0.6 + R() * 0.8; card(az, el, 0.04 + R() * 0.02, 0.05, "up", 0, (R() - 0.5) * 0.6); }
-    for (let i = 0; i < 60; i++) { const az = Math.PI + (R() - 0.5) * 3.4, el = 0.7 + R() * 0.65; card(az, el, 0.06 + R() * 0.04, 0.05, "fall", 0.002); }
-    for (let i = 0; i < 18; i++) { const az = (R() - 0.5) * 1.3; card(az, 0.72 + R() * 0.12, 0.05 + R() * 0.02, 0.04, "fringe"); }
+    for (let i = 0; i < 30; i++) { const az = (R() - 0.5) * Math.PI * 1.2, el = 0.7 + R() * 0.6; card(az, el, 0.035 + R() * 0.02, 0.04, "up", 0, (R() - 0.5) * 0.6); }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
@@ -340,7 +344,7 @@ function glassesGroup(kind) {
     else { const o = shape(lw + t * 2, lh + t * 2, 0.008); o.holes.push(shape(lw, lh, 0.006)); ring = new THREE.ExtrudeGeometry(o, { depth: 0.005, bevelEnabled: false, curveSegments: 6 }); }
     const m = mesh(ring, frameMat, V(s * (small ? 0.033 : 0.04), small ? -0.006 : 0, 0), grp, { shadow: false }); m.rotation.y = s * -0.14;
     const lens = mesh(round ? new THREE.CircleGeometry(lw / 2, 24) : new THREE.PlaneGeometry(lw, lh), lensMat, V(s * (small ? 0.033 : 0.04), small ? -0.006 : 0, 0.002), grp, { shadow: false }); lens.rotation.y = s * -0.14;
-    const arm = mesh(new THREE.BoxGeometry(0.004, 0.005, 0.115), frameMat, V(s * (small ? 0.056 : 0.067), small ? -0.004 : 0.006, -0.058), grp, { shadow: false }); arm.rotation.y = s * 0.1; arm.visible = !small;   // en las gafitas de Joan las patillas atravesaban la cara
+    const arm = mesh(new THREE.BoxGeometry(0.004, 0.005, 0.115), frameMat, V(s * (small ? 0.056 : 0.067), small ? -0.004 : 0.006, -0.058), grp, { shadow: false }); arm.rotation.y = s * 0.1; arm.visible = !round;   // en las gafitas de Joan las patillas atravesaban la cara
   }
   mesh(new THREE.BoxGeometry(small ? 0.012 : 0.022, small ? 0.003 : 0.005, 0.005), frameMat, V(0, small ? -0.004 : 0.009, 0.002), grp, { shadow: false });
   return grp;
@@ -508,9 +512,9 @@ function makeHand(skin, s) {
     const f = new THREE.Group(); f.position.set(x, -0.088, 0); hand.add(f);
     const len = [0.85, 1, 0.97, 0.8][i];
     mesh(fg, skin, V(0, -0.03 * len, 0), f).scale.y = len;
-    f.rotation.x = -0.35 - i * 0.05; f.rotation.z = (i - 1.5) * 0.05;
+    f.rotation.x = -0.8 - i * 0.12; f.rotation.z = (i - 1.5) * 0.025;   // mano relajada, dedos algo cerrados
   });
-  const th = mesh(capsuleGeo(0.01, 0.06, 8), skin, V(s * -0.038, -0.045, 0.012), hand); th.rotation.set(0.4, 0, s * 0.7);
+  const th = mesh(capsuleGeo(0.01, 0.06, 8), skin, V(s * -0.038, -0.045, 0.012), hand); th.rotation.set(0.7, 0, s * 0.45);
   return hand;
 }
 
