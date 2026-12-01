@@ -39,6 +39,8 @@ func setup(p_main: Node) -> void:
 	env = we.environment
 	GameState.quality_changed.connect(_apply_env_quality)
 	_apply_env_quality()
+	if GameState.ps2_style and dust_color().a > 0.0:
+		_add_dust(dust_color())
 	ui.attach(runner)
 	runner.fx_requested.connect(_on_fx)
 	ui.line_shown.connect(_on_line)
@@ -148,6 +150,43 @@ func _apply_ps2_lighting(on: bool) -> void:
 		for i in mini(P.shadows, lamps.size()):
 			lamps[i].shadow_enabled = true
 			lamps[i].shadow_blur = 2.0
+
+
+## Motas de polvo flotando delante de la cámara (muy de PS2). Alfa 0 = sin polvo
+func dust_color() -> Color: return Color(1.0, 0.85, 0.65, 0.5)
+
+
+func _add_dust(col: Color) -> void:
+	var p := CPUParticles3D.new()
+	p.name = "Dust"
+	p.amount = 70
+	p.lifetime = 9.0
+	p.preprocess = 9.0
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(3.0, 1.6, 2.5)
+	p.position = Vector3(0, 0, -3.2)
+	p.local_coords = false
+	p.direction = Vector3(0.3, 1, 0)
+	p.spread = 180.0
+	p.gravity = Vector3(0, -0.01, 0)
+	p.initial_velocity_min = 0.02
+	p.initial_velocity_max = 0.08
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.4
+	var q := QuadMesh.new()
+	q.size = Vector2(0.018, 0.018)
+	p.mesh = q
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 0))
+	g.add_point(0.3, Color(1, 1, 1, 1))
+	g.add_point(0.75, Color(1, 1, 1, 1))
+	g.set_color(g.get_point_count() - 1, Color(1, 1, 1, 0))
+	p.color_ramp = g
+	var m := Shadows.additive(col, null, true)
+	m.vertex_color_use_as_albedo = true
+	p.material_override = m
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cam.add_child(p)
 
 
 ## Cuánto halo PS2 lleva la escena (el viaje ya es muy luminoso)

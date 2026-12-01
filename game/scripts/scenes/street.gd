@@ -68,7 +68,7 @@ func make_lights(holder: Node3D, level: String) -> void:
 
 
 func detail_floor() -> String: return "asphalt_02"
-func detail_wet() -> float: return 0.55 if GameState.high_quality else 0.3
+func detail_wet() -> float: return 0.35 if GameState.high_quality else 0.2
 
 
 func build() -> void:
@@ -477,6 +477,9 @@ func _process(dt: float) -> void:
 		adri.head.rotation.x += (0.6 - adri.head.rotation.x) * minf(1.0, dt * 4.0)
 	# Árboles, farolas y postes que tapan a Adri
 	fx.update(dt, cam.position, p)
+	# Cámara (mientras Adri se acerca a hablar, el plano le sigue en vez de quedarse donde empezó la frase)
+	if meet and not auto.is_empty() and talker != "" and talker != "narrador":
+		shot = _two_shot(meet, talker)
 	# Cámara
 	K.target = shot if not shot.is_empty() else _follow()
 	var vp := get_viewport()

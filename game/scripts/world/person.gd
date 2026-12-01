@@ -208,6 +208,18 @@ func _process(dt: float) -> void:
 	if walk < 0.01:
 		torso.rotation.z = sin(_t * 0.9 + id.length()) * 0.015
 	neck.scale.y = 1.0 + sin(_t * 2.0 + id.length()) * 0.01
+	# vida en reposo: cambio de peso lento, hombros que acompañan y cabeza que asiente al hablar
+	var idle := 1.0 - walk
+	var ph := _t * 0.55 + id.length() * 1.7
+	if idle > 0.01 and pose.get("hipsY", 0.0) > 0.8:
+		hips.rotation.z = sin(ph) * 0.025 * idle
+		torso.rotation.z += -sin(ph) * 0.02 * idle
+		if not holding and not busy:
+			for i in 2:
+				shoulders[i].rotation.z += (side(i) * (0.06 + sin(ph + i) * 0.015) - shoulders[i].rotation.z) * minf(1.0, get_process_delta_time() * 1.5) * idle
+	if talking and head:
+		head.rotation.x += sin(_t * 5.3 + id.length()) * 0.012
+		head.rotation.z = sin(_t * 1.9) * 0.03
 	# cara: parpadeo y boca
 	_blink_t -= dt
 	var blink := false
