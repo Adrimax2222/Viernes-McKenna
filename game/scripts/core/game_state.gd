@@ -15,9 +15,30 @@ var flags := {}
 var items: Array = []
 var distort_enabled := true
 
+## Calidad gráfica: alta = niebla volumétrica, sombras de farolas, SSAO...
+## Se guarda en user://ajustes.cfg
+signal quality_changed
+const SETTINGS_PATH := "user://ajustes.cfg"
+var high_quality := true
+
 
 func _ready() -> void:
 	reset()
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		high_quality = bool(cfg.get_value("graficos", "alta", true))
+	for a in OS.get_cmdline_user_args():
+		if a == "--baja":
+			high_quality = false
+
+
+func set_high_quality(on: bool) -> void:
+	high_quality = on
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("graficos", "alta", on)
+	cfg.save(SETTINGS_PATH)
+	quality_changed.emit()
 
 
 func reset() -> void:

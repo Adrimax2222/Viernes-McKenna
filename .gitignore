@@ -6,3 +6,6 @@ export/
 .DS_Store
 Thumbs.db
 __pycache__/
+# Texturas que Godot extrae de los .glb al importar (se regeneran solas)
+game/assets/models/**/*_[0-9]*.png
+game/assets/models/**/*_[0-9]*.png.import

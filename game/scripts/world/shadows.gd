@@ -82,6 +82,7 @@ static func add_lights(parent: Node3D, lights: Array, scale := 1.0) -> Array:
 				o.light_energy = float(L.intensity) * 1.6 * scale
 				o.omni_range = float(L.range) if float(L.range) > 0.0 else 12.0
 				o.omni_attenuation = 1.4
+				o.light_volumetric_fog_energy = 0.35   # halo suave en la niebla volumétrica
 				o.position = Vector3(L.pos[0], L.pos[1], L.pos[2])
 				parent.add_child(o); out.append(o)
 			"dir":

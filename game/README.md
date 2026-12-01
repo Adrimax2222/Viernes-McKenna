@@ -16,6 +16,15 @@ Este es el proyecto real del juego. Contiene toda la demo de la versión web (v0
 3. La primera vez tarda un poco: Godot importa los modelos, los sonidos y las texturas.
 4. Pulsa **F5** (o el botón ▶) para jugar.
 
+## Gráficos
+
+En el menú de pausa (Esc) está **Gráficos: altos / bajos**. Se guarda para la próxima vez.
+
+- **Altos**: niebla volumétrica en la calle, farolas con luz y sombras reales, oclusión ambiental (SSAO) y antialiasing MSAA. En un portátil con gráfica integrada AMD va a unos 85 fps.
+- **Bajos**: sin todo eso, con los conos de luz falsos de la versión web. Unos 125 fps en el mismo PC.
+
+También se puede arrancar en bajos con `godot --path . -- --baja`.
+
 ## Controles
 
 | Acción | Teclado | Mando |
@@ -45,13 +54,14 @@ scripts/
     explorer.gd          Control del jugador: movimiento, colisiones, objetos, marcador
     smooth_cam.gd        Cámara con suavizado
     shadows.gd           Materiales compartidos (sombras, brillos) y luces de los niveles
+    street_fx.gd         Calle: árboles 3D con viento, farolas reales, niebla volumétrica y lo que se vuelve translúcido si tapa a Adri
   scenes/
     base_scene.gd        Base de las escenas 3D (cámara, entorno, post-proceso, diálogo)
     ente_trip.gd         Escena 1: túnel, hiperespacio y el Ente
     salon.gd             Escena 2: el salón (jugable)
     street.gd            Escenas 3 y 5: la calle (jugable) y el epílogo
     bakery.gd            Escena 4: la panadería Valero
-shaders/                 Fondo del viaje, piel de obsidiana, ojos, plumas, halo, nubes, luna, post-proceso
+shaders/                 Hojas de los árboles, fondo del viaje, piel de obsidiana, ojos, plumas, halo, nubes, luna, post-proceso
 data/
   dialogue/*.json        Los guiones (aquí se cambian los textos)
   characters.json        Nombres y colores de cada personaje

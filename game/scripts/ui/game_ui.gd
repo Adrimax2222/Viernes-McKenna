@@ -279,10 +279,10 @@ func _build_pause() -> void:
 	pause_panel = PanelContainer.new()
 	pause_panel.add_theme_stylebox_override("panel", _panel(Color(0.04, 0.03, 0.06, 0.95), C_GOLD, 6))
 	pause_panel.set_anchors_preset(Control.PRESET_CENTER)
-	pause_panel.position = Vector2(-200, -190); pause_panel.custom_minimum_size = Vector2(400, 380)
+	pause_panel.position = Vector2(-200, -215); pause_panel.custom_minimum_size = Vector2(400, 430)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12)
 	v.add_child(_label("PAUSA", 44, C_GOLD, display_font))
-	for pair in [["Continuar", "resume"], ["Velocidad del texto", "speed"], ["Avance automático: no", "auto"], ["Historial (H)", "log"], ["Reiniciar la demo", "restart"], ["Menú principal", "title"], ["Salir del juego", "quit"]]:
+	for pair in [["Continuar", "resume"], ["Velocidad del texto", "speed"], ["Avance automático: no", "auto"], ["Gráficos: " + ("altos" if GameState.high_quality else "bajos"), "quality"], ["Historial (H)", "log"], ["Reiniciar la demo", "restart"], ["Menú principal", "title"], ["Salir del juego", "quit"]]:
 		var b := Button.new(); b.text = pair[0]; b.name = pair[1]
 		b.add_theme_font_override("font", display_font); b.add_theme_font_size_override("font_size", 22)
 		b.pressed.connect(_on_pause_button.bind(pair[1], b))
@@ -701,6 +701,9 @@ func _on_pause_button(id: String, b: Button) -> void:
 		"auto":
 			auto_mode = not auto_mode
 			b.text = "Avance automático: %s" % ("sí" if auto_mode else "no")
+		"quality":
+			GameState.set_high_quality(not GameState.high_quality)
+			b.text = "Gráficos: %s" % ("altos" if GameState.high_quality else "bajos")
 		"log":
 			toggle_pause(); _toggle_log()
 		"restart":

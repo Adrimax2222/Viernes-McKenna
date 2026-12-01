@@ -36,11 +36,28 @@ func setup(p_main: Node) -> void:
 	env.fog_enabled = true
 	we.environment = env
 	add_child(we)
+	GameState.quality_changed.connect(_apply_env_quality)
+	_apply_env_quality()
 	ui.attach(runner)
 	runner.fx_requested.connect(_on_fx)
 	ui.line_shown.connect(_on_line)
 	ui.dialogue_finished.connect(_on_finished)
 	build()
+
+
+## Oclusión ambiental en pantalla y antialiasing (solo en calidad alta)
+func _apply_env_quality() -> void:
+	var hq := GameState.high_quality
+	env.ssao_enabled = hq and uses_ssao()
+	env.ssao_radius = 0.8
+	env.ssao_intensity = 1.6
+	env.ssao_power = 1.4
+	get_viewport().msaa_3d = Viewport.MSAA_2X if hq else Viewport.MSAA_DISABLED
+	get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if not hq else Viewport.SCREEN_SPACE_AA_DISABLED
+
+
+## Las escenas abstractas (el viaje) no quieren SSAO
+func uses_ssao() -> bool: return true
 
 
 ## Fondo y niebla lineal (como THREE.Fog)

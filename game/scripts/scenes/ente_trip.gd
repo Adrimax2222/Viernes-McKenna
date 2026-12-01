@@ -49,6 +49,9 @@ var mats := {}
 var _flow := 0.0
 
 
+func uses_ssao() -> bool: return false
+
+
 func build() -> void:
 	# Fondo: shader a pantalla completa en una capa de lienzo bajo el 3D
 	var layer := CanvasLayer.new()

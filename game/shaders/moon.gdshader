@@ -34,5 +34,6 @@ void fragment() {
 		e = mix(e, vec3(0.0), smoothstep(0.14, 0.11, r));
 		c = e * inside + vec3(0.8, 0.4, 1.0) * exp(-r * 2.0) * 0.6;
 	}
-	ALBEDO = c;
+	// que el halo llegue a cero antes del borde del cuadrado
+	ALBEDO = c * smoothstep(1.0, 0.7, r);
 }

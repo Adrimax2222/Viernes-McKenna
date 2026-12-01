@@ -41,7 +41,7 @@ var cat: Node3D
 var cat_state := "sit"
 var cat_t := 0.0
 var cat_parts := {}
-var trees := []   # [{x, z, meshes, o}]
+var fx: StreetFX   # árboles 3D, farolas reales y lo que se disuelve si tapa a Adri
 var fog_col := Color("#0b0c18")
 
 
@@ -66,7 +66,9 @@ func build() -> void:
 	fill.light_color = Color("#ffe0c0"); fill.light_energy = 1.1; fill.omni_range = 9.0
 	cam.add_child(fill)
 	_build_moon()
-	_collect_trees(st)
+	fx = StreetFX.new()
+	add_child(fx)
+	fx.setup(st, env, lvl.get("trees", []))
 
 	# Reparto
 	if epilogue:
@@ -182,29 +184,6 @@ func _build_moon() -> void:
 	moon.scale = Vector3(30, 30, 1)
 	moon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(moon)
-
-
-## Copas de los árboles: se vuelven translúcidas si tapan a Adri
-func _collect_trees(root: Node) -> void:
-	var list: Array = lvl.get("trees", [])
-	for tr in list:
-		trees.append({"x": float(tr[0]), "z": float(tr[1]), "meshes": [], "o": 1.0})
-	if trees.is_empty():
-		return
-	for n in root.find_children("*", "MeshInstance3D", true, false):
-		var mi := n as MeshInstance3D
-		var c := mi.global_transform * mi.get_aabb().get_center()
-		if c.y < 1.6:
-			continue
-		for tr in trees:
-			if Vector2(c.x - tr.x, c.z - tr.z).length() < 1.4:
-				for s in mi.mesh.get_surface_count():
-					var m := mi.get_active_material(s)
-					if m is StandardMaterial3D:
-						var m2: StandardMaterial3D = m.duplicate()
-						mi.set_surface_override_material(s, m2)
-						tr.meshes.append(m2)
-				break
 
 
 func _build_bag() -> void:
@@ -594,20 +573,8 @@ func _process(dt: float) -> void:
 		joan.rotation.y = -PI / 2 - 0.35 + sin(t * 0.3) * 0.12
 	if look_down:
 		adri.head.rotation.x += (0.6 - adri.head.rotation.x) * minf(1.0, dt * 4.0)
-	# Árboles que tapan a Adri
-	var cx := cam.position.x
-	var cz := cam.position.z
-	var ax := p.x - cx
-	var az := p.z - cz
-	var l2 := maxf(ax * ax + az * az, 0.0001)
-	for tr in trees:
-		var u := clampf(((tr.x - cx) * ax + (tr.z - cz) * az) / l2, 0.0, 1.0)
-		var dd := Vector2(cx + ax * u - tr.x, cz + az * u - tr.z).length()
-		var want := 0.22 if (dd < 0.9 and u > 0.05 and u < 0.97) else 1.0
-		tr.o += (want - tr.o) * minf(1.0, dt * 6.0)
-		for m in tr.meshes:
-			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if tr.o < 0.97 else BaseMaterial3D.TRANSPARENCY_DISABLED
-			m.albedo_color.a = tr.o
+	# Árboles, farolas y postes que tapan a Adri
+	fx.update(dt, cam.position, p)
 	# Cámara
 	K.target = shot if not shot.is_empty() else _follow()
 	var vp := get_viewport()
