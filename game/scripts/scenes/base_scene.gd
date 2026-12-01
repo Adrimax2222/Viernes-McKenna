@@ -89,6 +89,59 @@ func _apply_env_quality() -> void:
 	env.ssao_power = 1.4
 	get_viewport().msaa_3d = Viewport.MSAA_2X if hq else Viewport.MSAA_DISABLED
 	get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if not hq else Viewport.SCREEN_SPACE_AA_DISABLED
+	# Estilo PS2: más halo (glow) y sangrado de luz que el ajuste de la escena
+	if not env.has_meta("glow0"):
+		env.set_meta("glow0", [env.glow_enabled, env.glow_intensity, env.glow_bloom, env.glow_hdr_threshold])
+	var g0: Array = env.get_meta("glow0")
+	if GameState.ps2_style:
+		env.glow_enabled = true
+		env.glow_intensity = maxf(g0[1], 0.85)
+		env.glow_bloom = maxf(g0[2], 0.12)
+		env.glow_hdr_threshold = minf(g0[3], 0.8)
+	else:
+		env.glow_enabled = g0[0]; env.glow_intensity = g0[1]; env.glow_bloom = g0[2]; env.glow_hdr_threshold = g0[3]
+	_apply_ps2_lighting(GameState.ps2_style)
+	# reflejos en el suelo mojado (solo calidad alta)
+	env.ssr_enabled = hq and GameState.ps2_style and detail_wet() > 0.0
+	env.ssr_max_steps = 40
+	env.ssr_fade_in = 0.2
+	env.ssr_fade_out = 1.5
+
+
+## Iluminación "de PS2": menos luz ambiente plana y más contraste entre las
+## lámparas y los rincones (como la luz precalculada de aquellos juegos).
+## Guarda los valores originales para poder volver atrás desde el menú.
+func ps2_lighting_params() -> Dictionary:
+	return {"ambient": 0.55, "lamps": 1.3, "fill": 0.55, "shadows": 2, "exposure": 1.0}
+
+
+func _apply_ps2_lighting(on: bool) -> void:
+	var P := ps2_lighting_params()
+	if not env.has_meta("amb0"):
+		env.set_meta("amb0", [env.ambient_light_energy, env.tonemap_mode, env.tonemap_exposure])
+	var a0: Array = env.get_meta("amb0")
+	env.ambient_light_energy = a0[0] * (P.ambient if on else 1.0)
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES if on else a0[1]
+	env.tonemap_exposure = a0[2] * (P.exposure if on else 1.0)
+	var lamps: Array[Light3D] = []
+	for holder in [get_node_or_null("Lights"), cam]:
+		if holder == null:
+			continue
+		for l in holder.get_children():
+			if l is Light3D and not l is DirectionalLight3D:
+				if not l.has_meta("e0"):
+					l.set_meta("e0", [l.light_energy, l.shadow_enabled])
+				var e0: Array = l.get_meta("e0")
+				var k: float = (P.fill if holder == cam else P.lamps) if on else 1.0
+				l.light_energy = e0[0] * k
+				l.shadow_enabled = e0[1]
+				if holder != cam:
+					lamps.append(l)
+	if on and GameState.high_quality:
+		lamps.sort_custom(func(x, y): return x.light_energy > y.light_energy)
+		for i in mini(P.shadows, lamps.size()):
+			lamps[i].shadow_enabled = true
+			lamps[i].shadow_blur = 2.0
 
 
 ## Las escenas abstractas (el viaje) no quieren SSAO
@@ -147,7 +200,14 @@ func add_model(path: String) -> Node3D:
 		n.name = "Set"
 		add_child(n)
 	Shadows.fix_imported(n)
+	if GameState.ps2_style:
+		SetDetail.apply(n, detail_floor(), detail_wet())
 	return n
+
+
+## Detalle fotográfico del suelo (estilo PS2) y cuánto brilla mojado
+func detail_floor() -> String: return "concrete_floor_worn_001"
+func detail_wet() -> float: return 0.0
 
 
 ## Luces: las del nodo "Lights" de la escena (o, si no hay, las del JSON del nivel)

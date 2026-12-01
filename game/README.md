@@ -139,10 +139,31 @@ godot --path . -- --autoplay            # avanza sola toda la demo
 godot --path . -- --autoplay --shots=/ruta/carpeta   # y guarda una captura cada 2,5 s
 ```
 
+Con `--shots`, además, se guarda la primera frase de cada personaje que habla (`habla_<zona>_<personaje>_1.png`), útil para comparar caras y retratos.
+
 En el editor, esto se pone en **Proyecto > Ajustes > Depuración > Argumentos de línea de comandos**.
+
+## Personajes y retratos
+
+Los modelos 3D de los personajes se generan con el código de la versión web (`web/src/people.js`: proporciones, pelo, ropa y caras pintadas) y se exportan a Godot con:
+
+```
+node tools/personajes/exportar.mjs              # los 7 personajes
+node tools/personajes/exportar.mjs dalmau joan  # solo algunos
+```
+
+Esto escribe `assets/models/characters/<id>.glb` y las caras `assets/faces/<id>_<expresión>_<boca><parpadeo>.jpg`. Necesita Node, Chrome o Edge e internet (descarga three.js r128). Después, al abrir Godot, se reimportan solos.
+
+Para ver a todos juntos y comparar: `godot --path . res://tools/pasarela_personajes.tscn -- --out=C:/carpeta` guarda una foto de grupo y primeros planos de cada uno (o `tools/personajes/probar.sh carpeta`, que además fuerza la reimportación).
+
+Los retratos de diálogo son `assets/portraits/<id>_neutral.webp` (o .png), de 768x768 con fondo transparente. Para preparar uno a partir de una ilustración con fondo blanco:
+
+```
+godot --headless --path . -s res://tools/preparar_retrato.gd -- C:/ruta/ilustracion.png dalmau
+```
 
 ## Ideas para seguir
 
 - Los modelos están exportados desde la versión web. Se pueden ir sustituyendo por modelos hechos en Blender **con los mismos nombres de articulaciones** (hips, torso, neck, head, thigh_R/L, knee_R/L, shoulder_R/L, elbow_R/L, hand_R/L), y todo seguirá funcionando.
-- Dalmau, Joan y Valero todavía usan siluetas como retrato. Cuando el equipo tenga sus ilustraciones, basta con dejarlas en `assets/portraits/<id>_neutral.png`.
+- Los retratos de Dalmau, Joan y Valero están generados a partir de su descripción. Si el equipo dibuja los suyos, basta con sustituir `assets/portraits/<id>_neutral.webp`.
 - La versión web sigue siendo la que se comparte para probar. Este proyecto es la base para crecer: más misiones, guardado y menús.

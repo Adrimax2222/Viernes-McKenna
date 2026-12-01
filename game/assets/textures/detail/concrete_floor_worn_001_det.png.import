@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csponuoi5war1"
-path="res://.godot/imported/valero_neutral.png-d5e2933d26c8f8e6740fbc90d1fff2d8.ctex"
+uid="uid://dkfixgkcspdtj"
+path="res://.godot/imported/concrete_floor_worn_001_det.png-df81508a86139fc326e85679a35d17e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/portraits/valero_neutral.png"
-dest_files=["res://.godot/imported/valero_neutral.png-d5e2933d26c8f8e6740fbc90d1fff2d8.ctex"]
+source_file="res://assets/textures/detail/concrete_floor_worn_001_det.png"
+dest_files=["res://.godot/imported/concrete_floor_worn_001_det.png-df81508a86139fc326e85679a35d17e6.ctex"]
 
 [params]
 

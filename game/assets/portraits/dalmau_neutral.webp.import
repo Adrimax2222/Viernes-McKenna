@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7kmu0t3dhy43"
-path="res://.godot/imported/dalmau_neutral.png-58688bd3a1e241c26f9a2305f5b180ae.ctex"
+uid="uid://crgn2ds6dvxgl"
+path="res://.godot/imported/dalmau_neutral.webp-386a7453fb583e1d507a2e458b510d82.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/portraits/dalmau_neutral.png"
-dest_files=["res://.godot/imported/dalmau_neutral.png-58688bd3a1e241c26f9a2305f5b180ae.ctex"]
+source_file="res://assets/portraits/dalmau_neutral.webp"
+dest_files=["res://.godot/imported/dalmau_neutral.webp-386a7453fb583e1d507a2e458b510d82.ctex"]
 
 [params]
 

@@ -20,6 +20,9 @@ var distort_enabled := true
 signal quality_changed
 const SETTINGS_PATH := "user://ajustes.cfg"
 var high_quality := true
+## Estilo PS2 (halo suave, etalonaje, tramado, imagen algo blanda). Se puede
+## quitar en el menú de pausa para comparar, o con --sin-ps2
+var ps2_style := true
 
 
 func _ready() -> void:
@@ -27,9 +30,12 @@ func _ready() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
 		high_quality = bool(cfg.get_value("graficos", "alta", true))
+		ps2_style = bool(cfg.get_value("graficos", "ps2", true))
 	for a in OS.get_cmdline_user_args():
 		if a == "--baja":
 			high_quality = false
+		if a == "--sin-ps2":
+			ps2_style = false
 
 
 func set_high_quality(on: bool) -> void:
@@ -37,6 +43,15 @@ func set_high_quality(on: bool) -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS_PATH)
 	cfg.set_value("graficos", "alta", on)
+	cfg.save(SETTINGS_PATH)
+	quality_changed.emit()
+
+
+func set_ps2_style(on: bool) -> void:
+	ps2_style = on
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("graficos", "ps2", on)
 	cfg.save(SETTINGS_PATH)
 	quality_changed.emit()
 

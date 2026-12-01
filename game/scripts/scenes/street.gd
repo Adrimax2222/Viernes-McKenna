@@ -67,6 +67,10 @@ func make_lights(holder: Node3D, level: String) -> void:
 	moon_l.look_at_from_position(Vector3(-10, 30, -40), Vector3.ZERO)
 
 
+func detail_floor() -> String: return "asphalt_02"
+func detail_wet() -> float: return 0.55 if GameState.high_quality else 0.3
+
+
 func build() -> void:
 	lvl = load_level("street")
 	portal_z = lvl.get("portalZ", 6.1)

@@ -28,6 +28,7 @@ var shots_dir := ""        # pruebas: guarda capturas de pantalla en esta carpet
 var _auto_t := 0.0
 var _shot_t := 0.0
 var _shot_n := 0
+var _talk_shots := {}    # pruebas: capturas de la primera frase de cada personaje
 
 
 func _ready() -> void:
@@ -47,6 +48,8 @@ func _ready() -> void:
 		pr.material = m
 		pl.add_child(pr)
 	post = pr.material
+	GameState.quality_changed.connect(_apply_style)
+	_apply_style()
 	ui = get_node_or_null("UI")
 	if ui == null:
 		ui = GameUI.new()
@@ -73,6 +76,8 @@ func _ready() -> void:
 			autoplay = true
 		elif a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+		elif a.begins_with("--quit-after="):
+			get_tree().create_timer(float(a.substr(13))).timeout.connect(get_tree().quit)
 	if start != "title":
 		GameState.reset()
 	go_to(start)
@@ -110,6 +115,16 @@ func go_to(scene_name: String) -> void:
 		_mission_clear()
 	else:
 		_title()
+
+
+## Estilo PS2: post-proceso y render 3D a algo menos de resolución (imagen
+## blanda como en la consola; de paso, más fps en gráficas integradas)
+func _apply_style() -> void:
+	var on := GameState.ps2_style
+	post.set_shader_parameter("ps2", 1.0 if on else 0.0)
+	var vp := get_viewport()
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = 0.8 if on else 1.0
 
 
 func _set_post(aberr: float, vignette: float, grain: float, warp: float) -> void:
@@ -177,6 +192,11 @@ func _process(dt: float) -> void:
 			ui.name_edit.text = "Kairos"
 			ui._submit_name()
 		else:
+			if shots_dir != "" and ui._speaker in ["adri", "victor", "aleix", "gabriel", "dalmau", "joan", "valero"]:
+				var k := "%s_%s" % [current_name, ui._speaker]
+				if _talk_shots.get(k, 0) < 2:
+					_talk_shots[k] = _talk_shots.get(k, 0) + 1
+					get_viewport().get_texture().get_image().save_png("%s/habla_%s_%d.png" % [shots_dir, k, _talk_shots[k]])
 			ui._line_t = 1.0
 			ui.press()
 			ui.press()
@@ -186,6 +206,16 @@ func _process(dt: float) -> void:
 			_auto_t = -4.0   # deja ver un rato la zona jugable
 			return
 		var ex: Explorer = current.explorer
+		if shots_dir != "":
+			# con capturas: habla antes con todos los personajes de la zona
+			var done: Array = current.get_meta("auto_talked", [])
+			for it in ex.items:
+				if it.get("kind", "") == "talk" and not it.label in done and (not it.has("cond") or it.cond.call()):
+					done.append(it.label)
+					current.set_meta("auto_talked", done)
+					ex.stop()
+					it.use.call()
+					return
 		for it in ex.items:
 			if it.get("kind", "") == "exit":
 				ex.stop()

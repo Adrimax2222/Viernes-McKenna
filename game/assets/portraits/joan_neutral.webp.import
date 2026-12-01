@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://s3g78bno13eg"
-path="res://.godot/imported/joan_neutral.png-19d7816e404887ab0bc340bac02c2f9c.ctex"
+uid="uid://bdyh0om7ejpto"
+path="res://.godot/imported/joan_neutral.webp-e772b21ea020ca36cbe46c3657243bc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/portraits/joan_neutral.png"
-dest_files=["res://.godot/imported/joan_neutral.png-19d7816e404887ab0bc340bac02c2f9c.ctex"]
+source_file="res://assets/portraits/joan_neutral.webp"
+dest_files=["res://.godot/imported/joan_neutral.webp-e772b21ea020ca36cbe46c3657243bc3.ctex"]
 
 [params]
 
