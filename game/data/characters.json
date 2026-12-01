@@ -1,0 +1,11 @@
+{
+  "adri": {"name": "Adri", "color": "#e8c07a", "portrait": true},
+  "victor": {"name": "Víctor", "color": "#d9634a", "portrait": true},
+  "aleix": {"name": "Aleix", "color": "#5aa37c", "portrait": true},
+  "gabriel": {"name": "Gabriel", "color": "#5b7fd1", "portrait": true},
+  "ente": {"name": "???", "color": "#c9a2ff", "portrait": false},
+  "narrador": {"name": "", "color": "#ffffff", "portrait": false},
+  "dalmau": {"name": "Dalmau", "color": "#f0a43a", "portrait": true},
+  "joan": {"name": "Joan Botella", "color": "#6fb6e8", "portrait": true},
+  "valero": {"name": "Sr. Valero", "color": "#e9d2a0", "portrait": true}
+}

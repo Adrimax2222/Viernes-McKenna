@@ -1,0 +1,155 @@
+{
+  "scene": "escena1_ente",
+  "description": "Viaje psicodélico en primera persona. El Ente pide el nombre y encarga la misión del pan.",
+  "on_enter": [
+    {
+      "set": "stats.puestada",
+      "value": 80
+    }
+  ],
+  "start": "e01",
+  "nodes": {
+    "e01": {
+      "speaker": "ente",
+      "text": "...",
+      "next": "e02"
+    },
+    "e02": {
+      "speaker": "ente",
+      "text": "Ah. Por fin. Llevas mucho rato cayendo.",
+      "next": "e03"
+    },
+    "e03": {
+      "speaker": "ente",
+      "text": "No te asustes. Aquí no hay arriba ni abajo. Solo hay ahora.",
+      "next": "e04"
+    },
+    "e04": {
+      "speaker": "ente",
+      "text": "Dime... ¿cómo te llamas?",
+      "input": {
+        "type": "name",
+        "store": "player.chosen_name",
+        "max_length": 16,
+        "default": "Viajero"
+      },
+      "next": "e05"
+    },
+    "e05": {
+      "speaker": "ente",
+      "text": "{chosen_name}. {chosen_name}... Suena exactamente como lo imaginaba.",
+      "fx": "palette_shift",
+      "next": "e06"
+    },
+    "e06": {
+      "speaker": "ente",
+      "text": "¿Sabes dónde estás, {chosen_name}?",
+      "choices": [
+        {
+          "text": "¿Estoy muerto?",
+          "next": "e07a",
+          "effects": [
+            {
+              "add": "stats.cordura",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "text": "Ni idea, pero me flipa.",
+          "next": "e07b",
+          "effects": [
+            {
+              "add": "stats.confianza",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "...",
+          "next": "e07c"
+        }
+      ]
+    },
+    "e07a": {
+      "speaker": "ente",
+      "text": "Muerto no. Más vivo que nunca, aunque tu cuerpo esté tirado en un sofá.",
+      "next": "e08"
+    },
+    "e07b": {
+      "speaker": "ente",
+      "text": "Me gusta tu actitud. A muchos les da por llorar.",
+      "next": "e08"
+    },
+    "e07c": {
+      "speaker": "ente",
+      "text": "El silencio también es una respuesta. Una buena, de hecho.",
+      "next": "e08"
+    },
+    "e08": {
+      "speaker": "ente",
+      "text": "Escúchame bien. No has llegado aquí por casualidad.",
+      "fx": "ente_pulse",
+      "next": "e09"
+    },
+    "e09": {
+      "speaker": "ente",
+      "text": "Eres el elegido, {chosen_name}.",
+      "fx": "palette_shift",
+      "next": "e10"
+    },
+    "e10": {
+      "speaker": "ente",
+      "text": "Tienes una misión. Una misión muy, muy importante.",
+      "choices": [
+        {
+          "text": "¿Qué misión?",
+          "next": "e11"
+        },
+        {
+          "text": "¿Por qué yo?",
+          "next": "e11b"
+        }
+      ]
+    },
+    "e11": {
+      "speaker": "ente",
+      "text": "Todavía no puedo mostrártela. Tu mente aún no está preparada.",
+      "next": "e12"
+    },
+    "e11b": {
+      "speaker": "ente",
+      "text": "Porque eres tú. Y porque los viernes no se eligen solos.",
+      "next": "e11"
+    },
+    "e12": {
+      "speaker": "ente",
+      "text": "Pero todo gran camino empieza con un primer paso.",
+      "fx": "geometry_collapse_slow",
+      "next": "e13"
+    },
+    "e13": {
+      "speaker": "ente",
+      "text": "Como primera parte de tu misión...",
+      "fx": "silence",
+      "next": "e14"
+    },
+    "e14": {
+      "speaker": "ente",
+      "text": "...ve a comprar pan.",
+      "next": "e15"
+    },
+    "e15": {
+      "speaker": "ente",
+      "text": "Nos volveremos a ver, {chosen_name}.",
+      "effects": [
+        {
+          "set": "flags.mision_pan",
+          "value": true
+        }
+      ],
+      "fx": "white_flash",
+      "goto_scene": "salon"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scene": "escena3_calle",
+  "description": "Primera misión, parte 1 (jugable). Adri sale del portal de Aleix y el jugador lo lleva por el Carrer Major hasta la panadería Valero. El reloj corre en tiempo real y cada conversación gasta minutos: Valero cierra a las 21:00. Por el camino puede hablar con Dalmau (banco) y con Joan Botella (parada del L9) y examinar cosas de la calle. La escena termina al tocar la puerta de la panadería. Cada bloque es un punto de entrada que el juego lanza al interactuar.",
+  "on_enter": [
+    {"set": "flags.min", "value": 1241},
+    {"set": "stats.puestada", "value": 28}
+  ],
+  "start": "c01",
+  "entries": {
+    "intro": "c01",
+    "dalmau": "d01",
+    "dalmau_again": "d_again",
+    "joan": "j01",
+    "joan_again": "j_again",
+    "puerta": "p01",
+    "nueve": "t01",
+    "x_portal": "x_portal",
+    "x_farmacia": "x_farmacia",
+    "x_bar": "x_bar",
+    "x_pixel": "x_pixel",
+    "x_parada": "x_parada",
+    "x_contenedor": "x_contenedor",
+    "x_luna": "x_luna",
+    "x_pizarra": "x_pizarra",
+    "x_coche": "x_coche"
+  },
+  "nodes": {
+    "c01": {"speaker": "narrador", "cue": "intro", "text": "La puerta del portal de Aleix se cierra detrás de ti con un golpe metálico. La calle huele a pizza fría y a una lluvia que no ha llegado a caer.", "next": "c02"},
+    "c02": {"speaker": "adri", "text": "(Vale. Pan. Puedo hacerlo. Es literalmente lo más fácil que me han pedido en la vida.)", "next": "c03"},
+    "c03": {"speaker": "adri", "text": "(Las farolas respiran. No. Las farolas no respiran, Adri. Céntrate.)", "next": "c04"},
+    "c04": {"speaker": "narrador", "cue": "mission", "text": "El móvil marca las 20:41. La panadería Valero está al final del Carrer Major y cierra a las nueve en punto. Ni un minuto más.", "next": "c05"},
+    "c05": {"speaker": "adri", "text": "(Si voy directo, llego de sobra. Si me entretengo con cada farola que respira... ya veremos.)"},
+
+    "d01": {"speaker": "narrador", "cue": "talk_dalmau", "time": 1, "text": "En el banco hay un hombre alto y delgado, con un abrigo de lana que parece recién planchado y unos zapatos que brillan más que las farolas. Lleva el pelo negro, largo, peinado hacia atrás con un cuidado casi científico.", "effects": [{"set": "flags.dalmau", "value": true}], "next": "d02"},
+    "d02": {"speaker": "dalmau", "expression": "contento", "text": "¿Adrià Navarro? Vaya, vaya. Mi alumno más brillante y más vago, un viernes a las nueve de la noche y con esa cara.", "next": "d03"},
+    "d03": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Profe Dalmau. Buenas noches.", "next": "d04a", "effects": [{"add": "relaciones.dalmau", "value": 2}, {"add": "stats.confianza", "value": 1}]},
+        {"text": "Voy a comprar pan. Es una misión.", "next": "d04b", "effects": [{"add": "relaciones.dalmau", "value": 1}]},
+        {"text": "No tengo tiempo, de verdad.", "next": "d04c", "effects": [{"add": "relaciones.dalmau", "value": -2}]}
+      ]
+    },
+    "d04a": {"speaker": "dalmau", "text": "Buenas noches. Siempre me gustó que fueras educado. Lo de entregar las prácticas a tiempo, bastante menos.", "next": "d05"},
+    "d04b": {"speaker": "dalmau", "expression": "contento", "text": "Una misión. De pan. En mi asignatura lo llamaríamos «tarea crítica de baja complejidad». Me parece de lo más digno.", "next": "d05"},
+    "d04c": {"speaker": "dalmau", "text": "Por supuesto. Nadie tiene tiempo. Ve, ve. Y cierra bien el bucle, Adrià.", "time": 1},
+    "d05": {"speaker": "dalmau", "expression": "preocupado", "time": 3, "text": "Qué curioso... Juraría que esta conversación ya la hemos tenido. Tú, aquí, con esa cara, diciendo lo mismo. Palabra por palabra. Como un bucle mal cerrado.", "next": "d06"},
+    "d06": {"speaker": "adri", "text": "(Un escalofrío me baja por la nuca. «Un bucle». Yo no recuerdo nada parecido. Nada.)", "next": "d07"},
+    "d07": {"speaker": "dalmau", "text": "Será el cansancio. Llevo toda la tarde corrigiendo exámenes llenos de bucles infinitos y ya los veo en todas partes. Corre, que Valero cierra a las nueve y no perdona ni a su madre."},
+    "d_again": {"speaker": "dalmau", "text": "Sigues aquí. El pan no se compra solo, Adrià. Créeme, lo he intentado."},
+
+    "j01": {"speaker": "narrador", "cue": "talk_joan", "time": 1, "text": "En la parada del L9, un hombre bajito con gafitas redondas y cuatro pelos peinados de lado mira el panel como si le debiera dinero. Lleva una carpeta llena de exámenes apretada contra el pecho.", "effects": [{"set": "flags.joan", "value": true}], "next": "j02"},
+    "j02": {"speaker": "joan", "expression": "preocupado", "text": "Tú. Adri, ¿no? El amigo de Aleix. ¿Sabes si el L9 pasa todavía o me voy andando a casa llorando?", "next": "j03"},
+    "j03": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Pone doce minutos. Paciencia.", "next": "j04a", "effects": [{"add": "relaciones.joan", "value": 1}]},
+        {"text": "Ni idea. Yo voy a por pan.", "next": "j04b"},
+        {"text": "(Hacer como que no lo has visto y seguir)", "next": "j04c", "effects": [{"add": "relaciones.joan", "value": -2}]}
+      ]
+    },
+    "j04a": {"speaker": "joan", "text": "Doce minutos. Que en tiempo del L9 son veinticinco. Tengo treinta exámenes que corregir y un autobús que no existe.", "next": "j05"},
+    "j04b": {"speaker": "joan", "expression": "sorprendido", "text": "¿Pan? ¿A estas horas? Valero ya estará bajando la persiana. Ese hombre cierra con cronómetro.", "next": "j05"},
+    "j04c": {"speaker": "joan", "text": "...¿Adri? ¡Oye! Vale. Muy bien. Me lo apunto. Tengo una libreta para estas cosas."},
+    "j05": {"speaker": "joan", "time": 2, "text": "Por cierto, ¿te pasa algo en los ojos? Los tienes como dos platos de duralex. Mis alumnos ponen esa cara los lunes a primera hora.", "next": "j06"},
+    "j06": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Es la luz de la parada.", "next": "j07a", "effects": [{"add": "stats.confianza", "value": 1}]},
+        {"text": "He hablado con un ser de luz y me ha mandado a por pan.", "next": "j07b", "effects": [{"add": "relaciones.joan", "value": 2}, {"add": "stats.cordura", "value": -2}]}
+      ]
+    },
+    "j07a": {"speaker": "joan", "text": "Ya. La luz de la parada. Claro que sí. Yo también fui joven, ¿eh? Hace mucho. Muchísimo."},
+    "j07b": {"speaker": "joan", "expression": "contento", "time": 1, "text": "...Vale. Pues dile a tu ser de luz que me mande el bus, ya que está. Y pelo. Si puede, también pelo."},
+    "j_again": {"speaker": "joan", "text": "Si ves un L9 por ahí, dile que le estoy esperando. Desde 2019."},
+
+    "t01": {"speaker": "adri", "cue": "nine", "text": "(Las nueve. Las nueve en punto. Mierda, mierda, mierda. Igual aún está abierta...)"},
+
+    "x_portal": {"speaker": "adri", "text": "(El portal de Aleix. Ahí arriba hay un sofá, tres idiotas y media pizza. Y algo me ha llamado por un nombre que no es el mío. No pienso volver sin el pan.)"},
+    "x_farmacia": {"speaker": "adri", "time": 1, "text": "(La cruz verde de la farmacia late como un corazón. El panel de la temperatura dice 21:00, 21:00, 21:00... Como si ya supiera algo que yo no sé.)"},
+    "x_bar": {"speaker": "adri", "time": 1, "text": "(Bar Lluís. El señor Lluís seca el mismo vaso con el mismo trapo y el mismo gesto. Juraría que lo he visto hacer exactamente eso. Exactamente.)"},
+    "x_pixel": {"speaker": "adri", "time": 1, "text": "(La tienda de videojuegos. En el escaparate, un cartel: «RESERVA YA EL VIERNES». ¿Qué viernes? ¿Este? ¿Todos?)"},
+    "x_parada": {"speaker": "adri", "text": "(Panel del L9: «12 min». Llevo toda la vida viendo ese doce. Nunca baja.)"},
+    "x_contenedor": {"speaker": "adri", "time": 1, "text": "(Alguien ha escrito en el contenedor amarillo con rotulador: «EL VIERNES NO SE ACABA». Qué graciosillos son en este barrio. ¿No?)"},
+    "x_luna": {"speaker": "adri", "time": 1, "text": "(La luna está demasiado grande esta noche. Y juraría que acaba de parpadear. No la mires mucho rato, Adri.)", "effects": [{"add": "stats.cordura", "value": -1}]},
+    "x_pizarra": {"speaker": "adri", "text": "(La pizarra de Valero: «BARRA 1,10€. PAYÉS. COCAS. HAY PAN». Escrito con tiza y con una letra preciosa. Huele a horno desde aquí.)"},
+    "x_coche": {"speaker": "adri", "text": "(Un coche aparcado con un ticket de la zona azul de 2019 en el parabrisas. Nadie lo ha movido en años. O en un solo día muy largo.)"},
+
+    "p01": {"speaker": "adri", "cue": "bakery", "text": "(Ahí está. Panadería Valero. La única luz encendida en toda la calle.)", "next": "p02"},
+    "p02": {"branch": [{"if": "flags.min > 1259", "next": "late01"}, {"next": "ontime01"}]},
+    "ontime01": {"speaker": "narrador", "cue": "enter_door", "text": "Empujas la puerta. Una campanilla suena encima de tu cabeza y un cartel escrito a mano se balancea en el cristal: «HAY PAN».", "goto_scene": "panaderia"},
+    "late01": {"speaker": "narrador", "cue": "late", "text": "La persiana ya está a media altura. Llegas tarde. Pero detrás del cristal hay una silueta que te mira, y la persiana empieza a subir. Sola.", "effects": [{"set": "flags.tarde", "value": true}], "next": "late02"},
+    "late02": {"speaker": "narrador", "cue": "enter_door", "text": "La campanilla suena aunque nadie la ha tocado.", "goto_scene": "panaderia"}
+  }
+}

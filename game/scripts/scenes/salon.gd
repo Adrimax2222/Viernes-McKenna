@@ -1,0 +1,277 @@
+extends BaseScene
+## ESCENA 2: el salón de Aleix. Adri despierta en el suelo (plano subjetivo),
+## se incorpora, habla con los colegas y luego es libre: puede andar por el
+## salón, mirar cosas y salir por la puerta hacia la calle.
+
+var people := {}
+var adri: Person
+var victor: Person
+var gabriel: Person
+var aleix: Person
+var door: Node3D
+var explorer: Explorer
+var sat_up := false
+var pov := true
+var free_on := false
+var leaving := false
+var focus := ""
+var talker := ""
+var talk_with := ""
+var auto = null          # Vector3 o null
+var seen := {}
+var cam_pos := Vector3.ZERO
+var cam_look := Vector3.ZERO
+var cam_fov := 70.0
+var cam_up := Vector3.UP
+var cam_shake := 0.8
+var wide := {"pos": Vector3(2.5, 2.15, 3.2), "look": Vector3(-0.45, 0.78, -0.85), "fov": 42.0}
+
+
+func build() -> void:
+	set_fog(Color("#1a1210"), 9.0, 18.0)
+	env.ambient_light_color = Color("#6a5040")
+	env.ambient_light_energy = 0.7
+	var room := add_model("res://assets/models/salon.glb")
+	door = room.find_child("door_pivot", true, false)
+	var lights := Shadows.add_lights(self, load_level("salon").get("lights", []))
+	for l in lights:
+		if l is DirectionalLight3D:
+			l.shadow_enabled = true
+	var fill := OmniLight3D.new()
+	fill.light_color = Color("#ffe6cc"); fill.light_energy = 0.5; fill.omni_range = 6.0
+	cam.add_child(fill)
+
+	adri = place("adri", Vector3(0.05, 0, 0.15), PI * 0.25, "lying")
+	victor = place("victor", Vector3(-1.2, 0, -2.75), 0.35, "sofa")
+	gabriel = place("gabriel", Vector3(0.62, 0, -0.28), -1.74, "lean")
+	aleix = place("aleix", Vector3(-0.38, 0, 0.68), -3.1, "lean")
+	people = {"adri": adri, "victor": victor, "gabriel": gabriel, "aleix": aleix}
+	# Aleix sujeta la cámara a la altura de la cara
+	aleix.set_arm(1, -1.25, 0.25, -1.0); aleix.set_arm(0, -1.1, -0.35, -1.0); aleix.holding = true
+	# Víctor con el brazo en el respaldo
+	victor.set_arm(1, 0.35, 1.05, 0.0); victor.elbows[1].rotation.z = 0.35
+	victor.set_arm(0, -0.5, -0.15, -1.2)
+	# Gabriel con las manos en las rodillas
+	for i in 2:
+		gabriel.set_arm(i, -0.7, gabriel.side(i) * -0.05, -0.5)
+	# Adri tumbado con los brazos abiertos
+	for i in 2:
+		adri.set_arm(i, 0.0, adri.side(i) * 1.1, 0.0)
+		adri.elbows[i].rotation.z = adri.side(i) * 0.3
+	adri.head.visible = false
+
+	explorer = Explorer.new(adri, ui)
+	explorer.walk_speed = 1.5
+	explorer.run_speed = 3.0
+	explorer.items = [
+		{"label": "Hablar con Víctor", "pos": Vector3(-1.2, 0, -2.75), "r": 1.7, "use": func(): _talk("victor", "victor")},
+		{"label": "Hablar con Gabriel", "pos": Vector3(1.05, 0, -0.75), "r": 1.3, "use": func(): _talk("gabriel", "gabriel")},
+		{"label": "Hablar con Aleix", "pos": Vector3(-1.25, 0, 0.8), "r": 1.3, "use": func(): _talk("aleix", "aleix")},
+		_examine("tele", "Mirar la tele", Vector3(-3.6, 0, 0), 1.3),
+		_examine("ventana", "Mirar por la ventana", Vector3(2.4, 0, -3.0), 1.4),
+		_examine("pizza", "Mirar la pizza", Vector3(1.65, 0, -1.25), 1.3),
+		_examine("guitarra", "Mirar la guitarra", Vector3(-3.4, 0, -2.9), 1.3),
+		{"label": "Salir a la calle", "pos": Vector3(-4.25, 0, 2.6), "r": 1.3, "use": func():
+			leaving = true
+			_talk("puerta", "")},
+	]
+	explorer.circles = [{"x": 1.65, "z": -1.25, "r": 0.78}, {"x": -2.55, "z": -3.0, "r": 0.3}, {"x": -3.3, "z": -3.15, "r": 0.55},
+		{"x": 0.95, "z": -2.45, "r": 0.25}, {"x": 1.05, "z": -0.75, "r": 0.28}, {"x": -1.25, "z": 0.8, "r": 0.28}]
+	explorer.boxes = [{"x0": -2.05, "x1": 0.65, "z0": -3.7, "z1": -2.3}, {"x0": -4.6, "x1": -3.7, "z0": -1.05, "z1": 1.05},
+		{"x0": -4.6, "x1": -3.9, "z0": -3.5, "z1": -1.4}, {"x0": 1.8, "x1": 3.0, "z0": -3.7, "z1": -3.25}]
+	explorer.bounds = {"x0": -4.2, "x1": 4.15, "z0": -3.3, "z1": 4.05}
+	explorer.marker = func(): return {"pos": Vector3(-4.4, 2.3, 2.6), "label": "Salida"}
+
+	var c := _pov_cam()
+	cam_pos = c.pos; cam_look = c.look; cam_fov = c.fov; cam_up = c.up
+	set_post(0.02, 0.55, 0.035, 1.2)
+	animate(4.0, func(k):
+		post.set_shader_parameter("aberr", 0.02 * (1.0 - k) + 0.0012 * k)
+		post.set_shader_parameter("warp", 1.2 * (1.0 - k))
+		post.set_shader_parameter("vignette", 0.55 - 0.15 * k))
+	ui.flash_set(Color.WHITE, 1.0)
+	ui.fade_to(Color.WHITE, 0.0, 1.2)
+	Sound.play("salon")
+	Sound.sfx("impact")
+	ui.set_hud("VIE", "NOCHE", "Casa de Aleix")
+	runner.load_file("res://data/dialogue/escena2_salon.json")
+	await wait(1.6)
+	if is_inside_tree():
+		runner.start()
+
+
+func _examine(key: String, label: String, pos: Vector3, r: float) -> Dictionary:
+	return {"label": label, "pos": pos, "r": r, "cond": func(): return not seen.has(key), "use": func():
+		seen[key] = true
+		_talk(key, "")}
+
+
+func _talk(key: String, who: String) -> void:
+	focus = who
+	talk_with = who
+	runner.start_entry(key)
+
+
+func is_exploring() -> bool:
+	return explorer.on
+
+
+func _pov_cam() -> Dictionary:
+	var hp := adri.head_pos()
+	var lk := (gabriel.head_pos() + aleix.head_pos()) * 0.5
+	return {"pos": hp + Vector3(0.02, 0.06, 0.02), "look": lk, "fov": 72.0, "up": Vector3(-0.7, 0, -0.7).normalized()}
+
+
+func _free_cam() -> Dictionary:
+	var a := adri.position
+	return {"pos": Vector3(a.x * 0.6 + 1.3, 2.25, minf(a.z + 3.1, 4.3)), "look": Vector3(a.x * 0.9, 0.85, a.z - 0.9), "fov": 52.0}
+
+
+func sit_up() -> void:
+	if sat_up:
+		return
+	sat_up = true
+	pov = false
+	Sound.sfx("whoosh", 0.8)
+	get_tree().create_timer(0.25).timeout.connect(func(): if is_instance_valid(adri): adri.head.visible = true)
+	var A := adri.pose.duplicate()
+	var B: Dictionary = Person.POSES.floorSit
+	animate(1.4, func(k):
+		adri.apply_pose(Person.lerp_pose(A, B, k))
+		for i in 2:
+			adri.set_arm(i, -0.35 * k, adri.side(i) * (1.1 - 0.95 * k), -0.4 * k)
+			adri.elbows[i].rotation.z = adri.side(i) * 0.3 * (1.0 - k)
+		if k >= 1.0: adri.pose = B)
+	var G0 := gabriel.pose.duplicate()
+	var G1: Dictionary = Person.POSES.stand
+	animate(1.6, func(k):
+		gabriel.apply_pose(Person.lerp_pose(G0, G1, k))
+		gabriel.position = Vector3(0.62 + 0.43 * k, 0, -0.28 - 0.47 * k)
+		gabriel.rotation.y = -1.74 + 0.9 * k
+		for i in 2:
+			gabriel.set_arm(i, -0.7 + 0.6 * k, gabriel.side(i) * (-0.05 + 0.12 * k), -0.5 + 0.2 * k)
+		if k >= 1.0: gabriel.pose = G1)
+	var A0 := aleix.pose.duplicate()
+	animate(1.8, func(k):
+		aleix.apply_pose(Person.lerp_pose(A0, G1, k))
+		aleix.position = Vector3(-0.38 - 0.87 * k, 0, 0.68 + 0.12 * k)
+		aleix.rotation.y = -3.1 + (2.2 + 3.1 - TAU) * k
+		if k >= 1.0: aleix.pose = G1)
+
+
+func start_free() -> void:
+	if not sat_up:
+		sit_up()
+	free_on = true
+	var A0 := adri.pose.duplicate()
+	var B: Dictionary = Person.POSES.stand
+	Sound.sfx("whoosh", 0.6)
+	await animate(1.1, func(k): adri.apply_pose(Person.lerp_pose(A0, B, k))).finished
+	adri.pose = B
+	ui.objective("Sal de casa de Aleix y ve a la panadería Valero")
+	explorer.start()
+
+
+func _on_line(node: Dictionary) -> void:
+	var sp: String = node.get("speaker", "")
+	talker = sp
+	if people.has(sp):
+		people[sp].expr = node.get("expression", "neutral")
+	for id in people:
+		people[id].talking = id == sp
+	var id: String = runner.current_id
+	if id == "s04":   # Aleix hace una foto
+		await wait(0.3)
+		ui.flash_set(Color.WHITE, 0.85)
+		ui.fade_to(Color.WHITE, 0.0, 0.5)
+		Sound.sfx("click"); Sound.sfx("shimmer")
+	if id == "s05":
+		sit_up()
+	if sp != "narrador" and sp != "adri" and sp != "aleix" and people.has(sp):
+		people[sp].gesture()
+	focus = sp
+	if node.get("cue", "") == "exit":
+		Sound.sfx("door")
+		animate(1.2, func(k): door.rotation.y = -1.3 * k, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		auto = Vector3(-4.3, 0, 2.6)
+
+
+func _on_finished(scene: String) -> void:
+	for id in people:
+		people[id].talking = false
+	if scene != "":
+		finish_to(scene, Color.BLACK, 1.4)
+	elif not free_on:
+		start_free()
+	else:
+		focus = ""
+		talk_with = ""
+		if not leaving:
+			explorer.start()
+
+
+func _process(dt: float) -> void:
+	t += dt
+	if people.is_empty():
+		return
+	# Que hable la boca solo mientras se escribe el texto
+	for id in people:
+		people[id].talking = id == talker and ui._typing
+	# Miradas
+	var adri_head := adri.head_pos() + Vector3(0, 0 if sat_up else 0.05, 0)
+	for id in ["victor", "aleix", "gabriel"]:
+		var tgt := adri_head
+		if talker != "" and talker != id and talker != "adri" and talker != "narrador" and people.has(talker) and sat_up and sin(t * 0.7 + id.length()) > 0.3:
+			tgt = people[talker].head_pos()
+		people[id].look_at_point(tgt, minf(1.0, dt * 4.0))
+	if sat_up and not free_on:
+		var tg: Vector3 = people[talker].head_pos() if people.has(talker) and talker != "adri" else Vector3(2, 1, 2)
+		adri.look_at_point(tg, minf(1.0, dt * 3.0))
+	var spd := 0.0
+	if free_on:
+		if auto != null:
+			var p := adri.position
+			var d := Vector2(auto.x - p.x, auto.z - p.z)
+			if d.length() > 0.05:
+				spd = 1.2
+				adri.rotation.y = atan2(d.x, d.y)
+				var stp := d.normalized() * minf(spd * dt, d.length())
+				adri.position += Vector3(stp.x, 0, stp.y)
+		else:
+			spd = explorer.update(dt, cam)
+		adri.stride(dt, spd)
+		if talk_with != "":
+			adri.look_at_point(people[talk_with].head_pos(), minf(1.0, dt * 4.0))
+			var o: Vector3 = people[talk_with].position
+			var dy := atan2(o.x - adri.position.x, o.z - adri.position.z) - adri.rotation.y
+			adri.rotation.y += atan2(sin(dy), cos(dy)) * minf(1.0, dt * 4.0)
+		elif explorer.near != null:
+			adri.look_at_point(explorer.near.pos + Vector3(0, 1.0, 0), minf(1.0, dt * 3.0))
+		else:
+			adri.look_at_point(adri.to_global(Vector3(0, 1.5, 2)), minf(1.0, dt * 3.0))
+	# Cámara
+	var target: Dictionary = _pov_cam() if pov else (_free_cam() if free_on else wide)
+	var look: Vector3 = target.look
+	var pos: Vector3 = target.pos
+	if not pov and people.has(focus) and focus != "adri" and (not free_on or talk_with != ""):
+		var hp: Vector3 = people[focus].head_pos()
+		look = look.lerp(hp, 0.25)
+		pos = pos.lerp(hp, 0.08)
+	if not pov and not free_on:
+		var vp := get_viewport()
+		var mp := vp.get_mouse_position() / vp.get_visible_rect().size
+		pos.x += (clampf(mp.x, 0, 1) - 0.5) * 0.35
+		pos.y += (clampf(mp.y, 0, 1) - 0.5) * -0.2 + sin(t * 0.4) * 0.03
+	var k := minf(1.0, dt * (6.0 if pov else (3.0 if free_on else 1.6)))
+	cam_pos = cam_pos.lerp(pos, k)
+	cam_look = cam_look.lerp(look, k)
+	cam_fov += (float(target.fov) - cam_fov) * k
+	cam_up = cam_up.lerp(target.get("up", Vector3.UP), k).normalized()
+	cam_shake = maxf(0.0, cam_shake - dt * 0.6)
+	var p2 := cam_pos + Vector3(sin(t * 13.0), cos(t * 11.0), 0) * cam_shake * 0.02
+	if pov:
+		p2 += Vector3(sin(t * 0.8) * 0.02, sin(t * 0.6) * 0.015, 0)
+	cam.position = p2
+	if not p2.is_equal_approx(cam_look):
+		cam.look_at(cam_look, cam_up)
+	cam.fov = cam_fov

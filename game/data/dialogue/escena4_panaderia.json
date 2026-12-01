@@ -1,0 +1,75 @@
+{
+  "scene": "escena4_panaderia",
+  "description": "Primera misión, parte 2. Dentro de la panadería Valero. Adri compra el pan y el panadero le llama por el nombre que eligió ante el Ente: le cuenta las reglas de los viernes y le da el panecillo marcado.",
+  "start": "b01",
+  "nodes": {
+    "b01": {"speaker": "narrador", "cue": "enter", "text": "Ding. La campanilla. Dentro hace calor de horno y huele a corteza tostada, a azúcar y a algo más viejo, como a iglesia.", "next": "b02"},
+    "b02": {"branch": [{"if": "flags.tarde", "next": "b03late"}, {"next": "b03"}]},
+    "b03": {"speaker": "valero", "expression": "contento", "text": "Buenas noches. Justo a tiempo, chaval. Ni un minuto antes ni uno después.", "next": "b04"},
+    "b03late": {"speaker": "valero", "text": "Llegas tarde. No pasa nada. Hay cosas que esperan.", "next": "b04"},
+    "b04": {"speaker": "adri", "text": "(El señor Valero. Vengo aquí desde que tenía seis años, y siempre ha sido igual de mayor. Exactamente igual.)", "next": "b05"},
+    "b05": {"speaker": "valero", "text": "¿Qué va a ser?", "next": "b06"},
+    "b06": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Dos barras de las normales.", "next": "b07a", "effects": [{"set": "flags.pan", "value": "barras"}]},
+        {"text": "Una hogaza de payés, la grande.", "next": "b07b", "effects": [{"set": "flags.pan", "value": "payes"}, {"add": "stats.salud", "value": 1}]},
+        {"text": "Lo que tenga más carbohidratos. Es para Gabriel.", "next": "b07c", "effects": [{"set": "flags.pan", "value": "ensaimadas"}, {"add": "relaciones.gabriel", "value": 2}]}
+      ]
+    },
+    "b07a": {"speaker": "valero", "text": "Dos barras. Las últimas. Como si las hubiera guardado para alguien.", "next": "b08"},
+    "b07b": {"speaker": "valero", "expression": "contento", "text": "Payés. Buena elección. Esta aguanta una semana entera. Te va a hacer falta.", "next": "b08"},
+    "b07c": {"speaker": "valero", "text": "Para el chico rubio de las gafas redondas, ¿no? El que viene a por proteína y se lleva ensaimadas.", "next": "b07d"},
+    "b07d": {"speaker": "adri", "expression": "sorprendido", "text": "(¿Cómo sabe que Gabriel...? Gabriel no ha pisado esta panadería en su vida. Creo.)", "next": "b08"},
+    "b08": {"speaker": "narrador", "cue": "wrap", "text": "Valero envuelve el pan en papel de estraza, despacio, con unas manos blancas de harina. Detrás de él, el fluorescente zumba y parpadea.", "next": "b09"},
+    "b09": {"speaker": "valero", "text": "Son dos con veinte.", "next": "b10"},
+    "b10": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Pago con tarjeta.", "next": "b11a"},
+        {"text": "(Buscar monedas en los bolsillos)", "next": "b11b"}
+      ]
+    },
+    "b11a": {"speaker": "valero", "text": "Aquí no hay datáfono, chaval. Nunca lo ha habido. Ya me lo pagarás.", "next": "b12"},
+    "b11b": {"speaker": "narrador", "text": "Bolsillo izquierdo: auriculares, el vaper, un cable tipo C. Bolsillo derecho: móvil, cartera, la batería externa. Ni una moneda.", "next": "b11c"},
+    "b11c": {"speaker": "valero", "text": "Déjalo. Ya me lo pagarás. Todo el mundo acaba pagando.", "next": "b12"},
+    "b12": {"speaker": "adri", "text": "Gracias, señor Valero. Pues... buenas noches.", "next": "b13"},
+    "b13": {"speaker": "valero", "cue": "glitch", "text": "Buenas noches, {chosen_name}.", "next": "b14"},
+    "b14": {"speaker": "adri", "expression": "sorprendido", "text": "(Me quedo helado. Ese nombre solo lo sabe una cosa. Y esa cosa no es de este mundo.)", "next": "b15"},
+    "b15": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "¿Cómo me ha llamado?", "next": "b16a"},
+        {"text": "¿Usted también lo ha visto?", "next": "b16b", "effects": [{"add": "stats.confianza", "value": 2}]},
+        {"text": "(Salir corriendo)", "next": "b16c", "effects": [{"add": "stats.cordura", "value": -3}]}
+      ]
+    },
+    "b16a": {"speaker": "valero", "text": "Como te ha llamado él. No te asustes. Yo también tuve un nombre de esos, hace muchos años.", "next": "b17"},
+    "b16b": {"speaker": "valero", "text": "Verlo, no. Nadie lo ve del todo. Pero hace cuarenta años, un viernes por la noche, a mí también me mandaron a por pan.", "next": "b17"},
+    "b16c": {"speaker": "narrador", "cue": "door", "text": "Empujas la puerta. No se mueve. La campanilla suena igual, sin que nadie la toque.", "next": "b16d"},
+    "b16d": {"speaker": "valero", "text": "La puerta no se abre hasta que acabemos, chaval. Siéntate en el saco de harina si quieres. Yo también tuve un nombre de esos.", "next": "b17"},
+    "b17": {"speaker": "valero", "text": "Escúchame bien, que esto solo te lo voy a decir una vez. O muchas. Depende de ti.", "next": "b18"},
+    "b18": {"speaker": "valero", "text": "Cada viernes te va a pedir algo. Cosas pequeñas al principio. Pan. Luego, no tan pequeñas.", "next": "b19"},
+    "b19": {"speaker": "valero", "expression": "preocupado", "text": "Tienes una semana para cumplir. Si no lo haces, el viernes vuelve. La semana entera vuelve. Y tú con ella.", "next": "b20"},
+    "b20": {"speaker": "adri", "text": "(Vuelve. Como un bucle. Como un vídeo que alguien rebobina.)", "next": "b21"},
+    "b21": {"speaker": "valero", "text": "Tú no te darás cuenta. Los demás, un poco. Les entrarán déjà vus raros. Te mirarán como si te conocieran demasiado.", "next": "b21x"},
+    "b21x": {"branch": [{"if": "flags.dalmau", "next": "b21d"}, {"next": "b22"}]},
+    "b21d": {"speaker": "valero", "text": "Como tu profesor de informática, el del banco, esta misma noche. ¿A que sí?", "next": "b22"},
+    "b22": {
+      "speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "¿Y qué es? ¿Qué quiere de mí?", "next": "b23a"},
+        {"text": "¿Por qué yo?", "next": "b23b", "effects": [{"add": "stats.confianza", "value": 1}]},
+        {"text": "Esto es el DMT. Usted no me está diciendo nada de esto.", "next": "b23c", "effects": [{"add": "stats.cordura", "value": 2}, {"add": "stats.confianza", "value": -1}]}
+      ]
+    },
+    "b23a": {"speaker": "valero", "text": "Yo lo llamo el Cliente. Siempre pide y nunca paga. Lo que quiere... eso lo vas a descubrir tú. Yo nunca llegué tan lejos.", "next": "b24"},
+    "b23b": {"speaker": "valero", "text": "Eso le pregunté yo. Me dijo que porque estaba despierto. Tardé años en entender que no hablaba de dormir.", "next": "b24"},
+    "b23c": {"speaker": "valero", "expression": "contento", "text": "Puede ser. Entonces no pasa nada si te llevas esto, ¿verdad?", "next": "b24"},
+    "b24": {"speaker": "narrador", "cue": "item", "text": "Valero mete la mano bajo el mostrador y saca una bolsita de papel. Dentro hay un panecillo pequeño y redondo con un corte en la corteza. Un ojo.", "next": "b25"},
+    "b25": {"speaker": "valero", "text": "No te lo comas. Todavía. Cuando llegue el momento, lo sabrás.", "next": "b26"},
+    "b26": {"speaker": "narrador", "cue": "got_item", "text": "OBJETO CONSEGUIDO: Panecillo marcado.", "effects": [{"set": "flags.panecillo", "value": true}], "next": "b27"},
+    "b27": {"speaker": "valero", "cue": "normal", "expression": "contento", "text": "¡Bueno! ¡Que cierro, chaval! Saluda a tu madre de mi parte.", "next": "b28"},
+    "b28": {"speaker": "adri", "text": "(Como si no hubiera pasado nada. El fluorescente vuelve a zumbar y el pan está calentito contra el pecho.)", "goto_scene": "epilogo"}
+  }
+}

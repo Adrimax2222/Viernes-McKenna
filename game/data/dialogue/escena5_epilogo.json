@@ -1,0 +1,45 @@
+{
+  "scene": "escena5_epilogo",
+  "description": "Cierre de la primera misión. Adri sale de la panadería con el pan; el grupo le escribe al móvil. La luna se convierte en el ojo del Ente, que da la misión por cumplida y le cita para el próximo viernes.",
+  "start": "e01",
+  "nodes": {
+    "e01": {"speaker": "narrador", "text": "Fuera, la calle parece la misma. Casi.", "next": "e02"},
+    "e02": {"speaker": "narrador", "cue": "phone", "text": "El móvil vibra. El grupo «Los del salón».", "phone": [
+      {"who": "aleix", "text": "bro"},
+      {"who": "aleix", "text": "y el pan???"},
+      {"who": "gabriel", "text": "🍞🍞🍞 tengo hambre"},
+      {"who": "victor", "text": "elegido, informa de tu misión"}
+    ], "next": "e03"},
+    "e03": {
+      "speaker": "adri", "text": "(¿Qué les contesto?)",
+      "choices": [
+        {"text": "«Misión cumplida. Llevo pan.»", "next": "e04a", "effects": [{"add": "stats.confianza", "value": 2}]},
+        {"text": "«Me ha pasado algo muy raro en la panadería.»", "next": "e04b", "effects": [{"add": "relaciones.gabriel", "value": 1}, {"add": "relaciones.victor", "value": -1}]},
+        {"text": "(Mandar un sticker de una barra de pan con gafas de sol)", "next": "e04c", "effects": [{"add": "relaciones.aleix", "value": 2}]}
+      ]
+    },
+    "e04a": {"speaker": "narrador", "cue": "phone", "text": "Respuestas al momento.", "phone": [
+      {"who": "adri", "text": "Misión cumplida. Llevo pan."},
+      {"who": "victor", "text": "el elegido cumple. lloro"},
+      {"who": "gabriel", "text": "LEYENDAAA"}
+    ], "next": "e05"},
+    "e04b": {"speaker": "narrador", "cue": "phone", "text": "Respuestas al momento.", "phone": [
+      {"who": "adri", "text": "Me ha pasado algo muy raro en la panadería."},
+      {"who": "gabriel", "text": "raro cómo?? cuenta"},
+      {"who": "victor", "text": "sigue puesto. 100%"}
+    ], "next": "e05"},
+    "e04c": {"speaker": "narrador", "cue": "phone", "text": "Respuestas al momento.", "phone": [
+      {"who": "adri", "text": "[sticker: barra de pan con gafas de sol]"},
+      {"who": "aleix", "text": "JAJAJAJAJA ídolo"},
+      {"who": "aleix", "text": "sube ya"}
+    ], "next": "e05"},
+    "e05": {"speaker": "narrador", "cue": "phone_off", "text": "Guardas el móvil en el bolsillo derecho. Levantas la vista hacia la luna.", "next": "e06"},
+    "e06": {"speaker": "narrador", "cue": "eye", "text": "La luna parpadea.", "next": "e07"},
+    "e07": {"speaker": "ente", "text": "Bien, {chosen_name}.", "next": "e08"},
+    "e08": {"speaker": "ente", "text": "La primera parte está cumplida. El pan alimentará a los tuyos esta noche.", "next": "e09"},
+    "e09": {"branch": [{"if": "flags.panecillo", "next": "e09a"}, {"next": "e10"}]},
+    "e09a": {"speaker": "ente", "text": "Y el panecillo... el panecillo es para mí. Guárdalo bien.", "next": "e10"},
+    "e10": {"speaker": "ente", "cue": "eye_close", "text": "Nos vemos el viernes.", "next": "e11"},
+    "e11": {"speaker": "narrador", "text": "Y la luna vuelve a ser la luna.", "effects": [{"set": "flags.mision1", "value": true}], "goto_scene": "mision"}
+  }
+}

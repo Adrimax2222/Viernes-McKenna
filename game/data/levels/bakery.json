@@ -1,0 +1,74 @@
+{
+ "lights": [
+  {
+   "type": "omni",
+   "pos": [
+    -1.2,
+    2.8200000000000003,
+    0.2
+   ],
+   "color": "#d1e4ff",
+   "intensity": 0.75,
+   "range": 7,
+   "decay": 1.5
+  },
+  {
+   "type": "omni",
+   "pos": [
+    1.4,
+    2.8200000000000003,
+    0.2
+   ],
+   "color": "#d1e4ff",
+   "intensity": 0.75,
+   "range": 7,
+   "decay": 1.5
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0,
+    2.8200000000000003,
+    -2
+   ],
+   "color": "#d1e4ff",
+   "intensity": 0.75,
+   "range": 7,
+   "decay": 1.5
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0,
+    2.4,
+    1.6
+   ],
+   "color": "#ff9f47",
+   "intensity": 0.7,
+   "range": 9,
+   "decay": 1.5
+  },
+  {
+   "type": "omni",
+   "pos": [
+    2.4,
+    1,
+    -2.5900000000000003
+   ],
+   "color": "#ff4007",
+   "intensity": 1.1,
+   "range": 5,
+   "decay": 2
+  }
+ ],
+ "named": [
+  "bell",
+  "warm",
+  "oven",
+  "counter",
+  "package",
+  "bun",
+  "eyeCut",
+  "eyeR"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "lights": [
+  {
+   "type": "hemi",
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "color": "#ffcb91",
+   "intensity": 0.42,
+   "range": 0,
+   "decay": 0
+  },
+  {
+   "type": "dir",
+   "pos": [
+    -3,
+    6,
+    3
+   ],
+   "color": "#ffb063",
+   "intensity": 0.55,
+   "range": 0,
+   "decay": 0
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -2.55,
+    1.6,
+    -2.85
+   ],
+   "color": "#ff7525",
+   "intensity": 1.4,
+   "range": 7,
+   "decay": 1.4
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -3.5,
+    1,
+    0
+   ],
+   "color": "#2442ff",
+   "intensity": 0.8,
+   "range": 5,
+   "decay": 1.6
+  },
+  {
+   "type": "omni",
+   "pos": [
+    2.4,
+    1.6,
+    -2.9
+   ],
+   "color": "#4054ff",
+   "intensity": 0.5,
+   "range": 5,
+   "decay": 1.6
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -1.5,
+    2.4,
+    -3
+   ],
+   "color": "#ff5286",
+   "intensity": 0.35,
+   "range": 5,
+   "decay": 1.6
+  }
+ ]
+}

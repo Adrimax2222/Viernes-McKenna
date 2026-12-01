@@ -1,0 +1,343 @@
+{
+  "scene": "escena2_salon",
+  "description": "Adri despierta en el salón de casa de Aleix. Víctor, Aleix y Gabriel le preguntan por el viaje. Termina con la misión del pan.",
+  "on_enter": [
+    {
+      "set": "stats.puestada",
+      "value": 35
+    },
+    {
+      "add": "stats.cordura",
+      "value": -5
+    }
+  ],
+  "start": "s01",
+  "nodes": {
+    "s01": {
+      "speaker": "narrador",
+      "text": "...",
+      "next": "s02"
+    },
+    "s02": {
+      "speaker": "gabriel",
+      "expression": "sorprendido",
+      "text": "¡Ey! ¡Ha abierto los ojos! ¡Ha abierto los ojos, tío!",
+      "next": "s03"
+    },
+    "s03": {
+      "speaker": "victor",
+      "text": "Ya lo vemos, Gabriel. Estamos aquí al lado.",
+      "next": "s04"
+    },
+    "s04": {
+      "speaker": "aleix",
+      "text": "Adri, bro, ¿estás bien? Llevas como diez minutos mirando al techo. Te he sacado como cuarenta fotos con la cámara.",
+      "next": "s05"
+    },
+    "s05": {
+      "speaker": "adri",
+      "text": "(La alfombra. El techo. Las gafas de Gabriel haciéndole los ojos enormes. Estoy en casa de Aleix.)",
+      "next": "s06"
+    },
+    "s06": {
+      "speaker": "gabriel",
+      "expression": "contento",
+      "text": "Bueno, ¿qué? ¿Cómo ha ido el viaje? Cuenta, cuenta, que yo con la maría nunca veo nada de eso.",
+      "next": "s07"
+    },
+    "s07": {
+      "speaker": "adri",
+      "text": "...",
+      "choices": [
+        {
+          "text": "He hablado con algo. Me ha dicho que soy el elegido.",
+          "next": "s08a",
+          "effects": [
+            {
+              "add": "relaciones.gabriel",
+              "value": 2
+            },
+            {
+              "add": "relaciones.victor",
+              "value": -1
+            },
+            {
+              "set": "flags.conto_ente",
+              "value": true
+            }
+          ]
+        },
+        {
+          "text": "Ha sido como una turbulencia severa en un A320, pero dentro de la cabeza.",
+          "next": "s08b",
+          "effects": [
+            {
+              "add": "relaciones.aleix",
+              "value": 1
+            },
+            {
+              "add": "relaciones.victor",
+              "value": 1
+            },
+            {
+              "add": "stats.confianza",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Nada. Una mierda. No he sentido nada.",
+          "next": "s08c",
+          "effects": [
+            {
+              "add": "relaciones.victor",
+              "value": 1
+            },
+            {
+              "add": "stats.confianza",
+              "value": -2
+            }
+          ]
+        }
+      ]
+    },
+    "s08a": {
+      "speaker": "victor",
+      "expression": "contento",
+      "text": "El elegido. Claro que sí. ¿Y qué toca, salvar el mundo o algo más modesto?",
+      "next": "s09a"
+    },
+    "s09a": {
+      "speaker": "gabriel",
+      "text": "No te rías, que eso le pasa a mucha gente. Hablan con entidades y tal. Lo vi en un vídeo.",
+      "next": "s10"
+    },
+    "s08b": {
+      "speaker": "aleix",
+      "expression": "contento",
+      "text": "Jajaja, solo tú puedes explicar un viaje con aviones. Pero, like, ¿bien o mal?",
+      "next": "s09b"
+    },
+    "s09b": {
+      "speaker": "adri",
+      "text": "Bien. Raro, pero bien. Y había alguien. Algo. Hablaba conmigo.",
+      "next": "s10"
+    },
+    "s08c": {
+      "speaker": "victor",
+      "text": "¿Nada? Estabas sonriendo como un loco y moviendo las manos como si estuvieras pilotando.",
+      "next": "s09c"
+    },
+    "s09c": {
+      "speaker": "aleix",
+      "text": "Y has dicho algo de una mission. Te lo hemos oído todos.",
+      "next": "s10"
+    },
+    "s10": {
+      "speaker": "victor",
+      "text": "Por cierto, la próxima vez que traigas algo, avisa de que pega así de fuerte.",
+      "next": "s11"
+    },
+    "s11": {
+      "speaker": "adri",
+      "text": "...",
+      "choices": [
+        {
+          "text": "Os lo dije. Dosis de piloto, no de pasajero.",
+          "next": "s12a",
+          "effects": [
+            {
+              "add": "stats.confianza",
+              "value": 2
+            },
+            {
+              "add": "relaciones.victor",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "text": "Ya... Igual me he pasado.",
+          "next": "s12b",
+          "effects": [
+            {
+              "add": "stats.cordura",
+              "value": 2
+            },
+            {
+              "add": "relaciones.aleix",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "s12a": {
+      "speaker": "victor",
+      "text": "Vale, capitán. Pues el capitán ha aterrizado con la cabeza.",
+      "next": "s13"
+    },
+    "s12b": {
+      "speaker": "aleix",
+      "text": "Nah, tranqui. Estás aquí, estás vivo. Eso es lo importante, ¿sabes?",
+      "next": "s13"
+    },
+    "s13": {
+      "speaker": "gabriel",
+      "text": "Pero entonces, lo de la misión. ¿Qué misión? ¿Es como una quest? ¿Hay recompensa?",
+      "next": "s14"
+    },
+    "s14": {
+      "speaker": "adri",
+      "text": "Me ha dicho que todavía no me la puede enseñar. Que la primera parte es...",
+      "next": "s15"
+    },
+    "s15": {
+      "speaker": "aleix",
+      "expression": "preocupado",
+      "text": "¿Es qué?",
+      "next": "s16"
+    },
+    "s16": {
+      "speaker": "adri",
+      "text": "...",
+      "choices": [
+        {
+          "text": "Ir a comprar pan.",
+          "next": "s17a",
+          "effects": [
+            {
+              "add": "stats.confianza",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "text": "Da igual. Olvidadlo.",
+          "next": "s17b",
+          "effects": [
+            {
+              "add": "stats.cordura",
+              "value": -3
+            },
+            {
+              "add": "relaciones.gabriel",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    "s17a": {
+      "speaker": "victor",
+      "expression": "contento",
+      "text": "El universo se te revela y te pide pan. Me encanta. De verdad, me encanta.",
+      "next": "s18"
+    },
+    "s17b": {
+      "speaker": "gabriel",
+      "text": "Algo de pan has dicho antes, ¿no? Cuando estabas tirado. «Pan, pan». Así.",
+      "next": "s18"
+    },
+    "s18": {
+      "speaker": "aleix",
+      "text": "Pues oye, no hay pan en casa. Y tengo un hambre que flipas.",
+      "next": "s19"
+    },
+    "s19": {
+      "speaker": "gabriel",
+      "expression": "contento",
+      "text": "Yo también. Necesito carbohidratos, que mañana toca pierna.",
+      "next": "s20"
+    },
+    "s20": {
+      "speaker": "aleix",
+      "text": "La panadería Valero cierra en nada. Si bajas, tráete algo para todos, please.",
+      "next": "s21"
+    },
+    "s21": {
+      "speaker": "victor",
+      "text": "Yo no me muevo de este sofá. Suerte en tu misión, elegido.",
+      "next": "s22"
+    },
+    "s22": {
+      "speaker": "adri",
+      "text": "(Primera parte de la misión: comprar pan en la panadería Valero. La puerta está a la izquierda, junto a la tele.)",
+      "effects": [
+        {
+          "set": "flags.salon_completado",
+          "value": true
+        }
+      ],
+      "cue": "free"
+    },
+    "h_victor": {
+      "speaker": "victor",
+      "text": "Sigues aquí. ¿Te has perdido entre el sofá y la puerta? Son cuatro metros, elegido.",
+      "next": "h_victor2"
+    },
+    "h_victor2": {
+      "speaker": "victor",
+      "expression": "contento",
+      "text": "Tráeme algo dulce. Si Valero te dice algo raro, sonríe y asiente. Es lo que hago yo con mi madre."
+    },
+    "h_gabriel": {
+      "speaker": "gabriel",
+      "expression": "contento",
+      "text": "Hidratos, Adri. Hidratos. Si hay ensaimadas, piensa en mí. Si no, piensa en mí igualmente."
+    },
+    "h_aleix": {
+      "speaker": "aleix",
+      "text": "Las llaves del portal están puestas. No te las lleves, que luego no puedo bajar a fumar al balcón... que está dentro. Bueno, tú me entiendes.",
+      "next": "h_aleix2"
+    },
+    "h_aleix2": {
+      "speaker": "aleix",
+      "expression": "preocupado",
+      "text": "Oye. Antes, cuando estabas en el suelo, has dicho un nombre. Muy raro. ¿Quién es «{chosen_name}»?",
+      "next": "h_aleix3"
+    },
+    "h_aleix3": {
+      "speaker": "adri",
+      "text": "(No tengo ni idea de qué contestarle. Mejor me voy ya.)"
+    },
+    "h_tele": {
+      "speaker": "adri",
+      "text": "(La tele está en pausa en el menú de un juego de lucha. El personaje seleccionado me mira. Parpadea. Los personajes de los menús no parpadean, ¿no?)",
+      "effects": [
+        {
+          "add": "stats.cordura",
+          "value": -1
+        }
+      ]
+    },
+    "h_ventana": {
+      "speaker": "adri",
+      "text": "(Desde la ventana se ve todo el centro. Las farolas, los balcones, la luna. Enorme. Demasiado enorme.)"
+    },
+    "h_pizza": {
+      "speaker": "adri",
+      "text": "(Queda media pizza barbacoa fría. Es tentador. Pero tengo una misión, y las misiones no se hacen con la boca llena.)"
+    },
+    "h_guitarra": {
+      "speaker": "adri",
+      "text": "(La guitarra de Aleix. Cuatro cuerdas, porque las otras dos «le sobraban». Nunca ha tocado una canción entera.)"
+    },
+    "h_puerta": {
+      "speaker": "narrador",
+      "cue": "exit",
+      "text": "Coges la chaqueta, compruebas que llevas el móvil y la cartera, y bajas las escaleras de tres en tres.",
+      "goto_scene": "calle"
+    }
+  },
+  "entries": {
+    "victor": "h_victor",
+    "gabriel": "h_gabriel",
+    "aleix": "h_aleix",
+    "tele": "h_tele",
+    "ventana": "h_ventana",
+    "pizza": "h_pizza",
+    "guitarra": "h_guitarra",
+    "puerta": "h_puerta"
+  }
+}
