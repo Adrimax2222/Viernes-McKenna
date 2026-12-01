@@ -1,8 +1,10 @@
 class_name Explorer
 extends RefCounted
 ## Control del jugador en las zonas jugables: mover a Adri con WASD/flechas o
-## mando (Shift/X para correr), colisiones simples (círculos y cajas), objetos
-## con los que interactuar (E/Espacio) y marcador del objetivo en pantalla.
+## mando (Shift/X para correr) con la física de Godot (move_and_slide contra
+## los StaticBody3D del nivel), objetos con los que interactuar (E/Espacio)
+## y marcador del objetivo en pantalla.
+## Los objetos salen de los nodos Interactable de cada nivel.
 
 const PR := 0.26  # radio del jugador
 
@@ -84,9 +86,11 @@ func update(dt: float, cam: Camera3D) -> float:
 		var dy: float = dir - rig.rotation.y
 		dy = atan2(sin(dy), cos(dy))
 		rig.rotation.y += dy * minf(1.0, dt * 11.0)
-		p.x += sin(dir) * speed * dt
-		p.z += cos(dir) * speed * dt
-		p = collide(p)
+		var y0 := p.y
+		rig.velocity = Vector3(sin(dir), 0, cos(dir)) * speed
+		rig.move_and_slide()
+		p = collide(rig.position)
+		p.y = y0
 		rig.position = p
 	var real := Vector2(p.x - x0, p.z - z0).length() / maxf(dt, 0.0001)
 	_step += real * dt

@@ -23,21 +23,37 @@ var door_shot := {"pos": Vector3(-1.6, 1.6, 0.9), "look": Vector3(1.5, 1.4, 3.2)
 var counter_shot := {"pos": Vector3(0.9, 1.6, 1.3), "look": Vector3(-0.2, 1.05, -0.05), "fov": 40.0, "speed": 1.4}
 
 
+func setup_environment(e: Environment, _c: Camera3D) -> void:
+	fog(e, Color("#120c08"), 9.0, 20.0)
+	e.ambient_light_color = Color("#7a6050")
+	e.ambient_light_energy = 0.8
+
+
+## La lámpara principal del techo proyecta sombras (mostrador, panes, Valero)
+func make_lights(holder: Node3D, level: String) -> void:
+	super(holder, level)
+	var key: OmniLight3D = null
+	for l in holder.get_children():
+		if l is OmniLight3D and (key == null or l.light_energy > key.light_energy):
+			key = l
+	if key:
+		key.shadow_enabled = true
+		key.shadow_blur = 1.5
+
+
 func build() -> void:
-	set_fog(Color("#120c08"), 9.0, 20.0)
-	env.ambient_light_color = Color("#7a6050")
-	env.ambient_light_energy = 0.8
 	var shop := add_model("res://assets/models/bakery.glb")
 	bell = shop.find_child("bell", true, false)
 	counter = shop.find_child("counter", true, false)
-	var lights := Shadows.add_lights(self, load_level("bakery").get("lights", []))
-	for l in lights:
+	for l in level_lights("bakery"):
 		if l is OmniLight3D and l.light_color.r > 0.9 and l.light_color.b < 0.4:
 			if l.light_color.g > 0.5: warm = l
 			else: oven = l
-	var fill := OmniLight3D.new()
-	fill.light_color = Color("#ffe6cc"); fill.light_energy = 0.4; fill.omni_range = 5.0
-	cam.add_child(fill)
+	if not cam.has_node("Fill"):
+		var fill := OmniLight3D.new()
+		fill.name = "Fill"
+		fill.light_color = Color("#ffe6cc"); fill.light_energy = 0.4; fill.omni_range = 5.0
+		cam.add_child(fill)
 	_build_props()
 
 	adri = place("adri", Vector3(0.6, 0, 3.0), PI)
@@ -62,40 +78,23 @@ func build() -> void:
 		runner.start()
 
 
-func _mat(c: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
-	m.roughness = 0.85
-	return m
-
-
+## El paquete de pan y el panecillo están en el nodo Props de bakery.tscn
 func _build_props() -> void:
-	var parent: Node3D = counter if counter else self
-	# Paquete de papel con el pan (aparece al envolver)
-	package = Node3D.new()
-	package.position = Vector3(0.15, 1.04, 0.1) if counter else Vector3(-0.25, 1.04, -0.05)
-	var pb := MeshInstance3D.new(); var b := BoxMesh.new(); b.size = Vector3(0.5, 0.12, 0.16)
-	pb.mesh = b; pb.material_override = _mat(Color("#c9a774")); pb.position.y = 0.06; pb.rotation.y = 0.3
-	package.add_child(pb)
-	var str := MeshInstance3D.new(); var sb := BoxMesh.new(); sb.size = Vector3(0.012, 0.125, 0.165)
-	str.mesh = sb; str.material_override = _mat(Color("#7a1e22")); str.position.y = 0.06; str.rotation.y = 0.3
-	package.add_child(str)
+	package = get_node_or_null("Props/Package")
+	bun = get_node_or_null("Props/Bun")
+	if package == null or bun == null:
+		var parent: Node3D = counter if counter else self
+		package = Props.spawn("package")
+		package.position = Vector3(0.15, 1.04, 0.1) if counter else Vector3(-0.25, 1.04, -0.05)
+		parent.add_child(package)
+		bun = Props.spawn("bun")
+		bun.position = Vector3(-0.05, 1.04, 0.3) if counter else Vector3(-0.45, 1.04, 0.15)
+		parent.add_child(bun)
 	package.visible = false
-	parent.add_child(package)
-	# Panecillo con un ojo marcado en la corteza
-	bun = Node3D.new()
-	bun.position = Vector3(-0.05, 1.04, 0.3) if counter else Vector3(-0.45, 1.04, 0.15)
-	var bm := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = 0.09; s.height = 0.18
-	bm.mesh = s; bm.material_override = _mat(Color("#c07a30")); bm.scale = Vector3(1.2, 0.75, 1.0); bm.position.y = 0.07
-	bun.add_child(bm)
-	eye_cut = MeshInstance3D.new(); var tm := TorusMesh.new(); tm.inner_radius = 0.02; tm.outer_radius = 0.03
-	eye_cut.mesh = tm
-	var em := StandardMaterial3D.new(); em.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; em.albedo_color = Color("#5a2e0c")
-	eye_cut.material_override = em
-	eye_cut.position = Vector3(0, 0.13, 0.03); eye_cut.rotation.x = 0.7; eye_cut.scale.x = 1.8
-	bun.add_child(eye_cut)
 	bun.visible = false
-	parent.add_child(bun)
+	eye_cut = bun.get_node("EyeCut")
+	# el color del ojo se anima: material propio para no tocar el de la escena
+	eye_cut.material_override = eye_cut.material_override.duplicate()
 
 
 func _shot_valero(tight := false) -> Dictionary:

@@ -28,7 +28,7 @@ var eye_on := false
 var look_down := false
 var step_acc := 0.0
 var page_t := 4.0
-var phone: MeshInstance3D
+var phone: Node3D
 var phone_light: OmniLight3D
 var bag: Node3D
 var moon: MeshInstance3D
@@ -45,47 +45,71 @@ var fx: StreetFX   # árboles 3D, farolas reales y lo que se disuelve si tapa a 
 var fog_col := Color("#0b0c18")
 
 
+func setup_environment(e: Environment, c: Camera3D) -> void:
+	fog(e, fog_col, 14.0, 70.0)
+	e.ambient_light_color = Color("#2a3460")
+	e.ambient_light_energy = 0.9
+	e.glow_intensity = 0.9
+	c.fov = 48.0
+
+
+func make_lights(holder: Node3D, level: String) -> void:
+	super(holder, level)
+	var moon_l := DirectionalLight3D.new()
+	moon_l.name = "MoonLight"
+	moon_l.light_color = Color("#8a9ad0"); moon_l.light_energy = 0.35
+	# sombras suaves de la luna (las farolas y el coche ponen las suyas)
+	moon_l.shadow_enabled = true
+	moon_l.light_angular_distance = 1.5
+	moon_l.shadow_opacity = 0.7
+	moon_l.directional_shadow_max_distance = 40.0
+	holder.add_child(moon_l)
+	moon_l.look_at_from_position(Vector3(-10, 30, -40), Vector3.ZERO)
+
+
 func build() -> void:
 	lvl = load_level("street")
 	portal_z = lvl.get("portalZ", 6.1)
 	bakery_z = lvl.get("bakeryZ", -37.5)
 	door_z = lvl.get("bakeryDoorZ", bakery_z + 2.0)
-	set_fog(fog_col, 14.0, 70.0)
-	env.ambient_light_color = Color("#2a3460")
-	env.ambient_light_energy = 0.9
-	env.glow_intensity = 0.9
-	cam.fov = 48.0
 	var st := add_model("res://assets/models/street.glb")
 	shutter = st.find_child("shutter", true, false)
-	Shadows.add_lights(self, lvl.get("lights", []))
-	var moon_l := DirectionalLight3D.new()
-	moon_l.light_color = Color("#8a9ad0"); moon_l.light_energy = 0.35
-	add_child(moon_l)
-	moon_l.look_at_from_position(Vector3(-10, 30, -40), Vector3.ZERO)
-	var fill := OmniLight3D.new()
-	fill.light_color = Color("#ffe0c0"); fill.light_energy = 1.1; fill.omni_range = 9.0
-	cam.add_child(fill)
-	_build_moon()
+	level_lights("street")
+	if not cam.has_node("Fill"):
+		var fill := OmniLight3D.new()
+		fill.name = "Fill"
+		fill.light_color = Color("#ffe0c0"); fill.light_energy = 1.1; fill.omni_range = 9.0
+		cam.add_child(fill)
+	moon = _prop("Moon", "moon") as MeshInstance3D
+	if not has_node("Props/Moon"):
+		moon.position = Vector3(-8, 75, -115)
+	moon_mat = moon.material_override as ShaderMaterial
 	fx = StreetFX.new()
 	add_child(fx)
 	fx.setup(st, env, lvl.get("trees", []))
 
-	# Reparto
+	# Reparto (los personajes están en el nodo Characters de street.tscn)
 	if epilogue:
+		for n in ["Dalmau", "Joan"]:
+			if has_node("Characters/" + n):
+				get_node("Characters/" + n).free()
+		for n in ["Car", "Cat"]:
+			if has_node("Props/" + n):
+				get_node("Props/" + n).free()
 		adri = place("adri", Vector3(5.75, 0.15, door_z), -PI / 2)
+		adri.position = Vector3(5.75, 0.15, door_z)
 	else:
 		adri = place("adri", Vector3(5.75, 0.15, portal_z), -PI / 2)
 		dalmau = place("dalmau", Vector3(5.6, 0.15, -10), -PI / 2, "bench")
 		dalmau.set_arm(0, -0.95, -0.12, -0.75); dalmau.set_arm(1, -0.95, 0.12, -0.75); dalmau.holding = true
-		var book := Node3D.new()
-		book.add_child(_box(Vector3(0.17, 0.012, 0.23), Color("#5a1e22"), Vector3.ZERO))
-		book.add_child(_box(Vector3(0.16, 0.02, 0.22), Color("#efe8d8"), Vector3(0, 0.012, 0)))
+		var book := Props.spawn("book")
 		book.position = Vector3(-0.05, -0.1, 0.06); book.rotation = Vector3(1.2, 0, 0.2)
 		dalmau.hands[1].add_child(book)
 		dalmau.head.rotation.x = 0.35
 		joan = place("joan", Vector3(5.05, 0.15, -20.6), -PI / 2 - 0.35)
 		joan.set_arm(0, -0.55, -0.45, -1.75); joan.set_arm(1, -0.5, 0.42, -1.8); joan.holding = true
-		var folder := _box(Vector3(0.25, 0.32, 0.035), Color("#2a6ab0"), Vector3(0.02, 0.34, 0.16))
+		var folder := Props.spawn("folder")
+		folder.position = Vector3(0.02, 0.34, 0.16)
 		folder.rotation = Vector3(-0.12, 0, 0.18)
 		joan.torso.add_child(folder)
 		people = {"dalmau": dalmau, "joan": joan}
@@ -96,8 +120,17 @@ func build() -> void:
 		adri.set_arm(1, 0.06, 0.12, -0.12)
 		adri.holding = true
 	else:
-		_build_car()
-		_build_cat()
+		car = _prop("Car", "car")
+		if not has_node("Props/Car"):
+			car.rotation.y = -PI / 2   # el morro (+x) mira hacia +z
+			car.position = Vector3(1.7, 0, -90)
+		car.visible = false
+		cat = _prop("Cat", "cat")
+		if not has_node("Props/Cat"):
+			cat.position = Vector3(4.5, 0.15, -27.5)
+			cat.rotation.y = 2.4
+		var legs: Array = cat.get_node("Legs").get_children()
+		cat_parts = {"head": cat.get_node("Head"), "tail": cat.get_node("Tail"), "legs": legs}
 		_build_explorer()
 
 	# Cámara inicial
@@ -135,76 +168,20 @@ func build() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Construcción de detalles
+# Objetos (escenas de scenes/props, colocadas en el nodo Props del nivel)
 # ---------------------------------------------------------------------------
-func _mat(c: Color, emissive := Color.BLACK) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
-	m.roughness = 0.8
-	if emissive != Color.BLACK:
-		m.emission_enabled = true
-		m.emission = emissive
-	return m
-
-
-func _box(size: Vector3, c: Color, pos: Vector3) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var b := BoxMesh.new(); b.size = size
-	mi.mesh = b
-	mi.material_override = _mat(c)
-	mi.position = pos
-	return mi
-
-
-func _sphere(r: float, c: Color, pos: Vector3, mat: Material = null) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var s := SphereMesh.new(); s.radius = r; s.height = r * 2.0; s.radial_segments = 12; s.rings = 8
-	mi.mesh = s
-	mi.material_override = mat if mat else _mat(c)
-	mi.position = pos
-	return mi
-
-
-func _capsule(r: float, h: float, c: Color) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var cm := CapsuleMesh.new(); cm.radius = r; cm.height = h + r * 2.0; cm.radial_segments = 10; cm.rings = 4
-	mi.mesh = cm
-	mi.material_override = _mat(c)
-	return mi
-
-
-func _build_moon() -> void:
-	moon = MeshInstance3D.new()
-	var q := QuadMesh.new(); q.size = Vector2(1, 1)
-	moon.mesh = q
-	moon_mat = ShaderMaterial.new()
-	moon_mat.shader = load("res://shaders/moon.gdshader")
-	moon.material_override = moon_mat
-	moon.position = Vector3(-8, 75, -115)
-	moon.scale = Vector3(30, 30, 1)
-	moon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(moon)
+func _prop(node_name: String, prop: String) -> Node3D:
+	var n: Node3D = get_node_or_null("Props/" + node_name)
+	if n == null:
+		n = Props.spawn(prop)
+		n.name = node_name
+		add_child(n)
+	return n
 
 
 func _build_bag() -> void:
-	bag = Node3D.new()
-	var paper := Color("#c9a774")
-	bag.add_child(_box(Vector3(0.2, 0.26, 0.11), paper, Vector3(0, -0.17, 0)))
-	var fold := _box(Vector3(0.2, 0.03, 0.11), paper, Vector3(0, -0.03, 0)); fold.rotation.x = 0.25
-	bag.add_child(fold)
-	var crust := Color("#c07a30")
-	match GameState.flags.get("pan", ""):
-		"payes":
-			var l := _sphere(0.085, crust, Vector3(0, -0.03, 0)); l.scale.y = 0.6; bag.add_child(l)
-		"ensaimadas":
-			var tor := MeshInstance3D.new(); var tm := TorusMesh.new(); tm.inner_radius = 0.02; tm.outer_radius = 0.08
-			tor.mesh = tm; tor.material_override = _mat(Color("#e8c48a")); tor.position.y = -0.02; tor.rotation.x = 1.4
-			bag.add_child(tor)
-		_:
-			for s in [-1.0, 1.0]:
-				var b := _capsule(0.028, 0.42, crust)
-				b.position = Vector3(s * 0.035, -0.02, 0.06 * s); b.rotation = Vector3(0.15 * s, 0, s * 0.08)
-				bag.add_child(b)
+	bag = Props.spawn("bread_bag")
+	Props.show_bread(bag, GameState.flags.get("pan", ""))
 	bag.position = Vector3(0, -0.07, 0.02)
 	bag.rotation = Vector3(0, PI / 2, 0)
 	bag.visible = epilogue
@@ -212,117 +189,38 @@ func _build_bag() -> void:
 
 
 func _build_phone() -> void:
-	phone = MeshInstance3D.new()
-	var b := BoxMesh.new(); b.size = Vector3(0.075, 0.15, 0.01)
-	phone.mesh = b
-	phone.material_override = _mat(Color("#111111"), Color("#5a7ad0"))
+	phone = Props.spawn("phone")
 	phone.position = Vector3(0, -0.1, 0.035)
 	phone.rotation = Vector3(-0.5, 0, 0)
 	phone.visible = false
 	adri.hands[0].add_child(phone)
-	phone_light = OmniLight3D.new()
-	phone_light.light_color = Color("#7a9aff"); phone_light.light_energy = 0.0; phone_light.omni_range = 1.2
-	phone_light.position.z = 0.1
-	phone.add_child(phone_light)
-
-
-func _build_car() -> void:
-	car = Node3D.new()
-	var body := Color("#d8d2c0")
-	car.add_child(_box(Vector3(4.1, 0.6, 1.75), body, Vector3(0, 0.55, 0)))
-	car.add_child(_box(Vector3(2.2, 0.5, 1.6), body.darkened(0.1), Vector3(-0.3, 1.1, 0)))
-	var glass := _box(Vector3(2.24, 0.36, 1.5), Color("#1a2230"), Vector3(-0.3, 1.1, 0))
-	car.add_child(glass)
-	for x in [-1.3, 1.3]:
-		for z in [-0.85, 0.85]:
-			var w := MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = 0.33; c.bottom_radius = 0.33; c.height = 0.22
-			w.mesh = c; w.material_override = _mat(Color("#151515")); w.rotation.x = PI / 2; w.position = Vector3(x, 0.33, z)
-			car.add_child(w)
-	for z in [-0.6, 0.6]:
-		var h := MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(0.9, 0.9)
-		h.mesh = q; h.material_override = Shadows.additive(Color("#fff6e0"), null, true); h.position = Vector3(2.1, 0.75, z)
-		car.add_child(h)
-		var tl := _sphere(0.06, Color.RED, Vector3(-2.06, 0.7, z), _mat(Color("#550000"), Color("#ff2010")))
-		car.add_child(tl)
-	var beam := MeshInstance3D.new(); var bq := PlaneMesh.new(); bq.size = Vector2(9, 3.2)
-	beam.mesh = bq; beam.material_override = Shadows.additive(Color(1, 0.95, 0.85, 0.45)); beam.position = Vector3(6.4, 0.03, 0)
-	car.add_child(beam)
-	var hl := SpotLight3D.new()
-	hl.light_color = Color("#fff2d8"); hl.light_energy = 3.0; hl.spot_range = 14.0; hl.spot_angle = 35.0
-	hl.position = Vector3(2.2, 0.8, 0); hl.rotation.y = -PI / 2; hl.rotation.x = -0.1
-	car.add_child(hl)
-	car.rotation.y = -PI / 2   # el morro (+x) mira hacia +z
-	car.position = Vector3(1.7, 0, -90)
-	car.visible = false
-	add_child(car)
-
-
-func _build_cat() -> void:
-	cat = Node3D.new()
-	var fur := Color("#2a2420")
-	var body := _capsule(0.09, 0.26, fur); body.rotation.x = PI / 2; body.position.y = 0.2
-	cat.add_child(body)
-	var head := Node3D.new(); head.position = Vector3(0, 0.3, 0.2)
-	cat.add_child(head)
-	head.add_child(_sphere(0.075, fur, Vector3.ZERO))
-	var eye_m := StandardMaterial3D.new(); eye_m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; eye_m.albedo_color = Color("#d8ff6a")
-	for s in [-1.0, 1.0]:
-		var ear := MeshInstance3D.new(); var cn := CylinderMesh.new(); cn.top_radius = 0.0; cn.bottom_radius = 0.03; cn.height = 0.06; cn.radial_segments = 4
-		ear.mesh = cn; ear.material_override = _mat(fur); ear.position = Vector3(s * 0.045, 0.07, -0.01)
-		head.add_child(ear)
-		head.add_child(_sphere(0.012, Color.WHITE, Vector3(s * 0.03, 0.01, 0.065), eye_m))
-	var tail := _capsule(0.02, 0.28, fur); tail.position = Vector3(0, 0.3, -0.22); tail.rotation.x = -0.6
-	cat.add_child(tail)
-	var legs := []
-	for xz in [[-0.05, 0.12], [0.05, 0.12], [-0.05, -0.12], [0.05, -0.12]]:
-		var l := MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = 0.018; c.bottom_radius = 0.016; c.height = 0.16; c.radial_segments = 5
-		l.mesh = c; l.material_override = _mat(fur); l.position = Vector3(xz[0], 0.08, xz[1])
-		cat.add_child(l); legs.append(l)
-	var sh := MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(0.5, 0.5); q.orientation = PlaneMesh.FACE_Y
-	sh.mesh = q; sh.material_override = Shadows.blob_material(); sh.position.y = 0.01
-	cat.add_child(sh)
-	cat_parts = {"head": head, "tail": tail, "legs": legs}
-	cat.position = Vector3(4.5, 0.15, -27.5)
-	cat.rotation.y = 2.4
-	add_child(cat)
+	phone_light = phone.get_node("ScreenLight")
 
 
 func _build_explorer() -> void:
-	var shop: Dictionary = lvl.get("shopZ", {})
 	explorer = Explorer.new(adri, ui)
 	explorer.walk_speed = 1.75
 	explorer.run_speed = 3.9
-	explorer.items = [
-		{"label": "Hablar con Dalmau", "pos": Vector3(5.6, 0, -10), "r": 2.0, "use": func():
-			_talk("dalmau_again" if GameState.flags.get("dalmau", false) else "dalmau", dalmau)},
-		{"label": "Hablar con Joan Botella", "pos": Vector3(5.05, 0, -20.6), "r": 1.9, "use": func():
-			_talk("joan_again" if GameState.flags.get("joan", false) else "joan", joan)},
-		{"label": "Entrar en la panadería Valero", "pos": Vector3(5.75, 0, door_z), "r": 1.7, "use": func():
-			leaving = true
-			_talk("puerta", null)},
-		_examine("x_portal", "Mirar el portal de Aleix", Vector3(5.95, 0, portal_z), 1.4),
-		_examine("x_farmacia", "Mirar la cruz de la farmacia", Vector3(-5.6, 0, lvl.get("pharmacyZ", -15)), 2.4),
-		_examine("x_bar", "Mirar dentro del Bar Lluís", Vector3(5.8, 0, shop.get("BAR LLUÍS", -12.5)), 2.2),
-		_examine("x_pixel", "Mirar el escaparate", Vector3(5.8, 0, shop.get("PÍXEL", -5.5)), 2.2),
-		_examine("x_parada", "Mirar el panel del L9", Vector3(4.7, 0, -22.2), 1.3),
-		_examine("x_contenedor", "Leer el contenedor", Vector3(-2.4, 0, -24), 1.5),
-		_examine("x_coche", "Mirar el coche aparcado", Vector3(-1.45, 0, -9), 1.5),
-		_examine("x_luna", "Mirar la luna", Vector3(0.2, 0, -31.5), 2.2),
-		_examine("x_pizarra", "Leer la pizarra", Vector3(5.1, 0, door_z - 2.2), 1.3),
-	]
-	var col: Dictionary = lvl.get("col", {})
-	explorer.circles = col.get("circles", []).duplicate()
-	explorer.circles.append_array([{"x": 5.6, "z": -10.0, "r": 0.45}, {"x": 5.05, "z": -20.6, "r": 0.35}])
-	explorer.boxes = col.get("boxes", []).duplicate()
+	explorer.items = explorer_items(_use)
+	# Las paredes y obstáculos son los StaticBody3D del nodo Colliders
+	if not has_node("Colliders"):
+		var col: Dictionary = lvl.get("col", {})
+		explorer.circles = col.get("circles", []).duplicate()
+		explorer.boxes = col.get("boxes", []).duplicate()
 	explorer.boxes.append(car_box)
 	explorer.bounds = {"x0": -5.75, "x1": 5.85, "z0": -60.0, "z1": portal_z + 1.5}
 	explorer.marker = func(): return {"pos": Vector3(5.9, 3.0, door_z), "label": "Panadería"}
 
 
-func _examine(key: String, label: String, pos: Vector3, r: float) -> Dictionary:
-	return {"label": label, "pos": pos, "r": r, "cond": func(): return not seen.has(key), "use": func():
-		seen[key] = true
-		_talk(key, null)}
+func _use(it: Interactable) -> void:
+	match it.kind:
+		"talk":
+			_talk(it.current_entry(), it.get_node_or_null(it.npc) as Person)
+		"exit":
+			leaving = true
+			_talk(it.current_entry(), null)
+		_:
+			_talk(it.current_entry(), null)
 
 
 func _talk(key: String, other) -> void:

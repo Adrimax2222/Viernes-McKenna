@@ -1,0 +1,652 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1_xjfbv"]
+[ext_resource type="Texture2D" path="res://assets/ui/bun.png" id="2_bma8u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fct72"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+border_color = Color(1, 1, 1, 0)
+
+[sub_resource type="SystemFont" id="SystemFont_ru5ln"]
+font_names = PackedStringArray("Impact", "Anton", "Arial Black", "Sans-Serif")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1bdg"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 1)
+border_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrkc0"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.78)
+border_width_left = 5
+border_color = Color(0.89411765, 0.28235295, 0.22745098, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_yvtb5"]
+font_names = PackedStringArray("Segoe UI", "Inter", "Arial", "Sans-Serif")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k7elv"]
+bg_color = Color(0.06, 0.04, 0.09, 0.94)
+skew = Vector2(-0.06, 0)
+border_width_bottom = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fftnl"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+skew = Vector2(-0.2, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxde6"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.82)
+border_width_left = 5
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opxtl"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.050980393, 0.050980393, 0.0627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16862746, 0.16862746, 0.1882353, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crnce"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+border_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0n6o"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.04, 0.03, 0.06, 0.95)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aq72h"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.04, 0.03, 0.06, 0.96)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[node name="UI" type="CanvasLayer" unique_id=2054169183]
+process_mode = 3
+layer = 10
+script = ExtResource("1_xjfbv")
+
+[node name="Root" type="Control" parent="." unique_id=1643640564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+metadata/ui_var = "root"
+
+[node name="Hud" type="VBoxContainer" parent="Root" unique_id=1379192421]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 74.0
+alignment = 2
+metadata/ui_var = "hud"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/Hud" unique_id=1729535789]
+layout_mode = 2
+alignment = 2
+
+[node name="TimePanel" type="PanelContainer" parent="Root/Hud/HBoxContainer" unique_id=697614388]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fct72")
+
+[node name="HudTime" type="Label" parent="Root/Hud/HBoxContainer/TimePanel" unique_id=1586201610]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 20
+metadata/ui_var = "hud_time"
+
+[node name="HudDay" type="Label" parent="Root/Hud/HBoxContainer" unique_id=456877431]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 44
+text = "VIE"
+metadata/ui_var = "hud_day"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Root/Hud" unique_id=800533493]
+layout_mode = 2
+alignment = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/Hud/HBoxContainer2" unique_id=1672936414]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v1bdg")
+
+[node name="HudPlace" type="Label" parent="Root/Hud/HBoxContainer2/PanelContainer" unique_id=541327501]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 13
+metadata/ui_var = "hud_place"
+
+[node name="ObjectivePanel" type="PanelContainer" parent="Root" unique_id=1006952293]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 100.0
+offset_right = -16.0
+offset_bottom = 130.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qrkc0")
+metadata/ui_var = "objective_panel"
+
+[node name="ObjectiveLabel" type="Label" parent="Root/ObjectivePanel" unique_id=1025193151]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+metadata/ui_var = "objective_label"
+
+[node name="PortraitFrame" type="Control" parent="Root" unique_id=1534926060]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -640.0
+offset_right = -20.0
+offset_bottom = -160.0
+mouse_filter = 2
+metadata/ui_var = "portrait_frame"
+
+[node name="Portrait" type="TextureRect" parent="Root/PortraitFrame" unique_id=1966140624]
+visible = false
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 480.0
+pivot_offset = Vector2(240, 480)
+expand_mode = 1
+stretch_mode = 5
+metadata/ui_var = "portrait"
+
+[node name="Box" type="Control" parent="Root" unique_id=121273817]
+visible = false
+anchors_preset = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -200.0
+offset_right = -40.0
+offset_bottom = -18.0
+metadata/ui_var = "box"
+
+[node name="Panel" type="Panel" parent="Root/Box" unique_id=1989180659]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k7elv")
+
+[node name="SpeakerTag" type="PanelContainer" parent="Root/Box" unique_id=439568685]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -26.0
+offset_right = 14.0
+offset_bottom = -26.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fftnl")
+metadata/ui_var = "speaker_tag"
+
+[node name="SpeakerLabel" type="Label" parent="Root/Box/SpeakerTag" unique_id=502977024]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 30
+metadata/ui_var = "speaker_label"
+
+[node name="TextLabel" type="RichTextLabel" parent="Root/Box" unique_id=1354275446]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 34.0
+offset_right = -32.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/normal_font_size = 22
+scroll_active = false
+metadata/ui_var = "text_label"
+
+[node name="Hint" type="Label" parent="Root/Box" unique_id=941072409]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -34.0
+offset_right = -44.0
+offset_bottom = -34.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 20
+text = "▼"
+metadata/ui_var = "hint"
+
+[node name="NameRow" type="HBoxContainer" parent="Root/Box" unique_id=923645434]
+visible = false
+layout_mode = 0
+offset_left = 32.0
+offset_top = 96.0
+offset_right = 32.0
+offset_bottom = 96.0
+metadata/ui_var = "name_row"
+
+[node name="NameEdit" type="LineEdit" parent="Root/Box/NameRow" unique_id=757855242]
+custom_minimum_size = Vector2(320, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+max_length = 16
+metadata/ui_var = "name_edit"
+
+[node name="Ok" type="Button" parent="Root/Box/NameRow" unique_id=1223544012]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 20
+text = "Aceptar"
+
+[node name="ChoicesBox" type="VBoxContainer" parent="Root" unique_id=744403975]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -170.0
+offset_right = -80.0
+offset_bottom = 30.0
+theme_override_constants/separation = 10
+metadata/ui_var = "choices_box"
+
+[node name="PromptPanel" type="PanelContainer" parent="Root" unique_id=2032466407]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -86.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bxde6")
+metadata/ui_var = "prompt_panel"
+
+[node name="PromptLabel" type="Label" parent="Root/PromptPanel" unique_id=1298767542]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 18
+metadata/ui_var = "prompt_label"
+
+[node name="MarkerCtl" type="Control" parent="Root" unique_id=848639837]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+metadata/ui_var = "marker_ctl"
+
+[node name="ColorRect" type="ColorRect" parent="Root/MarkerCtl" unique_id=14108735]
+layout_mode = 0
+offset_left = -7.0
+offset_top = -40.0
+offset_right = 7.0
+offset_bottom = -26.0
+rotation = 0.7853982
+pivot_offset = Vector2(7, 7)
+color = Color(1, 0.827451, 0.41960785, 1)
+
+[node name="MarkerLabel" type="Label" parent="Root/MarkerCtl" unique_id=884939874]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -22.0
+offset_right = 80.0
+offset_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+metadata/ui_var = "marker_label"
+
+[node name="HelpLabel" type="Label" parent="Root" unique_id=1045177741]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_top = 70.0
+offset_right = -330.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 15
+text = "Tú mandas.  WASD o flechas para andar · Shift para correr · E o Espacio para interactuar"
+metadata/ui_var = "help_label"
+
+[node name="SkipLabel" type="Label" parent="Root" unique_id=914343413]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -60.0
+offset_right = -140.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 16
+text = "Pulsa Espacio para saltar el viaje"
+metadata/ui_var = "skip_label"
+
+[node name="Banner" type="Control" parent="Root" unique_id=1644689116]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+metadata/ui_var = "banner"
+
+[node name="Band" type="ColorRect" parent="Root/Banner" unique_id=184550368]
+layout_mode = 0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -90.0
+offset_right = 200.0
+offset_bottom = 90.0
+rotation = -0.1
+pivot_offset = Vector2(900, 90)
+color = Color(0.89411765, 0.28235295, 0.22745098, 1)
+
+[node name="K" type="Label" parent="Root/Banner" unique_id=884971961]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -110.0
+offset_right = -70.0
+offset_bottom = -110.0
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "MISIÓN 1"
+
+[node name="T" type="Label" parent="Root/Banner" unique_id=1035770145]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -80.0
+offset_right = -170.0
+offset_bottom = -80.0
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 96
+text = "EL PAN"
+
+[node name="O" type="Label" parent="Root/Banner" unique_id=582089451]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 40.0
+offset_right = -250.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 20
+text = "Compra pan en la panadería Valero antes de las 21:00"
+
+[node name="PhonePanel" type="PanelContainer" parent="Root" unique_id=789934323]
+visible = false
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 0
+offset_left = 60.0
+offset_top = 180.0
+offset_right = 60.0
+offset_bottom = 180.0
+rotation = -0.05
+theme_override_styles/panel = SubResource("StyleBoxFlat_opxtl")
+metadata/ui_var = "phone_panel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/PhonePanel" unique_id=601058687]
+layout_mode = 2
+
+[node name="PhoneClock" type="Label" parent="Root/PhonePanel/VBoxContainer" unique_id=1102480593]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 12
+text = "21:04"
+metadata/ui_var = "phone_clock"
+
+[node name="Label" type="Label" parent="Root/PhonePanel/VBoxContainer" unique_id=622656359]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 17
+text = "Los del salón"
+
+[node name="Label2" type="Label" parent="Root/PhonePanel/VBoxContainer" unique_id=1884505844]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_fonts/font = SubResource("SystemFont_yvtb5")
+theme_override_font_sizes/font_size = 11
+text = "Aleix, Gabriel, Víctor, tú"
+
+[node name="PhoneMsgs" type="VBoxContainer" parent="Root/PhonePanel/VBoxContainer" unique_id=689094167]
+layout_mode = 2
+theme_override_constants/separation = 6
+metadata/ui_var = "phone_msgs"
+
+[node name="ItemPanel" type="VBoxContainer" parent="Root" unique_id=119374465]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 60.0
+metadata/ui_var = "item_panel"
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/ItemPanel" unique_id=1165375577]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_crnce")
+
+[node name="Label" type="Label" parent="Root/ItemPanel/PanelContainer" unique_id=1768470043]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 18
+text = "OBJETO CONSEGUIDO"
+
+[node name="TextureRect" type="TextureRect" parent="Root/ItemPanel" unique_id=1979302318]
+custom_minimum_size = Vector2(220, 170)
+layout_mode = 2
+texture = ExtResource("2_bma8u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ItemPanel" unique_id=765476591]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 40
+text = "Panecillo marcado"
+
+[node name="ToastBox" type="VBoxContainer" parent="Root" unique_id=87658839]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 24.0
+offset_bottom = 80.0
+metadata/ui_var = "toast_box"
+
+[node name="Fade" type="ColorRect" parent="Root" unique_id=1679592477]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+metadata/ui_var = "fade"
+
+[node name="PausePanel" type="PanelContainer" parent="Root" unique_id=1013186081]
+visible = false
+custom_minimum_size = Vector2(400, 430)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -215.0
+offset_right = -200.0
+offset_bottom = -215.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x0n6o")
+metadata/ui_var = "pause_panel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/PausePanel" unique_id=1094485438]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/PausePanel/VBoxContainer" unique_id=677544837]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 44
+text = "PAUSA"
+
+[node name="resume" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=2067794760]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Continuar"
+
+[node name="speed" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=2037736469]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Velocidad del texto"
+
+[node name="auto" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=337600616]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Avance automático: no"
+
+[node name="quality" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=779876563]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Gráficos: altos"
+
+[node name="log" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=1361331055]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Historial (H)"
+
+[node name="restart" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=1262762092]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Reiniciar la demo"
+
+[node name="title" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=152876590]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Menú principal"
+
+[node name="quit" type="Button" parent="Root/PausePanel/VBoxContainer" unique_id=1403461146]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_ru5ln")
+theme_override_font_sizes/font_size = 22
+text = "Salir del juego"
+
+[node name="LogPanel" type="PanelContainer" parent="Root" unique_id=28908701]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 60.0
+offset_right = -120.0
+offset_bottom = -60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aq72h")
+metadata/ui_var = "log_panel"
+
+[node name="LogText" type="RichTextLabel" parent="Root/LogPanel" unique_id=1944009283]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+bbcode_enabled = true
+scroll_following = true
+metadata/ui_var = "log_text"

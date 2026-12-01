@@ -1,6 +1,6 @@
 # Viernes Mckenna: proyecto de Godot 4
 
-Este es el proyecto real del juego. Contiene toda la demo de la versión web (v0.5), pasada a Godot 4:
+Este es el proyecto real del juego. Contiene toda la demo de la versión web, pasada a Godot 4 y montada con escenas que se ven y se editan en el editor:
 
 1. El viaje con el Ente.
 2. El salón de Aleix, que es jugable.
@@ -11,7 +11,7 @@ Este es el proyecto real del juego. Contiene toda la demo de la versión web (v0
 
 ## Cómo abrirlo
 
-1. Instala **Godot 4.3** o una versión más nueva (la normal, no hace falta la .NET).
+1. Instala **Godot 4.3** o una versión más nueva (la normal, no hace falta la .NET). Está probado con la 4.7.
 2. En el gestor de proyectos, pulsa **Importar** y elige el archivo `project.godot` de esta carpeta.
 3. La primera vez tarda un poco: Godot importa los modelos, los sonidos y las texturas.
 4. Pulsa **F5** (o el botón ▶) para jugar.
@@ -37,41 +37,79 @@ También se puede arrancar en bajos con `godot --path . -- --baja`.
 | Pausa (velocidad de texto, auto, reiniciar...) | Esc | Start |
 | Historial de diálogo | H | — |
 
-## Estructura
+## Todo está en escenas (se ve y se edita en el editor)
+
+Desde la versión 0.6 el juego está montado como un proyecto normal de Godot: cada personaje, objeto, zona y pantalla es una escena `.tscn` que puedes abrir con doble clic en el panel **Sistema de archivos** (abajo a la izquierda).
+
+| Carpeta | Qué hay |
+|---|---|
+| `scenes/main.tscn` | La escena principal: interfaz (UI), post-proceso (PostFX), pantallas y el hueco donde se carga cada zona (Level) |
+| `scenes/levels/` | Las zonas: `ente_trip` (el viaje), `salon`, `street` (la calle y el epílogo) y `bakery` (la panadería) |
+| `scenes/characters/` | Los 7 personajes. Cada uno es un CharacterBody3D con su modelo, su cápsula de colisión y su sombra |
+| `scenes/props/` | Objetos: coche, gato, libro de Dalmau, carpeta de Joan, bolsa del pan, móvil, luna, paquete, panecillo y el Ente |
+| `scenes/ui/` | La interfaz del juego (`game_ui`), el título y «Misión cumplida» |
+
+Cada zona tiene siempre los mismos nodos:
+
+- **WorldEnvironment**: niebla, luz ambiente, brillo. Lo que cambies aquí es lo que sale en el juego.
+- **Camera3D**: la cámara (con una luz de relleno, **Fill**). Durante el juego la mueve el script.
+- **Lights**: las luces de la zona. Muévelas, cambia su color o añade más.
+- **Set**: el escenario (`assets/models/*.glb`).
+- **Characters**: los personajes que hay en la zona. Se pueden mover y girar; en el Inspector, **Start Pose** es la postura inicial (de pie, sentado, tumbado...).
+- **Props**: objetos sueltos (el coche, el gato, la luna...).
+- **Interactables**: los puntos con los que Adri puede interactuar. Cada uno dibuja un aro dorado en el editor con su radio. En el Inspector: `Label` (el aviso), `Entry` (la entrada del guion en `data/dialogue`), `Kind` (hablar, mirar o salir), `Npc` (a quién se mira), `Radius` y `Once`. Para añadir uno nuevo, duplica uno (Ctrl+D), muévelo y cambia el texto y la entrada.
+- **Colliders**: las paredes y obstáculos invisibles (formas azules). Mueve o añade CollisionShape3D para cambiar por dónde se puede andar.
+
+Para probar una zona suelta, pon `--scene=calle` (o salon, panaderia, epilogo, viaje) en los argumentos (ver más abajo) y pulsa F5. Con F6 no funciona, porque las zonas necesitan la interfaz de `main.tscn`.
+
+La lógica (qué pasa en cada momento, las cámaras de cada frase, las animaciones) sigue en los scripts de `scripts/scenes/`.
+
+### Regenerar las escenas
+
+`tools/generar_escenas.tscn` vuelve a crear todas las escenas a partir de los datos. **Sobrescribe tus cambios**, así que úsalo solo si quieres empezar de cero:
+
+```
+godot --headless --path . res://tools/generar_escenas.tscn
+godot --headless --path . res://tools/generar_escenas.tscn -- --solo=props,characters
+```
+
+## Estructura de los scripts
 
 ```
 project.godot            Configuración, autoloads y controles (Proyecto > Ajustes > Mapa de entrada)
-scenes/main.tscn         Escena principal (solo carga scripts/main.gd)
 scripts/
-  main.gd                Gestor de escenas, título, «Misión cumplida» y avance
+  main.gd                Gestor de escenas: título -> zonas -> «Misión cumplida»
   core/
-    game_state.gd        Estado de la partida: stats, relaciones, flags, reloj (autoload GameState)
+    game_state.gd        Estado de la partida: stats, relaciones, flags, reloj, calidad (autoload GameState)
     dialogue_runner.gd   Lee los guiones JSON nodo a nodo
     sound.gd             Efectos y música con fundidos (autoload Sound)
-  ui/game_ui.gd          Toda la interfaz: diálogo, retratos, opciones, HUD, móvil, pausa...
+  ui/
+    game_ui.gd           La interfaz: diálogo, retratos, opciones, HUD, móvil, pausa...
+    title_screen.gd      Pantalla de título
+    mission_screen.gd    «Misión cumplida» y el avance de la misión 2
+    ui_kit.gd            Fuentes, botones y fondos comunes
   world/
-    person.gd            Personajes 3D: poses, andar/correr, gestos, mirar, caras animadas
-    explorer.gd          Control del jugador: movimiento, colisiones, objetos, marcador
+    person.gd            Personajes: poses, andar/correr, gestos, mirar, caras animadas
+    explorer.gd          Control del jugador (física de Godot), objetos y marcador
+    interactable.gd      Los puntos de interacción de las zonas
+    props.gd             Cómo se construyen los objetos (para regenerarlos)
+    ente_model.gd        Materiales y brillos del Ente (también en el editor)
+    street_fx.gd         Árboles 3D, farolas y niebla volumétrica de la calle
     smooth_cam.gd        Cámara con suavizado
     shadows.gd           Materiales compartidos (sombras, brillos) y luces de los niveles
-    street_fx.gd         Calle: árboles 3D con viento, farolas reales, niebla volumétrica y lo que se vuelve translúcido si tapa a Adri
   scenes/
-    base_scene.gd        Base de las escenas 3D (cámara, entorno, post-proceso, diálogo)
-    ente_trip.gd         Escena 1: túnel, hiperespacio y el Ente
-    salon.gd             Escena 2: el salón (jugable)
-    street.gd            Escenas 3 y 5: la calle (jugable) y el epílogo
-    bakery.gd            Escena 4: la panadería Valero
-shaders/                 Hojas de los árboles, fondo del viaje, piel de obsidiana, ojos, plumas, halo, nubes, luna, post-proceso
+    base_scene.gd        Base de las zonas (cámara, entorno, post-proceso, diálogo)
+    ente_trip.gd         El viaje: túnel, hiperespacio y el Ente
+    salon.gd             El salón (jugable)
+    street.gd            La calle (jugable) y el epílogo
+    bakery.gd            La panadería Valero
+tools/generar_escenas.*  Generador de las escenas
+shaders/                 Fondo del viaje, piel de obsidiana, ojos, plumas, halo, nubes, luna, follaje, post-proceso
 data/
   dialogue/*.json        Los guiones (aquí se cambian los textos)
   characters.json        Nombres y colores de cada personaje
-  levels/*.json          Luces y colisiones de cada nivel
-assets/
-  models/                Escenarios, el Ente y los 7 personajes (.glb)
-  faces/                 Caras por expresión, boca y parpadeo
-  portraits/             Ilustraciones del equipo para los diálogos
-  audio/                 Efectos y músicas (.wav)
-  ui/                    Imágenes de la interfaz
+  levels/*.json          Luces y colisiones originales de cada nivel
+assets/                  Modelos (.glb), caras, retratos, audio e imágenes de la interfaz
 ```
 
 ## Cambiar los diálogos

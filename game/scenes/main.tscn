@@ -1,6 +1,32 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Shader" path="res://shaders/post.gdshader" id="2_jyhfs"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="3_tbgi4"]
 
-[node name="Main" type="Node"]
-script = ExtResource("1")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tefeu"]
+shader = ExtResource("2_jyhfs")
+shader_parameter/aberr = null
+shader_parameter/vignette = null
+shader_parameter/grain = null
+shader_parameter/warp = null
+shader_parameter/tint = null
+
+[node name="Main" type="Node" unique_id=1766704648]
+script = ExtResource("1_sugp2")
+
+[node name="Level" type="Node" parent="." unique_id=1825093861]
+
+[node name="Screens" type="CanvasLayer" parent="." unique_id=535000746]
+
+[node name="PostFX" type="CanvasLayer" parent="." unique_id=638921422]
+layer = 5
+
+[node name="Rect" type="ColorRect" parent="PostFX" unique_id=111726010]
+material = SubResource("ShaderMaterial_tefeu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="UI" parent="." unique_id=2054169183 instance=ExtResource("3_tbgi4")]

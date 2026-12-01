@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vg8dn"]
+albedo_color = Color(0.7529412, 0.47843137, 0.1882353, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_fllj8"]
+radius = 0.09
+height = 0.18
+radial_segments = 16
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx680"]
+shading_mode = 0
+albedo_color = Color(0.3529412, 0.18039216, 0.047058824, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_vvy8p"]
+inner_radius = 0.02
+outer_radius = 0.03
+
+[node name="Bun" type="Node3D" unique_id=705427952]
+
+[node name="Bread" type="MeshInstance3D" parent="." unique_id=100756592]
+transform = Transform3D(1.2, 0, 0, 0, 0.75, 0, 0, 0, 1, 0, 0.07, 0)
+material_override = SubResource("StandardMaterial3D_vg8dn")
+mesh = SubResource("SphereMesh_fllj8")
+
+[node name="EyeCut" type="MeshInstance3D" parent="." unique_id=443616561]
+transform = Transform3D(1.8, 0, 0, 0, 0.7648422, -0.64421767, 0, 0.64421767, 0.7648422, 0, 0.13, 0.03)
+material_override = SubResource("StandardMaterial3D_cx680")
+mesh = SubResource("TorusMesh_vvy8p")

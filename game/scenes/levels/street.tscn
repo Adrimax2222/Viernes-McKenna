@@ -1,0 +1,1022 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/street.gd" id="1_tgoru"]
+[ext_resource type="PackedScene" path="res://assets/models/street.glb" id="2_0lly4"]
+[ext_resource type="PackedScene" path="res://scenes/characters/adri.tscn" id="3_q3tp4"]
+[ext_resource type="PackedScene" path="res://scenes/characters/dalmau.tscn" id="4_0cw2f"]
+[ext_resource type="PackedScene" path="res://scenes/characters/joan.tscn" id="5_ffb22"]
+[ext_resource type="PackedScene" path="res://scenes/props/car.tscn" id="6_s3amv"]
+[ext_resource type="PackedScene" path="res://scenes/props/cat.tscn" id="7_dg7wr"]
+[ext_resource type="PackedScene" path="res://scenes/props/moon.tscn" id="8_n3r23"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="9_8tfoe"]
+
+[sub_resource type="Environment" id="Environment_f7rds"]
+background_mode = 1
+background_color = Color(0.043137256, 0.047058824, 0.09411765, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16470589, 0.20392157, 0.3764706, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.043137256, 0.047058824, 0.09411765, 1)
+fog_density = 1.0
+fog_depth_begin = 14.0
+fog_depth_end = 70.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bsm1w"]
+radius = 0.32
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gs4jy"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wf3pq"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xehnt"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_46kb1"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ja1a4"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dpxhw"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ieuwi"]
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6j6pl"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6gshd"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qjb6f"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nhva4"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c3g2w"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o0bc6"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c20rq"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g85mm"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a4hra"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_njw64"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wwd2n"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t162r"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xjsxh"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_eaurf"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_auqhl"]
+radius = 0.26
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7fin6"]
+radius = 0.75
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xkwpr"]
+radius = 0.12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tddnw"]
+radius = 0.12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_etb5l"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b03td"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uj2ty"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2ljen"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hgb8f"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wphw1"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_amvho"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t02vr"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yf5pm"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mrhxb"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u15rs"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_svlbx"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tf4si"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2w1yg"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hnprr"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ye1ia"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d5h5l"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h24ll"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7umom"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xdpak"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a1tnl"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gdwwr"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_26xtv"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bk0ap"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n0fwq"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0a28f"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p1v7x"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7mc2d"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ta6vi"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m65d3"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n4rq0"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rsvj6"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_46c3j"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cflnc"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4rb43"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ilajo"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2y0s3"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p3wmq"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rnbyg"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bie36"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fpkux"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w85kq"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_58u1m"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6vkha"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cqww8"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_quwty"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_62g7y"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ynv7d"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jjus4"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_32v1b"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yw8vj"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m8206"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_r8524"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rbpxs"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5e1yb"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wlowo"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_15vxs"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0md15"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w555a"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d7rlr"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_eep5q"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rw71s"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rbam7"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wixk3"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l1gt2"]
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1og68"]
+radius = 0.08
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bo6gg"]
+size = Vector3(1.9, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vbr8u"]
+size = Vector3(1.9, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6fs6"]
+size = Vector3(1.9, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ejsrj"]
+size = Vector3(1.9, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_of3sk"]
+size = Vector3(1.9, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vek4y"]
+size = Vector3(1.9, 2, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l3g4g"]
+size = Vector3(1.1, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8xrmk"]
+size = Vector3(1.1, 2, 1.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vk7kb"]
+size = Vector3(1.1, 2, 1.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1dtjo"]
+size = Vector3(1.1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_06q7v"]
+size = Vector3(0.75, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cknb5"]
+size = Vector3(1.4, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wgndh"]
+size = Vector3(1.4, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8l1s6"]
+size = Vector3(0.5, 2, 68.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nk5yc"]
+size = Vector3(0.5, 2, 68.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uw48w"]
+size = Vector3(11.6, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_svohy"]
+size = Vector3(11.6, 2, 0.5)
+
+[node name="Street" type="Node3D" unique_id=684765557]
+script = ExtResource("1_tgoru")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=470170123]
+environment = SubResource("Environment_f7rds")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1365227344]
+transform = Transform3D(0.7270132, 0.041522548, -0.68536687, 0, 0.9981698, 0.060473528, 0.6866235, -0.043965053, 0.72568256, 2, 1.55, 9.3)
+current = true
+fov = 48.0
+near = 0.03
+far = 400.0
+
+[node name="Fill" type="OmniLight3D" parent="Camera3D" unique_id=630736989]
+light_color = Color(1, 0.8784314, 0.7529412, 1)
+light_energy = 1.1
+omni_range = 9.0
+
+[node name="Lights" type="Node3D" parent="." unique_id=30205632]
+
+[node name="Lamp0" type="OmniLight3D" parent="Lights" unique_id=1013960278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.2, -37.5)
+light_color = Color(1, 0.5254902, 0.16078432, 1)
+light_energy = 2.56
+light_volumetric_fog_energy = 0.35
+omni_range = 8.0
+omni_attenuation = 1.4
+
+[node name="Lamp1" type="OmniLight3D" parent="Lights" unique_id=1954004668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 3.6, -19.2)
+light_color = Color(0.050980393, 1, 0.21568628, 1)
+light_energy = 1.28
+light_volumetric_fog_energy = 0.35
+omni_range = 7.0
+omni_attenuation = 1.4
+
+[node name="Lamp2" type="OmniLight3D" parent="Lights" unique_id=1788274719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 4.4, 9)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="Lamp3" type="OmniLight3D" parent="Lights" unique_id=733193416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 4.4, -2)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="Lamp4" type="OmniLight3D" parent="Lights" unique_id=1640291836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 4.4, -13)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="Lamp5" type="OmniLight3D" parent="Lights" unique_id=1580624842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 4.4, -24)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="Lamp6" type="OmniLight3D" parent="Lights" unique_id=1571572720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 4.4, -35)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="Lamp7" type="OmniLight3D" parent="Lights" unique_id=2139164127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 4.4, -46)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="Lamp8" type="OmniLight3D" parent="Lights" unique_id=1289693585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 4.4, -57)
+light_color = Color(1, 0.45490196, 0.14117648, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 0.35
+omni_range = 10.0
+omni_attenuation = 1.4
+
+[node name="MoonLight" type="DirectionalLight3D" parent="Lights" unique_id=1474047906]
+transform = Transform3D(-0.97014254, 0.1426954, -0.19611606, 0, 0.8086075, 0.5883484, 0.24253555, 0.5707818, -0.78446454, -10, 30, -40)
+light_color = Color(0.5411765, 0.6039216, 0.8156863, 1)
+light_energy = 0.35
+light_angular_distance = 1.5
+shadow_enabled = true
+shadow_opacity = 0.7
+directional_shadow_max_distance = 40.0
+
+[node name="Set" parent="." unique_id=1668430057 instance=ExtResource("2_0lly4")]
+
+[node name="Characters" type="Node3D" parent="." unique_id=1657012450]
+
+[node name="Adri" parent="Characters" unique_id=1430896615 instance=ExtResource("3_q3tp4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.75, 0.15, 6.1)
+
+[node name="Dalmau" parent="Characters" unique_id=396337511 instance=ExtResource("4_0cw2f")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.6, 0.15, -10)
+start_pose = "bench"
+
+[node name="Joan" parent="Characters" unique_id=1726119698 instance=ExtResource("5_ffb22")]
+transform = Transform3D(-0.34289777, 0, -0.9393727, 0, 1, 0, 0.9393727, 0, -0.34289777, 5.05, 0.15, -20.6)
+
+[node name="Props" type="Node3D" parent="." unique_id=976482160]
+
+[node name="Car" parent="Props" unique_id=1915984289 instance=ExtResource("6_s3amv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7, 0, -90)
+
+[node name="Cat" parent="Props" unique_id=621130940 instance=ExtResource("7_dg7wr")]
+transform = Transform3D(-0.7373938, 0, 0.67546314, 0, 1, 0, -0.67546314, 0, -0.7373938, 4.5, 0.15, -27.5)
+
+[node name="Moon" parent="Props" unique_id=1322894643 instance=ExtResource("8_n3r23")]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 1, -8, 75, -115)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=896450206]
+
+[node name="Dalmau" type="Marker3D" parent="Interactables" unique_id=1647492072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -10)
+script = ExtResource("9_8tfoe")
+label = "Hablar con Dalmau"
+entry = "dalmau"
+entry_again = "dalmau_again"
+kind = "talk"
+npc = NodePath("../../Characters/Dalmau")
+radius = 2.0
+done_flag = "dalmau"
+
+[node name="Joan" type="Marker3D" parent="Interactables" unique_id=1188243746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.05, 0, -20.6)
+script = ExtResource("9_8tfoe")
+label = "Hablar con Joan Botella"
+entry = "joan"
+entry_again = "joan_again"
+kind = "talk"
+npc = NodePath("../../Characters/Joan")
+radius = 1.9
+done_flag = "joan"
+
+[node name="Puerta" type="Marker3D" parent="Interactables" unique_id=1888064789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, -35.4)
+script = ExtResource("9_8tfoe")
+label = "Entrar en la panadería Valero"
+entry = "puerta"
+kind = "exit"
+radius = 1.7
+
+[node name="Portal" type="Marker3D" parent="Interactables" unique_id=986055371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0, 6.1)
+script = ExtResource("9_8tfoe")
+label = "Mirar el portal de Aleix"
+entry = "x_portal"
+radius = 1.4
+once = true
+
+[node name="Farmacia" type="Marker3D" parent="Interactables" unique_id=2136542522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -15)
+script = ExtResource("9_8tfoe")
+label = "Mirar la cruz de la farmacia"
+entry = "x_farmacia"
+radius = 2.4
+once = true
+
+[node name="Bar" type="Marker3D" parent="Interactables" unique_id=2000625102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, -12.5)
+script = ExtResource("9_8tfoe")
+label = "Mirar dentro del Bar Lluís"
+entry = "x_bar"
+radius = 2.2
+once = true
+
+[node name="Pixel" type="Marker3D" parent="Interactables" unique_id=98419162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, -5.5)
+script = ExtResource("9_8tfoe")
+label = "Mirar el escaparate"
+entry = "x_pixel"
+radius = 2.2
+once = true
+
+[node name="Parada" type="Marker3D" parent="Interactables" unique_id=983662015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0, -22.2)
+script = ExtResource("9_8tfoe")
+label = "Mirar el panel del L9"
+entry = "x_parada"
+radius = 1.3
+once = true
+
+[node name="Contenedor" type="Marker3D" parent="Interactables" unique_id=221867719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -24)
+script = ExtResource("9_8tfoe")
+label = "Leer el contenedor"
+entry = "x_contenedor"
+once = true
+
+[node name="Coche" type="Marker3D" parent="Interactables" unique_id=107877595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0, -9)
+script = ExtResource("9_8tfoe")
+label = "Mirar el coche aparcado"
+entry = "x_coche"
+once = true
+
+[node name="Luna" type="Marker3D" parent="Interactables" unique_id=914970286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -31.5)
+script = ExtResource("9_8tfoe")
+label = "Mirar la luna"
+entry = "x_luna"
+radius = 2.2
+once = true
+
+[node name="Pizarra" type="Marker3D" parent="Interactables" unique_id=189572399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, -37.6)
+script = ExtResource("9_8tfoe")
+label = "Leer la pizarra"
+entry = "x_pizarra"
+radius = 1.3
+once = true
+
+[node name="Colliders" type="StaticBody3D" parent="." unique_id=197183249]
+
+[node name="Post0" type="CollisionShape3D" parent="Colliders" unique_id=424635199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1, -37.6)
+shape = SubResource("CylinderShape3D_bsm1w")
+
+[node name="Post1" type="CollisionShape3D" parent="Colliders" unique_id=1318197008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1, 9)
+shape = SubResource("CylinderShape3D_gs4jy")
+
+[node name="Post2" type="CollisionShape3D" parent="Colliders" unique_id=1453985620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 1, -2)
+shape = SubResource("CylinderShape3D_wf3pq")
+
+[node name="Post3" type="CollisionShape3D" parent="Colliders" unique_id=236110066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1, -13)
+shape = SubResource("CylinderShape3D_xehnt")
+
+[node name="Post4" type="CollisionShape3D" parent="Colliders" unique_id=1025278165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 1, -24)
+shape = SubResource("CylinderShape3D_46kb1")
+
+[node name="Post5" type="CollisionShape3D" parent="Colliders" unique_id=1850878701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1, -35)
+shape = SubResource("CylinderShape3D_ja1a4")
+
+[node name="Post6" type="CollisionShape3D" parent="Colliders" unique_id=2093131199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 1, -46)
+shape = SubResource("CylinderShape3D_dpxhw")
+
+[node name="Post7" type="CollisionShape3D" parent="Colliders" unique_id=281423940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1, -57)
+shape = SubResource("CylinderShape3D_ieuwi")
+
+[node name="Post8" type="CollisionShape3D" parent="Colliders" unique_id=138419027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, 2)
+shape = SubResource("CylinderShape3D_6j6pl")
+
+[node name="Post9" type="CollisionShape3D" parent="Colliders" unique_id=232127496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, 6)
+shape = SubResource("CylinderShape3D_6gshd")
+
+[node name="Post10" type="CollisionShape3D" parent="Colliders" unique_id=2116385837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -7)
+shape = SubResource("CylinderShape3D_qjb6f")
+
+[node name="Post11" type="CollisionShape3D" parent="Colliders" unique_id=1488719394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, -3)
+shape = SubResource("CylinderShape3D_nhva4")
+
+[node name="Post12" type="CollisionShape3D" parent="Colliders" unique_id=1820638464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -16)
+shape = SubResource("CylinderShape3D_c3g2w")
+
+[node name="Post13" type="CollisionShape3D" parent="Colliders" unique_id=74782838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, -12)
+shape = SubResource("CylinderShape3D_o0bc6")
+
+[node name="Post14" type="CollisionShape3D" parent="Colliders" unique_id=892370711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -25)
+shape = SubResource("CylinderShape3D_c20rq")
+
+[node name="Post15" type="CollisionShape3D" parent="Colliders" unique_id=696689748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -34)
+shape = SubResource("CylinderShape3D_g85mm")
+
+[node name="Post16" type="CollisionShape3D" parent="Colliders" unique_id=1513380525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, -30)
+shape = SubResource("CylinderShape3D_a4hra")
+
+[node name="Post17" type="CollisionShape3D" parent="Colliders" unique_id=1026713699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -43)
+shape = SubResource("CylinderShape3D_njw64")
+
+[node name="Post18" type="CollisionShape3D" parent="Colliders" unique_id=1574502490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, -39)
+shape = SubResource("CylinderShape3D_wwd2n")
+
+[node name="Post19" type="CollisionShape3D" parent="Colliders" unique_id=1203002868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -52)
+shape = SubResource("CylinderShape3D_t162r")
+
+[node name="Post20" type="CollisionShape3D" parent="Colliders" unique_id=1961429403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, -48)
+shape = SubResource("CylinderShape3D_xjsxh")
+
+[node name="Post21" type="CollisionShape3D" parent="Colliders" unique_id=461819216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1, -61)
+shape = SubResource("CylinderShape3D_eaurf")
+
+[node name="Post22" type="CollisionShape3D" parent="Colliders" unique_id=153584753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 1, -57)
+shape = SubResource("CylinderShape3D_auqhl")
+
+[node name="Post23" type="CollisionShape3D" parent="Colliders" unique_id=1378360794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1, -27)
+shape = SubResource("CylinderShape3D_7fin6")
+
+[node name="Post24" type="CollisionShape3D" parent="Colliders" unique_id=348257459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1, -22.2)
+shape = SubResource("CylinderShape3D_xkwpr")
+
+[node name="Post25" type="CollisionShape3D" parent="Colliders" unique_id=1563276163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1, -31.6)
+shape = SubResource("CylinderShape3D_tddnw")
+
+[node name="Post26" type="CollisionShape3D" parent="Colliders" unique_id=32429910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, 11)
+shape = SubResource("CylinderShape3D_etb5l")
+
+[node name="Post27" type="CollisionShape3D" parent="Colliders" unique_id=1588852637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, 11)
+shape = SubResource("CylinderShape3D_b03td")
+
+[node name="Post28" type="CollisionShape3D" parent="Colliders" unique_id=86026621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, 8.8)
+shape = SubResource("CylinderShape3D_uj2ty")
+
+[node name="Post29" type="CollisionShape3D" parent="Colliders" unique_id=327914692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, 8.8)
+shape = SubResource("CylinderShape3D_2ljen")
+
+[node name="Post30" type="CollisionShape3D" parent="Colliders" unique_id=1972969943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, 6.6)
+shape = SubResource("CylinderShape3D_hgb8f")
+
+[node name="Post31" type="CollisionShape3D" parent="Colliders" unique_id=483675166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, 6.6)
+shape = SubResource("CylinderShape3D_wphw1")
+
+[node name="Post32" type="CollisionShape3D" parent="Colliders" unique_id=1192513924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, 4.4)
+shape = SubResource("CylinderShape3D_amvho")
+
+[node name="Post33" type="CollisionShape3D" parent="Colliders" unique_id=1226017702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, 4.4)
+shape = SubResource("CylinderShape3D_t02vr")
+
+[node name="Post34" type="CollisionShape3D" parent="Colliders" unique_id=1902207268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, 2.2)
+shape = SubResource("CylinderShape3D_yf5pm")
+
+[node name="Post35" type="CollisionShape3D" parent="Colliders" unique_id=1704774827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, 2.2)
+shape = SubResource("CylinderShape3D_mrhxb")
+
+[node name="Post36" type="CollisionShape3D" parent="Colliders" unique_id=2103171412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, 0)
+shape = SubResource("CylinderShape3D_u15rs")
+
+[node name="Post37" type="CollisionShape3D" parent="Colliders" unique_id=66576334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, 0)
+shape = SubResource("CylinderShape3D_svlbx")
+
+[node name="Post38" type="CollisionShape3D" parent="Colliders" unique_id=1569676330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -2.2)
+shape = SubResource("CylinderShape3D_tf4si")
+
+[node name="Post39" type="CollisionShape3D" parent="Colliders" unique_id=786284172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -2.2)
+shape = SubResource("CylinderShape3D_2w1yg")
+
+[node name="Post40" type="CollisionShape3D" parent="Colliders" unique_id=145247043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -4.4)
+shape = SubResource("CylinderShape3D_hnprr")
+
+[node name="Post41" type="CollisionShape3D" parent="Colliders" unique_id=1665793217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -4.4)
+shape = SubResource("CylinderShape3D_ye1ia")
+
+[node name="Post42" type="CollisionShape3D" parent="Colliders" unique_id=1075152948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -6.6)
+shape = SubResource("CylinderShape3D_d5h5l")
+
+[node name="Post43" type="CollisionShape3D" parent="Colliders" unique_id=768824302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -6.6)
+shape = SubResource("CylinderShape3D_h24ll")
+
+[node name="Post44" type="CollisionShape3D" parent="Colliders" unique_id=1177635508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -8.8)
+shape = SubResource("CylinderShape3D_7umom")
+
+[node name="Post45" type="CollisionShape3D" parent="Colliders" unique_id=1883103997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -8.8)
+shape = SubResource("CylinderShape3D_xdpak")
+
+[node name="Post46" type="CollisionShape3D" parent="Colliders" unique_id=1098546143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -11)
+shape = SubResource("CylinderShape3D_a1tnl")
+
+[node name="Post47" type="CollisionShape3D" parent="Colliders" unique_id=1991655055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -11)
+shape = SubResource("CylinderShape3D_gdwwr")
+
+[node name="Post48" type="CollisionShape3D" parent="Colliders" unique_id=1582970103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -13.2)
+shape = SubResource("CylinderShape3D_26xtv")
+
+[node name="Post49" type="CollisionShape3D" parent="Colliders" unique_id=997390373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -13.2)
+shape = SubResource("CylinderShape3D_bk0ap")
+
+[node name="Post50" type="CollisionShape3D" parent="Colliders" unique_id=1324964454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -15.4)
+shape = SubResource("CylinderShape3D_n0fwq")
+
+[node name="Post51" type="CollisionShape3D" parent="Colliders" unique_id=700816743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -15.4)
+shape = SubResource("CylinderShape3D_0a28f")
+
+[node name="Post52" type="CollisionShape3D" parent="Colliders" unique_id=1179181695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -17.6)
+shape = SubResource("CylinderShape3D_p1v7x")
+
+[node name="Post53" type="CollisionShape3D" parent="Colliders" unique_id=660953855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -17.6)
+shape = SubResource("CylinderShape3D_7mc2d")
+
+[node name="Post54" type="CollisionShape3D" parent="Colliders" unique_id=898837551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -19.8)
+shape = SubResource("CylinderShape3D_ta6vi")
+
+[node name="Post55" type="CollisionShape3D" parent="Colliders" unique_id=373559280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -19.8)
+shape = SubResource("CylinderShape3D_m65d3")
+
+[node name="Post56" type="CollisionShape3D" parent="Colliders" unique_id=1042309345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -22)
+shape = SubResource("CylinderShape3D_n4rq0")
+
+[node name="Post57" type="CollisionShape3D" parent="Colliders" unique_id=1905382360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -22)
+shape = SubResource("CylinderShape3D_rsvj6")
+
+[node name="Post58" type="CollisionShape3D" parent="Colliders" unique_id=581614287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -24.2)
+shape = SubResource("CylinderShape3D_46c3j")
+
+[node name="Post59" type="CollisionShape3D" parent="Colliders" unique_id=1342410269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -24.2)
+shape = SubResource("CylinderShape3D_cflnc")
+
+[node name="Post60" type="CollisionShape3D" parent="Colliders" unique_id=238625291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -26.4)
+shape = SubResource("CylinderShape3D_4rb43")
+
+[node name="Post61" type="CollisionShape3D" parent="Colliders" unique_id=1440500785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -26.4)
+shape = SubResource("CylinderShape3D_ilajo")
+
+[node name="Post62" type="CollisionShape3D" parent="Colliders" unique_id=1109069520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -28.6)
+shape = SubResource("CylinderShape3D_2y0s3")
+
+[node name="Post63" type="CollisionShape3D" parent="Colliders" unique_id=1079266696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -28.6)
+shape = SubResource("CylinderShape3D_p3wmq")
+
+[node name="Post64" type="CollisionShape3D" parent="Colliders" unique_id=50783593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -30.8)
+shape = SubResource("CylinderShape3D_rnbyg")
+
+[node name="Post65" type="CollisionShape3D" parent="Colliders" unique_id=829305733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -30.8)
+shape = SubResource("CylinderShape3D_bie36")
+
+[node name="Post66" type="CollisionShape3D" parent="Colliders" unique_id=1333023825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -33)
+shape = SubResource("CylinderShape3D_fpkux")
+
+[node name="Post67" type="CollisionShape3D" parent="Colliders" unique_id=1979732686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -33)
+shape = SubResource("CylinderShape3D_w85kq")
+
+[node name="Post68" type="CollisionShape3D" parent="Colliders" unique_id=1752852441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -35.2)
+shape = SubResource("CylinderShape3D_58u1m")
+
+[node name="Post69" type="CollisionShape3D" parent="Colliders" unique_id=104511678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -35.2)
+shape = SubResource("CylinderShape3D_6vkha")
+
+[node name="Post70" type="CollisionShape3D" parent="Colliders" unique_id=952552302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -37.4)
+shape = SubResource("CylinderShape3D_cqww8")
+
+[node name="Post71" type="CollisionShape3D" parent="Colliders" unique_id=1129224117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -37.4)
+shape = SubResource("CylinderShape3D_quwty")
+
+[node name="Post72" type="CollisionShape3D" parent="Colliders" unique_id=1689140975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -39.6)
+shape = SubResource("CylinderShape3D_62g7y")
+
+[node name="Post73" type="CollisionShape3D" parent="Colliders" unique_id=347677152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -39.6)
+shape = SubResource("CylinderShape3D_ynv7d")
+
+[node name="Post74" type="CollisionShape3D" parent="Colliders" unique_id=1798954628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -41.8)
+shape = SubResource("CylinderShape3D_jjus4")
+
+[node name="Post75" type="CollisionShape3D" parent="Colliders" unique_id=616445863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -44)
+shape = SubResource("CylinderShape3D_32v1b")
+
+[node name="Post76" type="CollisionShape3D" parent="Colliders" unique_id=33520571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -46.2)
+shape = SubResource("CylinderShape3D_yw8vj")
+
+[node name="Post77" type="CollisionShape3D" parent="Colliders" unique_id=1848289849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -48.4)
+shape = SubResource("CylinderShape3D_m8206")
+
+[node name="Post78" type="CollisionShape3D" parent="Colliders" unique_id=464635262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -50.6)
+shape = SubResource("CylinderShape3D_r8524")
+
+[node name="Post79" type="CollisionShape3D" parent="Colliders" unique_id=366023637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -50.6)
+shape = SubResource("CylinderShape3D_rbpxs")
+
+[node name="Post80" type="CollisionShape3D" parent="Colliders" unique_id=1424792976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -52.8)
+shape = SubResource("CylinderShape3D_5e1yb")
+
+[node name="Post81" type="CollisionShape3D" parent="Colliders" unique_id=173769076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -52.8)
+shape = SubResource("CylinderShape3D_wlowo")
+
+[node name="Post82" type="CollisionShape3D" parent="Colliders" unique_id=2031966556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -55)
+shape = SubResource("CylinderShape3D_15vxs")
+
+[node name="Post83" type="CollisionShape3D" parent="Colliders" unique_id=2072727990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -55)
+shape = SubResource("CylinderShape3D_0md15")
+
+[node name="Post84" type="CollisionShape3D" parent="Colliders" unique_id=712317281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -57.2)
+shape = SubResource("CylinderShape3D_w555a")
+
+[node name="Post85" type="CollisionShape3D" parent="Colliders" unique_id=719931311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -57.2)
+shape = SubResource("CylinderShape3D_d7rlr")
+
+[node name="Post86" type="CollisionShape3D" parent="Colliders" unique_id=793583494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -59.4)
+shape = SubResource("CylinderShape3D_eep5q")
+
+[node name="Post87" type="CollisionShape3D" parent="Colliders" unique_id=974998329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -59.4)
+shape = SubResource("CylinderShape3D_rw71s")
+
+[node name="Post88" type="CollisionShape3D" parent="Colliders" unique_id=376071517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -61.6)
+shape = SubResource("CylinderShape3D_rbam7")
+
+[node name="Post89" type="CollisionShape3D" parent="Colliders" unique_id=2042560564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -61.6)
+shape = SubResource("CylinderShape3D_wixk3")
+
+[node name="Post90" type="CollisionShape3D" parent="Colliders" unique_id=475572681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 1, -63.8)
+shape = SubResource("CylinderShape3D_l1gt2")
+
+[node name="Post91" type="CollisionShape3D" parent="Colliders" unique_id=1546947692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.82, 1, -63.8)
+shape = SubResource("CylinderShape3D_1og68")
+
+[node name="Block0" type="CollisionShape3D" parent="Colliders" unique_id=2110550723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1, 4)
+shape = SubResource("BoxShape3D_bo6gg")
+
+[node name="Block1" type="CollisionShape3D" parent="Colliders" unique_id=715325277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1, -9)
+shape = SubResource("BoxShape3D_vbr8u")
+
+[node name="Block2" type="CollisionShape3D" parent="Colliders" unique_id=1950434469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1, -17.5)
+shape = SubResource("BoxShape3D_e6fs6")
+
+[node name="Block3" type="CollisionShape3D" parent="Colliders" unique_id=284920535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1, -40)
+shape = SubResource("BoxShape3D_ejsrj")
+
+[node name="Block4" type="CollisionShape3D" parent="Colliders" unique_id=1109970040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 1, -24.5)
+shape = SubResource("BoxShape3D_of3sk")
+
+[node name="Block5" type="CollisionShape3D" parent="Colliders" unique_id=1566896329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 1, -55)
+shape = SubResource("BoxShape3D_vek4y")
+
+[node name="Block6" type="CollisionShape3D" parent="Colliders" unique_id=1047477090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1, -22.5)
+shape = SubResource("BoxShape3D_l3g4g")
+
+[node name="Block7" type="CollisionShape3D" parent="Colliders" unique_id=668495617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1, -24)
+shape = SubResource("BoxShape3D_8xrmk")
+
+[node name="Block8" type="CollisionShape3D" parent="Colliders" unique_id=163932042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1, -25.5)
+shape = SubResource("BoxShape3D_vk7kb")
+
+[node name="Block9" type="CollisionShape3D" parent="Colliders" unique_id=1590651026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1, -27)
+shape = SubResource("BoxShape3D_1dtjo")
+
+[node name="Block10" type="CollisionShape3D" parent="Colliders" unique_id=1583300990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.625, 1, -10)
+shape = SubResource("BoxShape3D_06q7v")
+
+[node name="Block11" type="CollisionShape3D" parent="Colliders" unique_id=912316145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 1, -21.65)
+shape = SubResource("BoxShape3D_cknb5")
+
+[node name="Block12" type="CollisionShape3D" parent="Colliders" unique_id=1620655750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 1, -18.35)
+shape = SubResource("BoxShape3D_wgndh")
+
+[node name="BoundLeft" type="CollisionShape3D" parent="Colliders" unique_id=241507048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, -26.2)
+shape = SubResource("BoxShape3D_8l1s6")
+
+[node name="BoundRight" type="CollisionShape3D" parent="Colliders" unique_id=175675084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1, -26.2)
+shape = SubResource("BoxShape3D_nk5yc")
+
+[node name="BoundBack" type="CollisionShape3D" parent="Colliders" unique_id=1810910192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1, -60.25)
+shape = SubResource("BoxShape3D_uw48w")
+
+[node name="BoundFront" type="CollisionShape3D" parent="Colliders" unique_id=549681931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1, 7.85)
+shape = SubResource("BoxShape3D_svohy")

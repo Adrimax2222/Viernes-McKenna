@@ -11,31 +11,32 @@ var K: SmoothCam
 var env: Environment
 var t := 0.0
 var post: ShaderMaterial
+var env_from_scene := false   # true si el entorno viene configurado en la escena
 
 
 func setup(p_main: Node) -> void:
 	main = p_main
 	ui = main.ui
 	post = main.post
-	cam = Camera3D.new()
-	cam.near = 0.03
-	cam.far = 400.0
-	add_child(cam)
+	# La cámara y el entorno vienen en la escena (.tscn); si faltan se crean
+	cam = get_node_or_null("Camera3D")
+	if cam == null:
+		cam = Camera3D.new()
+		cam.name = "Camera3D"
+		cam.near = 0.03
+		cam.far = 400.0
+		add_child(cam)
 	cam.current = true
 	K = SmoothCam.new(cam)
-	var we := WorldEnvironment.new()
-	env = Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.glow_enabled = true
-	env.glow_intensity = 0.7
-	env.glow_bloom = 0.08
-	env.glow_hdr_threshold = 0.9
-	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
-	env.fog_enabled = true
-	we.environment = env
-	add_child(we)
+	var we: WorldEnvironment = get_node_or_null("WorldEnvironment")
+	env_from_scene = we != null
+	if we == null:
+		we = WorldEnvironment.new()
+		we.name = "WorldEnvironment"
+		we.environment = make_environment()
+		add_child(we)
+		setup_environment(we.environment, cam)
+	env = we.environment
 	GameState.quality_changed.connect(_apply_env_quality)
 	_apply_env_quality()
 	ui.attach(runner)
@@ -43,6 +44,40 @@ func setup(p_main: Node) -> void:
 	ui.line_shown.connect(_on_line)
 	ui.dialogue_finished.connect(_on_finished)
 	build()
+
+
+## Entorno base: tonemap filmic, brillo (glow) y niebla
+static func make_environment() -> Environment:
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.glow_enabled = true
+	e.glow_intensity = 0.7
+	e.glow_bloom = 0.08
+	e.glow_hdr_threshold = 0.9
+	e.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	e.fog_enabled = true
+	return e
+
+
+## Niebla, luz ambiente y cámara de cada nivel. Lo usa el generador de escenas
+## para rellenar el WorldEnvironment y la Camera3D del .tscn; después se
+## retocan en el editor.
+func setup_environment(_e: Environment, _c: Camera3D) -> void: pass
+
+
+## Fondo y niebla lineal (como THREE.Fog)
+static func fog(e: Environment, col: Color, near: float, far: float) -> void:
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = col
+	e.fog_light_color = col
+	e.fog_density = 0.0
+	e.fog_mode = Environment.FOG_MODE_DEPTH
+	e.fog_depth_begin = near
+	e.fog_depth_end = far
+	e.fog_depth_curve = 1.0
+	e.fog_enabled = true
 
 
 ## Oclusión ambiental en pantalla y antialiasing (solo en calidad alta)
@@ -60,16 +95,8 @@ func _apply_env_quality() -> void:
 func uses_ssao() -> bool: return true
 
 
-## Fondo y niebla lineal (como THREE.Fog)
 func set_fog(col: Color, near: float, far: float) -> void:
-	env.background_color = col
-	env.fog_light_color = col
-	env.fog_density = 0.0
-	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_depth_begin = near
-	env.fog_depth_end = far
-	env.fog_depth_curve = 1.0
-	env.fog_enabled = true
+	fog(env, col, near, far)
 
 
 func set_post(aberr: float, vignette: float, grain: float, warp: float, tint := Vector3.ONE) -> void:
@@ -95,11 +122,14 @@ func wait(sec: float) -> Signal:
 	return get_tree().create_timer(sec).timeout
 
 
+## Personaje del nivel: el que está en "Characters/<Id>" en la escena, o uno nuevo
 func place(id: String, pos: Vector3, ry: float, pose := "stand") -> Person:
-	var p := Person.create(id)
-	add_child(p)
-	p.position = pos
-	p.rotation.y = ry
+	var p: Person = get_node_or_null("Characters/" + id.capitalize())
+	if p == null:
+		p = Person.create(id)
+		add_child(p)
+		p.position = pos
+		p.rotation.y = ry
 	p.set_pose(pose)
 	return p
 
@@ -109,11 +139,58 @@ func load_level(file: String) -> Dictionary:
 	return d if d is Dictionary else {}
 
 
+## Escenario: el nodo "Set" de la escena (un .glb instanciado)
 func add_model(path: String) -> Node3D:
-	var n: Node3D = load(path).instantiate()
-	add_child(n)
+	var n: Node3D = get_node_or_null("Set")
+	if n == null:
+		n = load(path).instantiate()
+		n.name = "Set"
+		add_child(n)
 	Shadows.fix_imported(n)
 	return n
+
+
+## Luces: las del nodo "Lights" de la escena (o, si no hay, las del JSON del nivel)
+func level_lights(level: String) -> Array:
+	var holder: Node3D = get_node_or_null("Lights")
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "Lights"
+		add_child(holder)
+		make_lights(holder, level)
+	return holder.get_children()
+
+
+## Crea las luces del nivel (data/levels/<nivel>.json) dentro de holder
+func make_lights(holder: Node3D, level: String) -> void:
+	var i := 0
+	for l in Shadows.add_lights(holder, load_level(level).get("lights", [])):
+		l.name = ("Sun" if l is DirectionalLight3D else "Lamp") + str(i)
+		i += 1
+
+
+## Puntos de interacción (nodos Interactable dentro de "Interactables")
+func interactables() -> Array[Interactable]:
+	var out: Array[Interactable] = []
+	var holder := get_node_or_null("Interactables")
+	if holder:
+		for n in holder.get_children():
+			if n is Interactable:
+				out.append(n)
+	return out
+
+
+## Convierte los Interactable en objetos para el Explorer; use(node) decide qué pasa
+func explorer_items(use: Callable) -> Array:
+	var items := []
+	for it in interactables():
+		var node := it
+		items.append({"label": it.label, "pos": it.global_position, "r": it.radius, "kind": it.kind,
+			"cond": func(): return node.available(),
+			"use": func():
+				node.used = true
+				use.call(node)})
+	return items
 
 
 func finish_to(scene: String, color := Color.BLACK, d := 1.2) -> void:

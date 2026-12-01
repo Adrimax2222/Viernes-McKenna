@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5eb8"]
+albedo_color = Color(0.16470589, 0.41568628, 0.6901961, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_5sw2a"]
+size = Vector3(0.25, 0.32, 0.035)
+
+[node name="Folder" type="Node3D" unique_id=694994799]
+
+[node name="Cover" type="MeshInstance3D" parent="." unique_id=871613948]
+material_override = SubResource("StandardMaterial3D_d5eb8")
+mesh = SubResource("BoxMesh_5sw2a")

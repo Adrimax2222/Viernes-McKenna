@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/person.gd" id="1_ryrlh"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/joan.glb" id="2_wd4f0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6qk28"]
+radius = 0.26
+height = 1.53
+
+[sub_resource type="Gradient" id="Gradient_lopp4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hoyga"]
+gradient = SubResource("Gradient_lopp4")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eskin"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.55)
+albedo_texture = SubResource("GradientTexture2D_hoyga")
+
+[sub_resource type="QuadMesh" id="QuadMesh_cv078"]
+size = Vector2(0.9, 0.9)
+orientation = 1
+
+[node name="Joan" type="CharacterBody3D" unique_id=1726119698]
+motion_mode = 1
+script = ExtResource("1_ryrlh")
+id = "joan"
+
+[node name="Model" parent="." unique_id=391001126 instance=ExtResource("2_wd4f0")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1604000732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.765, 0)
+shape = SubResource("CapsuleShape3D_6qk28")
+
+[node name="Shadow" type="MeshInstance3D" parent="." unique_id=1681207759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+material_override = SubResource("StandardMaterial3D_eskin")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_cv078")

@@ -27,19 +27,28 @@ var cam_shake := 0.8
 var wide := {"pos": Vector3(2.5, 2.15, 3.2), "look": Vector3(-0.45, 0.78, -0.85), "fov": 42.0}
 
 
-func build() -> void:
-	set_fog(Color("#1a1210"), 9.0, 18.0)
-	env.ambient_light_color = Color("#6a5040")
-	env.ambient_light_energy = 0.7
-	var room := add_model("res://assets/models/salon.glb")
-	door = room.find_child("door_pivot", true, false)
-	var lights := Shadows.add_lights(self, load_level("salon").get("lights", []))
-	for l in lights:
+func setup_environment(e: Environment, _c: Camera3D) -> void:
+	fog(e, Color("#1a1210"), 9.0, 18.0)
+	e.ambient_light_color = Color("#6a5040")
+	e.ambient_light_energy = 0.7
+
+
+func make_lights(holder: Node3D, level: String) -> void:
+	super(holder, level)
+	for l in holder.get_children():
 		if l is DirectionalLight3D:
 			l.shadow_enabled = true
-	var fill := OmniLight3D.new()
-	fill.light_color = Color("#ffe6cc"); fill.light_energy = 0.5; fill.omni_range = 6.0
-	cam.add_child(fill)
+
+
+func build() -> void:
+	var room := add_model("res://assets/models/salon.glb")
+	door = room.find_child("door_pivot", true, false)
+	level_lights("salon")
+	if cam.get_node_or_null("Fill") == null:
+		var fill := OmniLight3D.new()
+		fill.name = "Fill"
+		fill.light_color = Color("#ffe6cc"); fill.light_energy = 0.5; fill.omni_range = 6.0
+		cam.add_child(fill)
 
 	adri = place("adri", Vector3(0.05, 0, 0.15), PI * 0.25, "lying")
 	victor = place("victor", Vector3(-1.2, 0, -2.75), 0.35, "sofa")
@@ -63,22 +72,7 @@ func build() -> void:
 	explorer = Explorer.new(adri, ui)
 	explorer.walk_speed = 1.5
 	explorer.run_speed = 3.0
-	explorer.items = [
-		{"label": "Hablar con Víctor", "pos": Vector3(-1.2, 0, -2.75), "r": 1.7, "use": func(): _talk("victor", "victor")},
-		{"label": "Hablar con Gabriel", "pos": Vector3(1.05, 0, -0.75), "r": 1.3, "use": func(): _talk("gabriel", "gabriel")},
-		{"label": "Hablar con Aleix", "pos": Vector3(-1.25, 0, 0.8), "r": 1.3, "use": func(): _talk("aleix", "aleix")},
-		_examine("tele", "Mirar la tele", Vector3(-3.6, 0, 0), 1.3),
-		_examine("ventana", "Mirar por la ventana", Vector3(2.4, 0, -3.0), 1.4),
-		_examine("pizza", "Mirar la pizza", Vector3(1.65, 0, -1.25), 1.3),
-		_examine("guitarra", "Mirar la guitarra", Vector3(-3.4, 0, -2.9), 1.3),
-		{"label": "Salir a la calle", "pos": Vector3(-4.25, 0, 2.6), "r": 1.3, "use": func():
-			leaving = true
-			_talk("puerta", "")},
-	]
-	explorer.circles = [{"x": 1.65, "z": -1.25, "r": 0.78}, {"x": -2.55, "z": -3.0, "r": 0.3}, {"x": -3.3, "z": -3.15, "r": 0.55},
-		{"x": 0.95, "z": -2.45, "r": 0.25}, {"x": 1.05, "z": -0.75, "r": 0.28}, {"x": -1.25, "z": 0.8, "r": 0.28}]
-	explorer.boxes = [{"x0": -2.05, "x1": 0.65, "z0": -3.7, "z1": -2.3}, {"x0": -4.6, "x1": -3.7, "z0": -1.05, "z1": 1.05},
-		{"x0": -4.6, "x1": -3.9, "z0": -3.5, "z1": -1.4}, {"x0": 1.8, "x1": 3.0, "z0": -3.7, "z1": -3.25}]
+	explorer.items = explorer_items(_use)
 	explorer.bounds = {"x0": -4.2, "x1": 4.15, "z0": -3.3, "z1": 4.05}
 	explorer.marker = func(): return {"pos": Vector3(-4.4, 2.3, 2.6), "label": "Salida"}
 
@@ -100,10 +94,17 @@ func build() -> void:
 		runner.start()
 
 
-func _examine(key: String, label: String, pos: Vector3, r: float) -> Dictionary:
-	return {"label": label, "pos": pos, "r": r, "cond": func(): return not seen.has(key), "use": func():
-		seen[key] = true
-		_talk(key, "")}
+## Qué pasa al usar un punto de interacción del nivel
+func _use(it: Interactable) -> void:
+	match it.kind:
+		"talk":
+			var who := String(it.get_node(it.npc).name).to_lower() if not it.npc.is_empty() else ""
+			_talk(it.current_entry(), who)
+		"exit":
+			leaving = true
+			_talk(it.current_entry(), "")
+		_:
+			_talk(it.current_entry(), "")
 
 
 func _talk(key: String, who: String) -> void:

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/moon.gdshader" id="1_843vw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hifsk"]
+render_priority = 0
+shader = ExtResource("1_843vw")
+shader_parameter/eye = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_ts0lu"]
+
+[node name="Moon" type="MeshInstance3D" unique_id=1322894643]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_hifsk")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ts0lu")

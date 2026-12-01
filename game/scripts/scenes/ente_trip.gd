@@ -52,29 +52,39 @@ var _flow := 0.0
 func uses_ssao() -> bool: return false
 
 
+func setup_environment(e: Environment, c: Camera3D) -> void:
+	e.background_mode = Environment.BG_CANVAS
+	e.fog_enabled = false
+	e.glow_intensity = 1.1
+	e.glow_bloom = 0.15
+	c.fov = 68.0
+	c.far = 3000.0
+	c.position = Vector3(0, 1.6, 0)
+	c.rotation_order = EULER_ORDER_YXZ
+
+
 func build() -> void:
 	# Fondo: shader a pantalla completa en una capa de lienzo bajo el 3D
-	var layer := CanvasLayer.new()
-	layer.layer = -1
-	add_child(layer)
-	var rect := ColorRect.new()
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg = ShaderMaterial.new()
-	bg.shader = load("res://shaders/trip_bg.gdshader")
-	rect.material = bg
-	layer.add_child(rect)
-	env.background_mode = Environment.BG_CANVAS
-	env.fog_enabled = false
-	env.glow_intensity = 1.1
-	env.glow_bloom = 0.15
-	cam.fov = 68.0
-	cam.far = 3000.0
-	cam.position = Vector3(0, 1.6, 0)
-	cam.rotation_order = EULER_ORDER_YXZ
+	var rect: ColorRect = get_node_or_null("Background/Rect")
+	if rect == null:
+		var layer := CanvasLayer.new()
+		layer.name = "Background"
+		layer.layer = -1
+		add_child(layer)
+		rect = ColorRect.new()
+		rect.name = "Rect"
+		rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		rect.material = _shader_mat("res://shaders/trip_bg.gdshader")
+		layer.add_child(rect)
+	bg = rect.material
 	set_post(0.004, 0.5, 0.05, 0.0)
 
-	_build_tunnel()
-	_build_hyperspace()
+	# Túnel, hiperespacio y el Ente están en ente_trip.tscn; si faltan se crean
+	if not has_node("Tunnel"):
+		_build_tunnel()
+	if not has_node("Hyperspace"):
+		_build_hyperspace()
+	_collect()
 	_build_ente()
 
 	ui.flash_set(Color.BLACK, 1.0)
@@ -100,7 +110,7 @@ func _shader_mat(path: String, params := {}) -> ShaderMaterial:
 	return m
 
 
-func _points(count: int, spread: Vector3, size: float, colors: Array) -> MeshInstance3D:
+func _points(parent: Node, n: String, count: int, spread: Vector3, size: float, colors: Array) -> MeshInstance3D:
 	var pos := PackedVector3Array()
 	var col := PackedColorArray()
 	var uv := PackedVector2Array()
@@ -120,12 +130,13 @@ func _points(count: int, spread: Vector3, size: float, colors: Array) -> MeshIns
 	mi.material_override = _shader_mat("res://shaders/particles.gdshader", {"size": size, "span": spread.z})
 	mi.extra_cull_margin = 16384.0
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
+	mi.name = n
+	parent.add_child(mi)
 	return mi
 
 
 ## Poliedro de alambre (aristas de una esfera de pocos segmentos)
-func _wire(radius: float, radial: int, rings: int, color: Color) -> MeshInstance3D:
+func _wire(parent: Node, radius: float, radial: int, rings: int, color: Color) -> MeshInstance3D:
 	var s := SphereMesh.new()
 	s.radius = radius; s.height = radius * 2.0; s.radial_segments = radial; s.rings = rings
 	var mdt := MeshDataTool.new()
@@ -148,35 +159,51 @@ func _wire(radius: float, radial: int, rings: int, color: Color) -> MeshInstance
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.albedo_color = color * 3.0
 	mi.material_override = m
-	add_child(mi)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
 	return mi
 
 
+func _group(n: String, parent: Node = self) -> Node3D:
+	var g := Node3D.new()
+	g.name = n
+	parent.add_child(g)
+	return g
+
+
+## Túnel: estelas de colores, poliedros de alambre y anillos (nodo Tunnel)
 func _build_tunnel() -> void:
-	streak = _points(2500, Vector3(30, 30, 200), 1.4, ["#ffd36b", "#8fd3ff", "#ff7ad9", "#b38cff", "#ffffff"])
+	var root := _group("Tunnel")
+	_points(root, "Streak", 2500, Vector3(30, 30, 200), 1.4, ["#ffd36b", "#8fd3ff", "#ff7ad9", "#b38cff", "#ffffff"])
+	var wire_root := _group("Wires", root)
 	var shapes := [[1.6, 5, 2], [1.8, 4, 2], [1.5, 6, 3], [1.3, 8, 4]]
 	for i in 26:
 		var sh: Array = shapes[i % 4]
-		var w := _wire(sh[0], sh[1], sh[2], Color.from_hsv(randf(), 0.8, 1.0))
+		var w := _wire(wire_root, sh[0], sh[1], sh[2], Color.from_hsv(randf(), 0.8, 1.0))
+		w.name = "Wire%d" % i
 		w.position = Vector3(randf_range(-9, 9), 1.6 + randf_range(-6, 6), -randf_range(10, 220))
 		w.set_meta("spin", Vector3(randf_range(-2, 2), randf_range(-2, 2), randf_range(-2, 2)))
-		wires.append(w)
+	var gate_root := _group("Gates", root)
 	for i in 6:
 		var g := MeshInstance3D.new()
+		g.name = "Gate%d" % i
 		var tm := TorusMesh.new()
 		tm.inner_radius = 8.92; tm.outer_radius = 9.08; tm.rings = 120; tm.ring_segments = 6
 		g.mesh = tm
 		g.material_override = Shadows.additive(Color.from_hsv(i / 6.0, 0.9, 1.0) * 4.0, null)
 		(g.material_override as StandardMaterial3D).albedo_texture = null
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		g.rotation.x = PI / 2
 		g.position = Vector3(0, 1.6, -40 - i * 40)
-		add_child(g)
-		gates.append(g)
+		gate_root.add_child(g)
 
 
+## Hiperespacio: cristales, polvo de luz, mar de nubes y columnas (nodo Hyperspace)
 func _build_hyperspace() -> void:
+	var root := _group("Hyperspace")
 	# Cristales flotantes de obsidiana, muy lejos
-	crystals = MultiMeshInstance3D.new()
+	var cr := MultiMeshInstance3D.new()
+	cr.name = "Crystals"
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	var oct := SphereMesh.new()
@@ -188,143 +215,91 @@ func _build_hyperspace() -> void:
 		var s := randf_range(3, 14)
 		var b := Basis.from_euler(Vector3(randf_range(0, 6), randf_range(0, 6), 0)).scaled(Vector3(s, s * randf_range(1.5, 3), s))
 		mm.set_instance_transform(i, Transform3D(b, d))
-	crystals.multimesh = mm
-	crystals.material_override = _shader_mat("res://shaders/obsidian.gdshader", {"scale": 3.0})
-	crystals.visible = false
-	add_child(crystals)
+	cr.multimesh = mm
+	cr.material_override = _shader_mat("res://shaders/obsidian.gdshader", {"scale": 3.0})
+	cr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(cr)
 	# Polvo de luz
-	dust = _points(5000, Vector3(160, 90, 160), 2.2, ["#ffd36b", "#9ef0ff", "#ff9ae6", "#c3a6ff"])
-	dust.position = Vector3(0, 20, -60)
-	(dust.material_override as ShaderMaterial).set_shader_parameter("center", Vector3(0, 0, -40))
-	dust.visible = false
+	var du := _points(root, "Dust", 5000, Vector3(160, 90, 160), 2.2, ["#ffd36b", "#9ef0ff", "#ff9ae6", "#c3a6ff"])
+	du.position = Vector3(0, 20, -60)
+	(du.material_override as ShaderMaterial).set_shader_parameter("center", Vector3(0, 0, -40))
 	# Mar de nubes
-	clouds = MeshInstance3D.new()
+	var cl := MeshInstance3D.new()
+	cl.name = "Clouds"
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(5000, 5000)
-	clouds.mesh = pm
+	cl.mesh = pm
 	var cm := _shader_mat("res://shaders/clouds.gdshader")
 	cm.render_priority = -1
-	clouds.material_override = cm
-	clouds.position.y = -70
-	clouds.visible = false
-	add_child(clouds)
+	cl.material_override = cm
+	cl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cl.position.y = -70
+	root.add_child(cl)
 	# Columnas de luz lejanas
+	var pil := _group("Pillars", root)
 	for i in 9:
 		var a := (i / 9.0 - 0.5) * 2.6
 		var r := randf_range(380, 700)
 		var pl := MeshInstance3D.new()
+		pl.name = "Pillar%d" % i
 		var cy := CylinderMesh.new()
 		cy.top_radius = randf_range(6, 14); cy.bottom_radius = randf_range(18, 30); cy.height = 900
 		cy.cap_top = false; cy.cap_bottom = false; cy.radial_segments = 16
 		pl.mesh = cy
 		pl.material_override = _shader_mat("res://shaders/light_column.gdshader", {"color": Color("#ffd9a0") if i % 2 else Color("#c9a2ff"), "opacity": 0.05})
+		pl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		pl.position = Vector3(sin(a) * r, 380, -cos(a) * r - 60)
-		pl.visible = false
-		add_child(pl)
-		pillars.append(pl)
+		pil.add_child(pl)
 
 
+## Referencias a los nodos del túnel y del hiperespacio
+func _collect() -> void:
+	streak = $Tunnel/Streak
+	for w in $Tunnel/Wires.get_children(): wires.append(w)
+	for g in $Tunnel/Gates.get_children(): gates.append(g)
+	crystals = $Hyperspace/Crystals
+	dust = $Hyperspace/Dust
+	clouds = $Hyperspace/Clouds
+	for p in $Hyperspace/Pillars.get_children(): pillars.append(p)
+	# El hiperespacio no se ve hasta que llega el Ente
+	$Tunnel.visible = true
+	$Hyperspace.visible = true
+	crystals.visible = false
+	dust.visible = false
+	clouds.visible = false
+	for p in pillars: p.visible = false
+
+
+## El Ente (scenes/props/ente.tscn, colocado en el nivel como "Ente")
 func _build_ente() -> void:
-	mats = {
-		"ente_skin": _shader_mat("res://shaders/obsidian.gdshader", {"scale": 0.5, "rim": 0.35}),
-		"ente_face": _shader_mat("res://shaders/obsidian.gdshader", {"scale": 4.5}),
-		"ente_eye": _shader_mat("res://shaders/ente_eye.gdshader"),
-		"ente_feather": _shader_mat("res://shaders/feather.gdshader"),
-		"ente_gold": _gold(),
-	}
-	var packed: PackedScene = load("res://assets/models/ente.glb")
-	var model := packed.instantiate()
-	add_child(model)
-	ente = model.find_child("ente", true, false)
-	if ente == null:
-		ente = model
-	for n in model.find_children("*", "Node3D", true, false):
-		(n as Node3D).rotation_order = EULER_ORDER_XYZ
-		if n is MeshInstance3D:
-			var mi := n as MeshInstance3D
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			for s in mi.mesh.get_surface_count():
-				var m := mi.get_active_material(s)
-				if m and mats.has(m.resource_name):
-					mi.set_surface_override_material(s, mats[m.resource_name])
-			mi.extra_cull_margin = 200.0
-	head_rig = ente.find_child("headRig", true, false)
-	head_pivot = ente.find_child("headPivot", true, false)
-	torso = ente.find_child("torso", true, false)
-	crown = ente.find_child("crown", true, false)
-	third = ente.find_child("third_eye", true, false)
-	for i in 2:
-		main_eyes.append(ente.find_child("eye_%d" % i, true, false))
-	for i in 6:
-		wings.append(ente.find_child("wing_%d" % i, true, false))
-	for i in 2:
-		var h: Node3D = ente.find_child("hand_%d" % i, true, false)
-		hands.append(h)
-		var fl := []
-		for f in 4:
-			var ch := []
-			for k in 4:
-				var j: Node3D = ente.find_child("h%d_f%d_%d" % [i, f, k], true, false)
-				if j:
-					ch.append({"n": j, "x": j.rotation.x})
-			fl.append(ch)
-		fingers.append(fl)
-		# resplandor violeta detrás de cada mano
-		var wg := _plane(Vector2(30, 30), _shader_mat("res://shaders/glow_sprite.gdshader", {"color": Color("#c9a2ff"), "power": 1.0}))
-		wg.position = Vector3(0, 2, -2)
-		h.add_child(wg)
-	# Brillos de los ojos y del tercer ojo
-	for s in [-1.0, 1.0]:
-		var g := _plane(Vector2(22, 10), _shader_mat("res://shaders/glow_sprite.gdshader", {"color": Color("#ffd9a0")}))
-		g.position = Vector3(s * 4.6, 1.4, 10.6)
-		head_pivot.add_child(g)
-		glows.append(g)
-	var g3 := _plane(Vector2(14, 18), _shader_mat("res://shaders/glow_sprite.gdshader", {"color": Color("#ffe9b0")}))
-	g3.position = Vector3(0, 7.6, 11.5)
-	head_pivot.add_child(g3)
-	glows.append(g3)
-	# Rayo del tercer ojo
-	beam = MeshInstance3D.new()
-	var cy := CylinderMesh.new()
-	cy.top_radius = 0.6; cy.bottom_radius = 9.0; cy.height = 120; cy.cap_top = false; cy.cap_bottom = false; cy.radial_segments = 24
-	beam.mesh = cy
-	beam.material_override = _shader_mat("res://shaders/light_column.gdshader", {"color": Color("#ffe3a3"), "opacity": 0.12})
-	beam.position = Vector3(0, 7.4, 70)
-	beam.rotation.x = PI / 2
-	head_pivot.add_child(beam)
-	# Halo de geometría sagrada
-	halo = _plane(Vector2(200, 200), _shader_mat("res://shaders/halo.gdshader"))
-	halo.position = Vector3(0, 4, -18)
-	ente.add_child(halo)
+	var em: EnteModel = get_node_or_null("Ente")
+	if em == null:
+		em = load("res://scenes/props/ente.tscn").instantiate()
+		em.name = "Ente"
+		add_child(em)
+	em.setup()
+	ente = em
+	mats = em.mats
+	head_rig = em.head_rig
+	head_pivot = em.head_pivot
+	torso = em.torso
+	crown = em.crown
+	third = em.third
+	main_eyes = em.main_eyes
+	wings = em.wings
+	hands = em.hands
+	fingers = em.fingers
+	glows = em.glows
+	halo = em.halo
+	beam = em.beam
 	ente.scale = Vector3.ONE * SCALE
 	ente.position = HOME
 	ente.visible = false
 	_set_open()
 
 
-func _gold() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color("#ffcf6b") * 2.2
-	return m
-
-
-func _plane(size: Vector2, mat: Material) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	var q := QuadMesh.new()
-	q.size = size
-	mi.mesh = q
-	mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.extra_cull_margin = 200.0
-	return mi
-
-
 func _set_open() -> void:
-	for e in main_eyes:
-		e.scale = Vector3(2.7, 1.75 * maxf(0.03, open_k), 1.4)
-	for g in glows:
-		g.visible = open_k > 0.05
+	(ente as EnteModel).set_open(open_k)
 
 
 # ---------------------------------------------------------------------------

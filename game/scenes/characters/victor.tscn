@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/person.gd" id="1_fbxqi"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/victor.glb" id="2_unvqr"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_upt5o"]
+radius = 0.26
+height = 1.751
+
+[sub_resource type="Gradient" id="Gradient_lopp4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hoyga"]
+gradient = SubResource("Gradient_lopp4")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eskin"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.55)
+albedo_texture = SubResource("GradientTexture2D_hoyga")
+
+[sub_resource type="QuadMesh" id="QuadMesh_nbfb7"]
+size = Vector2(0.9, 0.9)
+orientation = 1
+
+[node name="Victor" type="CharacterBody3D" unique_id=1634616626]
+motion_mode = 1
+script = ExtResource("1_fbxqi")
+id = "victor"
+
+[node name="Model" parent="." unique_id=2087114431 instance=ExtResource("2_unvqr")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=835576243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8755, 0)
+shape = SubResource("CapsuleShape3D_upt5o")
+
+[node name="Shadow" type="MeshInstance3D" parent="." unique_id=1992093749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+material_override = SubResource("StandardMaterial3D_eskin")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nbfb7")

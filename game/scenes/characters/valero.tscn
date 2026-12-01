@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/person.gd" id="1_ksrlv"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/valero.glb" id="2_alvde"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n58lr"]
+radius = 0.26
+height = 1.632
+
+[sub_resource type="Gradient" id="Gradient_lopp4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hoyga"]
+gradient = SubResource("Gradient_lopp4")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eskin"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.55)
+albedo_texture = SubResource("GradientTexture2D_hoyga")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2oqsm"]
+size = Vector2(0.9, 0.9)
+orientation = 1
+
+[node name="Valero" type="CharacterBody3D" unique_id=1225786759]
+motion_mode = 1
+script = ExtResource("1_ksrlv")
+id = "valero"
+
+[node name="Model" parent="." unique_id=102201518 instance=ExtResource("2_alvde")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1732547260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.816, 0)
+shape = SubResource("CapsuleShape3D_n58lr")
+
+[node name="Shadow" type="MeshInstance3D" parent="." unique_id=1419256488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+material_override = SubResource("StandardMaterial3D_eskin")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_2oqsm")

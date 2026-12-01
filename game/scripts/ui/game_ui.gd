@@ -3,7 +3,9 @@ extends CanvasLayer
 ## Toda la interfaz: diálogo (texto a máquina, retrato, opciones, nombre),
 ## HUD (día/hora/lugar), objetivo, cartel de misión, móvil, objeto conseguido,
 ## aviso de interacción, marcador, menú de pausa, historial y fundidos.
-## Se construye por código para que sea fácil de retocar.
+## Está guardada como escena en scenes/ui/game_ui.tscn: ábrela para mover o
+## retocar cualquier panel. Cada nodo que usa el script lleva el metadato
+## "ui_var" con el nombre de su variable (no lo borres al editar).
 
 signal line_shown(node: Dictionary)
 signal dialogue_finished(goto_scene: String)
@@ -71,10 +73,55 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var f = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))
 	characters = f if f is Dictionary else {}
+	load_fonts()
+	if has_node("Root"):
+		_bind()
+	else:
+		_build()
+		name_nodes()
+	_connect_ui()
+	GameState.changed.connect(_on_state_changed)
+
+
+func load_fonts() -> void:
 	var df := SystemFont.new(); df.font_names = PackedStringArray(["Impact", "Anton", "Arial Black", "Sans-Serif"]); display_font = df
 	var bf := SystemFont.new(); bf.font_names = PackedStringArray(["Segoe UI", "Inter", "Arial", "Sans-Serif"]); body_font = bf
+
+
+## Construye la interfaz por código (lo usa tools/generar_escenas.gd para crear
+## scenes/ui/game_ui.tscn, y sirve de respaldo si no estuviera la escena)
+func build_for_scene() -> void:
+	load_fonts()
 	_build()
-	GameState.changed.connect(_on_state_changed)
+	name_nodes()
+
+
+## Da a cada nodo de la interfaz el nombre de su variable y lo marca con "ui_var"
+func name_nodes() -> void:
+	for prop in get_script().get_script_property_list():
+		var v = get(prop.name)
+		if v is Node and v != self and is_ancestor_of(v):
+			(v as Node).name = String(prop.name).to_pascal_case()
+			(v as Node).set_meta("ui_var", prop.name)
+
+
+## Recupera las variables a partir de los nodos de la escena
+func _bind() -> void:
+	for n in find_children("*", "", true, false):
+		if n.has_meta("ui_var"):
+			set(n.get_meta("ui_var"), n)
+
+
+## Señales de los botones (no se guardan en la escena porque usan funciones)
+func _connect_ui() -> void:
+	name_edit.text_submitted.connect(func(_t): _submit_name())
+	var ok := name_row.get_node_or_null("Ok") as Button
+	if ok:
+		ok.pressed.connect(_submit_name)
+	for b in pause_panel.find_children("*", "Button", true, false):
+		b.pressed.connect(_on_pause_button.bind(String(b.name), b))
+		if b.name == "quality":
+			b.text = "Gráficos: " + ("altos" if GameState.high_quality else "bajos")
 
 
 # ---------------------------------------------------------------------------
@@ -100,6 +147,7 @@ func _label(text: String, size: int, color := C_INK, font: Font = null) -> Label
 
 func _build() -> void:
 	root = Control.new()
+	root.name = "Root"
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
@@ -183,9 +231,7 @@ func _build() -> void:
 	name_row = HBoxContainer.new(); name_row.position = Vector2(32, 96)
 	name_edit = LineEdit.new(); name_edit.custom_minimum_size = Vector2(320, 40); name_edit.max_length = 16
 	name_edit.add_theme_font_size_override("font_size", 20)
-	name_edit.text_submitted.connect(func(_t): _submit_name())
-	var ok := Button.new(); ok.text = "Aceptar"; ok.add_theme_font_override("font", display_font); ok.add_theme_font_size_override("font_size", 20)
-	ok.pressed.connect(_submit_name)
+	var ok := Button.new(); ok.name = "Ok"; ok.text = "Aceptar"; ok.add_theme_font_override("font", display_font); ok.add_theme_font_size_override("font_size", 20)
 	name_row.add_child(name_edit); name_row.add_child(ok); name_row.visible = false
 	box.add_child(name_row)
 	box.visible = false
@@ -285,7 +331,6 @@ func _build_pause() -> void:
 	for pair in [["Continuar", "resume"], ["Velocidad del texto", "speed"], ["Avance automático: no", "auto"], ["Gráficos: " + ("altos" if GameState.high_quality else "bajos"), "quality"], ["Historial (H)", "log"], ["Reiniciar la demo", "restart"], ["Menú principal", "title"], ["Salir del juego", "quit"]]:
 		var b := Button.new(); b.text = pair[0]; b.name = pair[1]
 		b.add_theme_font_override("font", display_font); b.add_theme_font_size_override("font_size", 22)
-		b.pressed.connect(_on_pause_button.bind(pair[1], b))
 		v.add_child(b)
 	pause_panel.add_child(v); pause_panel.visible = false
 	root.add_child(pause_panel)

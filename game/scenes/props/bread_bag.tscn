@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s40w1"]
+albedo_color = Color(0.7882353, 0.654902, 0.45490196, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_fe083"]
+size = Vector3(0.2, 0.26, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_62qdh"]
+size = Vector3(0.2, 0.03, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mlok7"]
+albedo_color = Color(0.7529412, 0.47843137, 0.1882353, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7f14c"]
+radius = 0.028
+height = 0.476
+radial_segments = 12
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3iqp7"]
+radius = 0.028
+height = 0.476
+radial_segments = 12
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_rfw1r"]
+radius = 0.085
+height = 0.17
+radial_segments = 16
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fksty"]
+albedo_color = Color(0.9098039, 0.76862746, 0.5411765, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="TorusMesh_1skfk"]
+inner_radius = 0.02
+outer_radius = 0.08
+
+[node name="BreadBag" type="Node3D" unique_id=1392952323]
+
+[node name="Paper" type="MeshInstance3D" parent="." unique_id=801229343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = SubResource("StandardMaterial3D_s40w1")
+mesh = SubResource("BoxMesh_fe083")
+
+[node name="Fold" type="MeshInstance3D" parent="." unique_id=1674008537]
+transform = Transform3D(1, 0, 0, 0, 0.9689124, -0.24740396, 0, 0.24740396, 0.9689124, 0, -0.03, 0)
+material_override = SubResource("StandardMaterial3D_s40w1")
+mesh = SubResource("BoxMesh_62qdh")
+
+[node name="Barras" type="Node3D" parent="." unique_id=30106628]
+
+[node name="BarraL" type="MeshInstance3D" parent="Barras" unique_id=1747932397]
+transform = Transform3D(0.99680173, 0.07991469, 0, -0.07901733, 0.98560876, 0.14943814, 0.011942303, -0.1489602, 0.9887711, -0.035, -0.02, -0.06)
+material_override = SubResource("StandardMaterial3D_mlok7")
+mesh = SubResource("CapsuleMesh_7f14c")
+
+[node name="BarraR" type="MeshInstance3D" parent="Barras" unique_id=637874282]
+transform = Transform3D(0.99680173, -0.07991469, 0, 0.07901733, 0.98560876, -0.14943814, 0.011942303, 0.1489602, 0.9887711, 0.035, -0.02, 0.06)
+material_override = SubResource("StandardMaterial3D_mlok7")
+mesh = SubResource("CapsuleMesh_3iqp7")
+
+[node name="Payes" type="MeshInstance3D" parent="." unique_id=754884225]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0, -0.03, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_mlok7")
+mesh = SubResource("SphereMesh_rfw1r")
+
+[node name="Ensaimadas" type="MeshInstance3D" parent="." unique_id=1527255282]
+transform = Transform3D(1, 0, 0, 0, 0.16996716, -0.98544973, 0, 0.98544973, 0.16996716, 0, -0.02, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_fksty")
+mesh = SubResource("TorusMesh_1skfk")

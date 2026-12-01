@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_g80e2"]
+[ext_resource type="Shader" path="res://shaders/trip_bg.gdshader" id="2_4v1qu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s1drf"]
+shader = ExtResource("2_4v1qu")
+shader_parameter/mode = 1.0
+shader_parameter/hue = null
+shader_parameter/speed = 0.18
+shader_parameter/zoom = 0.8
+shader_parameter/warp = null
+shader_parameter/intensity = 0.75
+shader_parameter/look = null
+shader_parameter/time_offset = null
+
+[sub_resource type="SystemFont" id="SystemFont_ve8eu"]
+font_names = PackedStringArray("Impact", "Anton", "Arial Black", "Sans-Serif")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yo48d"]
+bg_color = Color(0, 0, 0, 0.8)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_woxfd"]
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q341w"]
+bg_color = Color(0, 0, 0, 0.8)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n73pj"]
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[node name="Title" type="Control" unique_id=2031598439]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_g80e2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1078065631]
+material = SubResource("ShaderMaterial_s1drf")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dark" type="ColorRect" parent="." unique_id=242590731]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=579958939]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -250.0
+offset_right = 320.0
+offset_bottom = 250.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Kicker" type="Label" parent="Menu" unique_id=1658369729]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 22
+text = "DEMO JUGABLE"
+horizontal_alignment = 1
+
+[node name="Viernes" type="Label" parent="Menu" unique_id=945799439]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 120
+text = "VIERNES"
+horizontal_alignment = 1
+
+[node name="Mckenna" type="Label" parent="Menu" unique_id=1095794549]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 96
+text = "MCKENNA"
+horizontal_alignment = 1
+
+[node name="Chapter" type="Label" parent="Menu" unique_id=190593608]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 24
+text = "Capítulo 0 · La noche del viernes"
+horizontal_alignment = 1
+
+[node name="Space" type="Control" parent="Menu" unique_id=1342311150]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+
+[node name="NewGameRow" type="HBoxContainer" parent="Menu" unique_id=688510437]
+layout_mode = 2
+alignment = 1
+
+[node name="NewGame" type="Button" parent="Menu/NewGameRow" unique_id=1140505508]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_yo48d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_woxfd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_woxfd")
+text = "Nueva partida"
+
+[node name="QuitRow" type="HBoxContainer" parent="Menu" unique_id=1954050413]
+layout_mode = 2
+alignment = 1
+
+[node name="Quit" type="Button" parent="Menu/QuitRow" unique_id=1782661358]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_q341w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n73pj")
+theme_override_styles/focus = SubResource("StyleBoxFlat_n73pj")
+text = "Salir"
+
+[node name="Footer" type="Label" parent="." unique_id=1003192494]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = -14.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "v0.6 · Poco truco con el druco · Mejor con sonido"
+horizontal_alignment = 1

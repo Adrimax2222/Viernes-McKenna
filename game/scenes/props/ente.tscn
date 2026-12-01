@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ente_model.gd" id="1_b6uch"]
+[ext_resource type="PackedScene" path="res://assets/models/ente.glb" id="2_r8ycp"]
+
+[node name="Ente" type="Node3D" unique_id=1328603389]
+script = ExtResource("1_b6uch")
+
+[node name="Model" parent="." unique_id=98983382 instance=ExtResource("2_r8ycp")]

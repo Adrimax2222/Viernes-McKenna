@@ -1,7 +1,11 @@
 class_name Person
-extends Node3D
-## Personaje 3D (modelo exportado de assets/models/characters/<id>.glb).
-## Articulaciones con nombre: hips, torso, neck, head, thigh_R/L, knee_R/L,
+extends CharacterBody3D
+## Personaje 3D. Cada uno es una escena en scenes/characters/<id>.tscn:
+##   Person (este script)  -> cuerpo físico (cápsula) que choca con el escenario
+##     Model               -> el modelo assets/models/characters/<id>.glb
+##     Shape               -> la cápsula de colisión
+##     Shadow              -> sombra suave bajo los pies
+## Articulaciones del modelo: hips, torso, neck, head, thigh_R/L, knee_R/L,
 ## shoulder_R/L, elbow_R/L, hand_R/L. Índice 0 = derecha, 1 = izquierda.
 ## Cara pintada con texturas por expresión, boca y parpadeo (assets/faces).
 
@@ -20,7 +24,10 @@ const POSES := {
 	"bench": {"hipsY": 0.62, "thigh": -1.45, "knee": 1.4, "torso": -0.06},
 }
 
-var id := ""
+## Identificador del personaje (adri, victor, aleix, gabriel, dalmau, joan, valero)
+@export var id := ""
+## Postura inicial
+@export_enum("stand", "sofa", "floorSit", "lying", "lean", "bench") var start_pose := "stand"
 var height := 1.0
 var blip_index := 1
 var hips: Node3D
@@ -48,17 +55,21 @@ var _face_cache := {}
 
 
 static func create(person_id: String) -> Person:
-	var p := Person.new()
-	p.id = person_id
-	p.name = person_id
-	var packed: PackedScene = load("res://assets/models/characters/%s.glb" % person_id)
-	var model := packed.instantiate()
-	p.add_child(model)
-	p._setup(model)
+	var p: Person = load("res://scenes/characters/%s.tscn" % person_id).instantiate()
 	return p
 
 
+func _ready() -> void:
+	if hips == null:
+		var model := get_node_or_null("Model")
+		if model:
+			_setup(model)
+
+
 func _setup(model: Node) -> void:
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	if id == "":
+		id = String(name).to_lower()
 	var look: Dictionary = LOOKS.get(id, {})
 	height = look.get("height", 1.0)
 	blip_index = look.get("blip", 1)
@@ -82,15 +93,7 @@ func _setup(model: Node) -> void:
 		if m is StandardMaterial3D:
 			face_mat = m.duplicate()
 			fm.set_surface_override_material(0, face_mat)
-	# Sombra suave bajo los pies
-	var sh := MeshInstance3D.new()
-	var q := QuadMesh.new(); q.size = Vector2(0.9, 0.9); q.orientation = PlaneMesh.FACE_Y
-	sh.mesh = q
-	sh.material_override = Shadows.blob_material()
-	sh.position.y = 0.012
-	sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(sh)
-	set_pose("stand")
+	set_pose(start_pose)
 	_blink_t = randf_range(1.0, 4.0)
 
 
@@ -198,6 +201,8 @@ func _face(e: String, mouth: bool, blink: bool) -> Texture2D:
 
 
 func _process(dt: float) -> void:
+	if hips == null:
+		return
 	_t += dt
 	# respiración
 	if walk < 0.01:

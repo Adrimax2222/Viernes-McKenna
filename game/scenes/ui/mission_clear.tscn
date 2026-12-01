@@ -1,0 +1,490 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mission_screen.gd" id="1_w4ilm"]
+[ext_resource type="Shader" path="res://shaders/trip_bg.gdshader" id="2_rkyll"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ot8v"]
+shader = ExtResource("2_rkyll")
+shader_parameter/mode = 1.0
+shader_parameter/hue = null
+shader_parameter/speed = 0.18
+shader_parameter/zoom = 0.8
+shader_parameter/warp = null
+shader_parameter/intensity = 0.55
+shader_parameter/look = null
+shader_parameter/time_offset = null
+
+[sub_resource type="SystemFont" id="SystemFont_ve8eu"]
+font_names = PackedStringArray("Impact", "Anton", "Arial Black", "Sans-Serif")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g727k"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+bg_color = Color(0.04, 0.03, 0.06, 0.9)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq6i7"]
+bg_color = Color(0, 0, 0, 0.8)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_32ju7"]
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cgttm"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2icf"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tc7aq"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqdr6"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rromj"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2da0"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_noemv"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_laonu"]
+bg_color = Color(0, 0, 0, 0.8)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0hwi"]
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t72uy"]
+bg_color = Color(0, 0, 0, 0.8)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tadij"]
+bg_color = Color(1, 0.827451, 0.41960785, 1)
+skew = Vector2(-0.12, 0)
+border_width_left = 6
+border_color = Color(1, 0.827451, 0.41960785, 1)
+
+[node name="MissionClear" type="Control" unique_id=1393577354]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_w4ilm")
+
+[node name="Background" type="ColorRect" parent="." unique_id=653643626]
+material = SubResource("ShaderMaterial_4ot8v")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dark" type="ColorRect" parent="." unique_id=488952240]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Summary" type="HBoxContainer" parent="." unique_id=1273013993]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Left" type="VBoxContainer" parent="Summary" unique_id=1366190021]
+layout_mode = 2
+alignment = 1
+
+[node name="Kicker" type="Label" parent="Summary/Left" unique_id=1188615889]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 22
+text = "VIERNES · MISIÓN 1"
+horizontal_alignment = 1
+
+[node name="Mission" type="Label" parent="Summary/Left" unique_id=1628978461]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 96
+text = "MISIÓN"
+horizontal_alignment = 1
+
+[node name="Clear" type="Label" parent="Summary/Left" unique_id=744790566]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 96
+text = "CUMPLIDA"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="Summary/Left" unique_id=2078327178]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Llegaste a las 20:58. Justo a tiempo."
+horizontal_alignment = 1
+
+[node name="Card" type="PanelContainer" parent="Summary" unique_id=1017373178]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_g727k")
+
+[node name="Content" type="VBoxContainer" parent="Summary/Card" unique_id=1503341795]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GotTitle" type="Label" parent="Summary/Card/Content" unique_id=2085576150]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 20
+text = "CONSEGUIDO"
+
+[node name="Got" type="VBoxContainer" parent="Summary/Card/Content" unique_id=1438691921]
+layout_mode = 2
+
+[node name="Bread" type="Label" parent="Summary/Card/Content/Got" unique_id=1857393377]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "◆ Pan"
+autowrap_mode = 3
+
+[node name="StatsTitle" type="Label" parent="Summary/Card/Content" unique_id=162633938]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 20
+text = "STATS"
+
+[node name="Stats" type="VBoxContainer" parent="Summary/Card/Content" unique_id=982223626]
+layout_mode = 2
+
+[node name="RelTitle" type="Label" parent="Summary/Card/Content" unique_id=640131715]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.41960785, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 20
+text = "RELACIONES"
+
+[node name="Relations" type="VBoxContainer" parent="Summary/Card/Content" unique_id=1470927013]
+layout_mode = 2
+
+[node name="NameNote" type="Label" parent="Summary/Card/Content" unique_id=933032606]
+modulate = Color(1, 1, 1, 0.75)
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "El Ente te llama «Kairos». Valero también."
+autowrap_mode = 3
+
+[node name="Continue" type="Button" parent="Summary/Card/Content" unique_id=2001233995]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_sq6i7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_32ju7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_32ju7")
+text = "Continuar"
+
+[node name="Teaser" type="VBoxContainer" parent="." unique_id=89909990]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Calendar" type="HBoxContainer" parent="Teaser" unique_id=1122878824]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SÁB" type="PanelContainer" parent="Teaser/Calendar" unique_id=1750361342]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cgttm")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/SÁB" unique_id=454527721]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/SÁB/V" unique_id=1683767351]
+layout_mode = 2
+text = "SÁB"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/SÁB/V" unique_id=749397015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "2"
+horizontal_alignment = 1
+
+[node name="DOM" type="PanelContainer" parent="Teaser/Calendar" unique_id=924484232]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n2icf")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/DOM" unique_id=1766184768]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/DOM/V" unique_id=1970235216]
+layout_mode = 2
+text = "DOM"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/DOM/V" unique_id=539128991]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "3"
+horizontal_alignment = 1
+
+[node name="LUN" type="PanelContainer" parent="Teaser/Calendar" unique_id=2108152742]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tc7aq")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/LUN" unique_id=397363570]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/LUN/V" unique_id=969256773]
+layout_mode = 2
+text = "LUN"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/LUN/V" unique_id=1298907290]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "4"
+horizontal_alignment = 1
+
+[node name="MAR" type="PanelContainer" parent="Teaser/Calendar" unique_id=1815557373]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xqdr6")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/MAR" unique_id=728626564]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/MAR/V" unique_id=1479463132]
+layout_mode = 2
+text = "MAR"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/MAR/V" unique_id=1650042347]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "5"
+horizontal_alignment = 1
+
+[node name="MIÉ" type="PanelContainer" parent="Teaser/Calendar" unique_id=1286492835]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rromj")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/MIÉ" unique_id=637253985]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/MIÉ/V" unique_id=213169053]
+layout_mode = 2
+text = "MIÉ"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/MIÉ/V" unique_id=490629478]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "6"
+horizontal_alignment = 1
+
+[node name="JUE" type="PanelContainer" parent="Teaser/Calendar" unique_id=1225420757]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i2da0")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/JUE" unique_id=210729947]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/JUE/V" unique_id=902858424]
+layout_mode = 2
+text = "JUE"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/JUE/V" unique_id=35485697]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "7"
+horizontal_alignment = 1
+
+[node name="VIE" type="PanelContainer" parent="Teaser/Calendar" unique_id=1880298067]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_noemv")
+
+[node name="V" type="VBoxContainer" parent="Teaser/Calendar/VIE" unique_id=1641769774]
+layout_mode = 2
+
+[node name="Day" type="Label" parent="Teaser/Calendar/VIE/V" unique_id=40257262]
+layout_mode = 2
+text = "VIE"
+horizontal_alignment = 1
+
+[node name="Num" type="Label" parent="Teaser/Calendar/VIE/V" unique_id=1052849099]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 0.96862745, 0.9372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 40
+text = "8"
+horizontal_alignment = 1
+
+[node name="Lines" type="VBoxContainer" parent="Teaser" unique_id=1313115118]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Actions" type="HBoxContainer" parent="Teaser" unique_id=1476566933]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Replay" type="Button" parent="Teaser/Actions" unique_id=1319394616]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_laonu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f0hwi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_f0hwi")
+text = "Volver a jugar"
+
+[node name="Menu" type="Button" parent="Teaser/Actions" unique_id=601483581]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ve8eu")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_t72uy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tadij")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tadij")
+text = "Menú principal"
+
+[node name="Thanks" type="Label" parent="Teaser" unique_id=1768903523]
+visible = false
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+text = "Gracias por jugar la demo · Poco truco con el druco"
+horizontal_alignment = 1

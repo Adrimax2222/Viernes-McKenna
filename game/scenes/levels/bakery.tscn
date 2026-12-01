@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/bakery.gd" id="1_xw2pe"]
+[ext_resource type="PackedScene" path="res://assets/models/bakery.glb" id="2_5omnr"]
+[ext_resource type="PackedScene" path="res://scenes/characters/adri.tscn" id="3_lsaoa"]
+[ext_resource type="PackedScene" path="res://scenes/characters/valero.tscn" id="4_qsygc"]
+[ext_resource type="PackedScene" path="res://scenes/props/package.tscn" id="5_eee51"]
+[ext_resource type="PackedScene" path="res://scenes/props/bun.tscn" id="6_tc5dv"]
+
+[sub_resource type="Environment" id="Environment_0d7s7"]
+background_mode = 1
+background_color = Color(0.07058824, 0.047058824, 0.03137255, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.47843137, 0.3764706, 0.3137255, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.07058824, 0.047058824, 0.03137255, 1)
+fog_density = 1.0
+fog_depth_begin = 9.0
+fog_depth_end = 20.0
+
+[node name="Bakery" type="Node3D" unique_id=911102384]
+script = ExtResource("1_xw2pe")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1044447362]
+environment = SubResource("Environment_0d7s7")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1535343321]
+transform = Transform3D(0.71240324, -0.10332725, 0.69412184, 0, 0.9891011, 0.14723799, -0.70177037, -0.10489282, 0.70463884, 2.75, 1.85, 2.75)
+current = true
+near = 0.03
+far = 400.0
+
+[node name="Fill" type="OmniLight3D" parent="Camera3D" unique_id=798221917]
+light_color = Color(1, 0.9019608, 0.8, 1)
+light_energy = 0.4
+
+[node name="Lights" type="Node3D" parent="." unique_id=13926037]
+
+[node name="Lamp0" type="OmniLight3D" parent="Lights" unique_id=248745586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.82, 0.2)
+light_color = Color(0.81960785, 0.89411765, 1, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 0.35
+omni_range = 7.0
+omni_attenuation = 1.4
+
+[node name="Lamp1" type="OmniLight3D" parent="Lights" unique_id=118144771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.82, 0.2)
+light_color = Color(0.81960785, 0.89411765, 1, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 0.35
+omni_range = 7.0
+omni_attenuation = 1.4
+
+[node name="Lamp2" type="OmniLight3D" parent="Lights" unique_id=879027145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.82, -2)
+light_color = Color(0.81960785, 0.89411765, 1, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 0.35
+omni_range = 7.0
+omni_attenuation = 1.4
+
+[node name="Lamp3" type="OmniLight3D" parent="Lights" unique_id=1745433797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 1.6)
+light_color = Color(1, 0.62352943, 0.2784314, 1)
+light_energy = 1.12
+light_volumetric_fog_energy = 0.35
+omni_range = 9.0
+omni_attenuation = 1.4
+
+[node name="Lamp4" type="OmniLight3D" parent="Lights" unique_id=1658739638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1, -2.59)
+light_color = Color(1, 0.2509804, 0.02745098, 1)
+light_energy = 1.76
+light_volumetric_fog_energy = 0.35
+shadow_enabled = true
+shadow_blur = 1.5
+omni_attenuation = 1.4
+
+[node name="Set" parent="." unique_id=1153830440 instance=ExtResource("2_5omnr")]
+
+[node name="Characters" type="Node3D" parent="." unique_id=1936262963]
+
+[node name="Adri" parent="Characters" unique_id=1430896615 instance=ExtResource("3_lsaoa")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6, 0, 3)
+
+[node name="Valero" parent="Characters" unique_id=1225786759 instance=ExtResource("4_qsygc")]
+transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -0.35, 0, -0.85)
+
+[node name="Props" type="Node3D" parent="." unique_id=871458104]
+
+[node name="Package" parent="Props" unique_id=1823041064 instance=ExtResource("5_eee51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.04, -0.050000004)
+
+[node name="Bun" parent="Props" unique_id=705427952 instance=ExtResource("6_tc5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45000002, 1.04, 0.15)
