@@ -162,6 +162,26 @@ Los retratos de diálogo son `assets/portraits/<id>_neutral.webp` (o .png), de 7
 godot --headless --path . -s res://tools/preparar_retrato.gd -- C:/ruta/ilustracion.png dalmau
 ```
 
+## Estilo PS2
+
+En el menú de pausa está **Estilo PS2: sí / no** (o `--sin-ps2` al arrancar). Activado:
+
+- Post-proceso (`shaders/post.gdshader`): halo suave en lo claro, imagen algo blanda, etalonaje (sombras frías, luces cálidas), tramado con menos colores y entrelazado muy suave.
+- Render 3D al 80 % de resolución (más blando, como la consola, y más rápido).
+- Luz con más contraste: menos luz ambiente plana, lámparas más fuertes y con sombras.
+- Detalle fotográfico en paredes y suelos (fotos CC0 de Poly Haven, `scripts/world/set_detail.gd`) y suelo mojado con reflejos en la calle (calidad alta).
+
+## Exportar (web y Linux)
+
+`export_presets.cfg` tiene dos presets: **Web** (sin hilos, sirve con cualquier servidor) y **Linux**. Con las plantillas de exportación de Godot 4.7.2 instaladas:
+
+```
+godot --headless --path . --export-release "Web" ../export/web/index.html
+godot --headless --path . --export-release "Linux" ../export/linux/ViernesMcKenna.x86_64
+```
+
+La versión web usa el renderizador de compatibilidad: sin niebla volumétrica, SSAO ni reflejos, y con el brillo rebajado.
+
 ## Ideas para seguir
 
 - Los modelos están exportados desde la versión web. Se pueden ir sustituyendo por modelos hechos en Blender **con los mismos nombres de articulaciones** (hips, torso, neck, head, thigh_R/L, knee_R/L, shoulder_R/L, elbow_R/L, hand_R/L), y todo seguirá funcionando.

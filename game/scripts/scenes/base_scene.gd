@@ -100,6 +100,10 @@ func _apply_env_quality() -> void:
 		env.glow_hdr_threshold = minf(g0[3], 0.8)
 	else:
 		env.glow_enabled = g0[0]; env.glow_intensity = g0[1]; env.glow_bloom = g0[2]; env.glow_hdr_threshold = g0[3]
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		# web: el glow de compatibilidad es mucho más fuerte
+		env.glow_intensity *= 0.45
+		env.glow_bloom *= 0.3
 	_apply_ps2_lighting(GameState.ps2_style)
 	# reflejos en el suelo mojado (solo calidad alta)
 	env.ssr_enabled = hq and GameState.ps2_style and detail_wet() > 0.0

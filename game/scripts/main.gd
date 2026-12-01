@@ -122,6 +122,10 @@ func go_to(scene_name: String) -> void:
 func _apply_style() -> void:
 	var on := GameState.ps2_style
 	post.set_shader_parameter("ps2", 1.0 if on else 0.0)
+	# En la web (renderizador de compatibilidad) el brillo ya sale más fuerte
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		post.set_shader_parameter("soft_glow", 0.15)
+		post.set_shader_parameter("softness", 0.12)
 	var vp := get_viewport()
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	vp.scaling_3d_scale = 0.8 if on else 1.0
