@@ -23,6 +23,11 @@ var door_shot := {"pos": Vector3(-1.6, 1.6, 0.9), "look": Vector3(1.5, 1.4, 3.2)
 var counter_shot := {"pos": Vector3(0.9, 1.6, 1.3), "look": Vector3(-0.2, 1.05, -0.05), "fov": 40.0, "speed": 1.4}
 
 
+## Panadería de noche con fluorescentes: rincones más oscuros y luz cálida del horno
+func ps2_lighting_params() -> Dictionary:
+	return {"ambient": 0.38, "lamps": 1.15, "fill": 0.4, "shadows": 2, "exposure": 0.92}
+
+
 func setup_environment(e: Environment, _c: Camera3D) -> void:
 	fog(e, Color("#120c08"), 9.0, 20.0)
 	e.ambient_light_color = Color("#7a6050")
