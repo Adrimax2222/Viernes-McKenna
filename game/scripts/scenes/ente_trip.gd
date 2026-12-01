@@ -49,6 +49,9 @@ var mats := {}
 var _flow := 0.0
 
 
+func ps2_halo() -> float: return 0.2
+
+
 func uses_ssao() -> bool: return false
 
 

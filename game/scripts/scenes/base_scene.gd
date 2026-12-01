@@ -105,6 +105,8 @@ func _apply_env_quality() -> void:
 		env.glow_intensity *= 0.45
 		env.glow_bloom *= 0.3
 	_apply_ps2_lighting(GameState.ps2_style)
+	var web := RenderingServer.get_current_rendering_method() == "gl_compatibility"
+	post.set_shader_parameter("soft_glow", (0.15 if web else 0.4) * ps2_halo())
 	# reflejos en el suelo mojado (solo calidad alta)
 	env.ssr_enabled = hq and GameState.ps2_style and detail_wet() > 0.0
 	env.ssr_max_steps = 40
@@ -146,6 +148,10 @@ func _apply_ps2_lighting(on: bool) -> void:
 		for i in mini(P.shadows, lamps.size()):
 			lamps[i].shadow_enabled = true
 			lamps[i].shadow_blur = 2.0
+
+
+## Cuánto halo PS2 lleva la escena (el viaje ya es muy luminoso)
+func ps2_halo() -> float: return 1.0
 
 
 ## Las escenas abstractas (el viaje) no quieren SSAO

@@ -148,7 +148,7 @@ const FaceTex = (() => {
           g.fillStyle = "#fff"; g.beginPath(); g.arc(x + 2.5, EY - 3, 2, 0, Math.PI * 2); g.fill();
           g.restore();
         }
-        g.strokeStyle = "#140a06"; g.lineWidth = open > 0 ? 4.2 : 3.2; g.beginPath(); g.moveTo(x - w - 1, EY + 1); g.quadraticCurveTo(x - 2, EY - open * 1.5 - 1, x + w + 2, EY - 2); g.stroke();
+        g.strokeStyle = "#140a06"; g.lineWidth = open > 0 ? 5.6 : 3.6; g.beginPath(); g.moveTo(x - w - 1, EY + 1); g.quadraticCurveTo(x - 2, EY - open * 1.5 - 1, x + w + 2, EY - 2); g.stroke();
         if (open > 0) { g.strokeStyle = "rgba(90,45,30,0.6)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - w * 0.7, EY + open * 0.8); g.quadraticCurveTo(x, EY + open * 1.2 + 1, x + w * 0.8, EY + open * 0.5); g.stroke(); }
         g.strokeStyle = "rgba(90,45,30,0.45)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - w * 0.8, EY - open - 7); g.quadraticCurveTo(x, EY - open - 12, x + w, EY - open - 5); g.stroke();
         if (expr === "contento") { g.strokeStyle = "rgba(90,45,30,0.45)"; g.beginPath(); g.moveTo(x - w * 0.6, EY + 11); g.quadraticCurveTo(x, EY + 15, x + w * 0.7, EY + 9); g.stroke(); }
@@ -156,8 +156,8 @@ const FaceTex = (() => {
       // cejas (pelo a pelo)
       for (const s of [-1, 1]) {
         const x = CX + s * 46, inner = expr === "preocupado" ? -7 : expr === "sorprendido" ? -8 : 0, outer = expr === "preocupado" ? 4 : expr === "sorprendido" ? -8 : 0;
-        const thick = id === "adri" ? 7 : id === "aleix" || id === "valero" ? 6 : 4.5;
-        for (let i = 0; i < 160; i++) {
+        const thick = id === "adri" ? 8 : id === "aleix" || id === "valero" ? 7 : 6;
+        for (let i = 0; i < 260; i++) {
           const t = R(), bx = x - s * 20 + s * 44 * t, by = BY + (t < 0.5 ? inner * (1 - t * 2) : outer * (t - 0.5) * 2) - Math.sin(t * Math.PI) * 5 + (R() - 0.5) * thick;
           g.strokeStyle = L.brow; g.globalAlpha = 0.7 + R() * 0.3; g.lineWidth = 2.4; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + s * 5, by - 1.5); g.stroke();
         }
@@ -225,7 +225,7 @@ function hairCapGeo(style) {
   function line(az) {
     const a = Math.abs(az);
     if (style === "short") return a < 1.2 ? 0.5 - 0.04 * Math.sin(az * 9) : a < 2.0 ? 0.18 - (a - 1.2) * 0.4 : -0.3;
-    if (style === "medium") return a < 1.0 ? 0.7 - 0.05 * Math.cos(az * 3) * (a > 0.35 ? 1 : 0.2) : a < 1.7 ? 0.62 - (a - 1.0) * 1.0 : -0.62;
+    if (style === "medium") return a < 1.0 ? 0.7 - 0.05 * Math.cos(az * 3) * (a > 0.35 ? 1 : 0.2) : a < 1.7 ? 0.62 - (a - 1.0) * 1.0 : -0.3;
     if (style === "messy") return a < 1.2 ? 0.42 - 0.1 * Math.abs(Math.sin(az * 5)) : a < 2.0 ? 0.15 - (a - 1.2) * 0.3 : -0.3;
     if (a < 0.08) return 0.9;
     if (a < 0.7) return 0.8 - (a - 0.08) * 0.9;
@@ -244,7 +244,8 @@ function hairCapGeo(style) {
       const tuft = Math.max(0, d.y - 0.35) * Math.max(0, d.z + 0.2) * (style === "messy" ? 0.22 : 0.16);
       R *= 1 + k * (clump + tuft + 0.02);
     }
-    p.setXYZ(i, d.x * R, d.y * R * 1.12, d.z * R * (d.z < 0 ? 1.08 : 0.94));
+    const jk = Math.min(1, Math.max(0, (-0.1 - d.y * 1.12) / 0.9));   // la nuca sigue la mandíbula más fina
+    p.setXYZ(i, d.x * R * (1 - 0.4 * jk * jk), d.y * R * 1.12, d.z * R * (d.z < 0 ? 1.08 : 0.94));
   }
   g.computeVertexNormals(); return g;
 }
