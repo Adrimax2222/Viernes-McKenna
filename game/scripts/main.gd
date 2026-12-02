@@ -108,6 +108,10 @@ func go_to(scene_name: String) -> void:
 	current_name = scene_name
 	_set_post(0.0012, 0.45, 0.04, 0.0)
 	if SCENES.has(scene_name):
+		# autoguardado al entrar en cada zona (para «Continuar»)
+		if scene_name != "viaje" and scene_name != "ente_trip":
+			GameState.flags["save_scene"] = scene_name
+			GameState.save_game()
 		var sc: BaseScene = load(SCENES[scene_name]).instantiate()
 		if scene_name == "epilogo":
 			sc.set("epilogue", true)
@@ -147,15 +151,27 @@ func _set_post(aberr: float, vignette: float, grain: float, warp: float) -> void
 # ---------------------------------------------------------------------------
 func _title() -> void:
 	ui.hud.visible = false
-	var t: TitleScreen = load(TITLE).instantiate() if ResourceLoader.exists(TITLE) else TitleScreen.build()
+	# Menús nuevos (scripts/ui/menu_system.gd, según «Menús del juego»)
+	var t := MenuSystem.build()
 	t.new_game_pressed.connect(new_game)
+	t.continue_pressed.connect(continue_game)
 	t.quit_pressed.connect(func(): get_tree().quit())
 	screens.add_child(t)
 	screen = t
-	Sound.play("title")
-	if not _started:
-		_started = true
-		Sound.sfx("shimmer")
+	_started = true
+
+
+## Continuar: carga el autoguardado (o la partida elegida) y vuelve a su zona
+func continue_game(slot: String) -> void:
+	var path := GameState.SAVE_PATH if slot == "auto" else slot
+	if not GameState.load_game(path):
+		new_game()
+		return
+	ui.history.clear()
+	ui.flash_set(Color.BLACK, 1.0)
+	ui.fade_to(Color.BLACK, 0.0, 1.5)
+	var scene: String = GameState.flags.get("save_scene", "salon")
+	go_to(scene if SCENES.has(scene) else "salon")
 
 
 func _mission_clear() -> void:

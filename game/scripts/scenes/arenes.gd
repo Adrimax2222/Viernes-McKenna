@@ -403,7 +403,8 @@ func on_cue(cue: String, _node: Dictionary) -> void:
 		"quimet_gone":
 			_quimet_gone()
 		"save":
-			GameState.save_game()
+			GameState.flags["save_scene"] = "arenes"
+			GameState.save_game("user://partida_fuente.json")
 			Sound.sfx("shimmer")
 			animate(1.5, func(k): water_mat.set_shader_parameter("glow", 0.4 + 1.4 * sin(k * PI)))
 		"pigeons":

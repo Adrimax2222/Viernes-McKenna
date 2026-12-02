@@ -191,16 +191,16 @@ func distort_text(text: String, seed_value: int = 0) -> String:
 	return out
 
 
-func save_game() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+func save_game(path := SAVE_PATH) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"player": player, "stats": stats, "relaciones": relaciones, "flags": flags, "items": items}, "\t"))
 
 
-func load_game() -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
+func load_game(path := SAVE_PATH) -> bool:
+	if not FileAccess.file_exists(path):
 		return false
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(data) != TYPE_DICTIONARY:
 		return false
 	player = data.get("player", player)
