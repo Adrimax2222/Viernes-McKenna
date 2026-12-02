@@ -18,6 +18,7 @@ var people := {}
 var explorer: Explorer
 var meet: Person
 var talker := ""
+var _last_cut := ""
 var seen := {}
 var leaving := false
 var auto := {}
@@ -229,6 +230,7 @@ func _use(it: Interactable) -> void:
 
 func _talk(key: String, other) -> void:
 	meet = other
+	_last_cut = ""
 	runner.start_entry(key)
 
 
@@ -261,6 +263,11 @@ func _two_shot(other: Person, speaker: String) -> Dictionary:
 	var ls: Person = adri if npc_talks else other
 	var hs := sp.head_pos()
 	var hl := ls.head_pos()
+	# si Adri aún va andando hacia el otro, el plano se calcula desde donde se va a parar
+	if not auto.is_empty():
+		var dest := Vector3(auto.x, adri.head_pos().y, auto.z)
+		if sp == adri: hs = dest
+		else: hl = dest
 	var d := Vector3(hs.x - hl.x, 0, hs.z - hl.z).normalized()
 	var side := Vector3(-d.z, 0, d.x)
 	if side.x >= 0.0:
@@ -338,7 +345,12 @@ func _on_line(node: Dictionary) -> void:
 			_eye_close()
 	if meet and sp != "narrador":
 		shot = _two_shot(meet, sp)
+		# corte seco de plano/contraplano (como en los juegos de PS2) cuando cambia quien habla
+		if sp != _last_cut:
+			K.cut(shot)
+		_last_cut = sp
 	elif meet and sp == "narrador":
+		_last_cut = ""
 		shot = {"pos": Vector3(2.4, 1.7, meet.position.z + 4.2), "look": meet.position + Vector3(0, 1.0, 0), "fov": 40.0, "speed": 1.4}
 
 
