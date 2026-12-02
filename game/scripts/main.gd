@@ -234,5 +234,11 @@ func _process(dt: float) -> void:
 	elif current_name == "mision" and screen and not screen.get("teaser_started"):
 		_auto_t = -14.0
 		screen.call("play_teaser")
-	elif current_name == "mision" and shots_dir != "":
-		get_tree().quit()
+	elif current_name == "mision" and shots_dir != "" and screen:
+		var acts: Node = screen.find_child("Actions", true, false)
+		if acts == null or not acts.visible:
+			return
+		if not GameState.flags.get("mision2", false) and screen.find_child("Next", true, false):
+			go_to("aula")
+		else:
+			get_tree().quit()
