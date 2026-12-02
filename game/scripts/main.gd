@@ -28,6 +28,7 @@ var screen: Control      # título / misión cumplida (2D)
 var _started := false
 var autoplay := false      # pruebas: avanza solo los diálogos y va a la siguiente zona
 var shots_dir := ""        # pruebas: guarda capturas de pantalla en esta carpeta
+var shot_every := 2.5     # pruebas: segundos entre capturas (--shot-every=0.5)
 var _auto_t := 0.0
 var _shot_t := 0.0
 var _shot_n := 0
@@ -79,6 +80,8 @@ func _ready() -> void:
 			autoplay = true
 		elif a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+		elif a.begins_with("--shot-every="):
+			shot_every = float(a.substr(13))
 		elif a.begins_with("--quit-after="):
 			get_tree().create_timer(float(a.substr(13))).timeout.connect(get_tree().quit)
 	if start != "title":
@@ -196,7 +199,7 @@ func _mission_clear() -> void:
 func _process(dt: float) -> void:
 	if shots_dir != "":
 		_shot_t += dt
-		if _shot_t > 2.5:
+		if _shot_t > shot_every:
 			_shot_t = 0.0
 			_shot_n += 1
 			var img := get_viewport().get_texture().get_image()

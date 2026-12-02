@@ -20,7 +20,7 @@ var talker := ""
 var shot := {}
 var wide := {"pos": Vector3(2.75, 1.85, 2.75), "look": Vector3(-0.55, 1.15, -0.6), "fov": 50.0, "speed": 1.4}
 var door_shot := {"pos": Vector3(-1.6, 1.6, 0.9), "look": Vector3(1.5, 1.4, 3.2), "fov": 48.0, "speed": 1.6}
-var counter_shot := {"pos": Vector3(0.9, 1.6, 1.3), "look": Vector3(-0.2, 1.05, -0.05), "fov": 40.0, "speed": 1.4}
+var counter_shot := {"pos": Vector3(2.05, 1.6, 0.75), "look": Vector3(-0.3, 1.05, -0.45), "fov": 42.0, "speed": 1.4}   # de lado: Adri no tapa el mostrador
 
 
 ## Panadería de noche con fluorescentes: rincones más oscuros y luz cálida del horno
@@ -102,21 +102,43 @@ func _build_props() -> void:
 	eye_cut.material_override = eye_cut.material_override.duplicate()
 
 
+## Planos de diálogo calculados con el eje entre las dos cabezas (así sirven
+## para cualquier altura de personaje). Siempre un poco de lado para que el que
+## escucha no tape al que habla, y siempre dentro de la tienda.
+func _axis() -> Array:
+	var ha := adri.head_pos()
+	var hv := valero.head_pos()
+	var d := Vector3(hv.x - ha.x, 0, hv.z - ha.z).normalized()
+	var side := Vector3(-d.z, 0, d.x)
+	if side.x < 0.0:
+		side = -side   # siempre hacia el lado del escaparate grande (x positivo), donde hay sitio
+	return [ha, hv, d, side]
+
+
+func _inside(p: Vector3) -> Vector3:
+	return Vector3(clampf(p.x, -2.2, 2.6), clampf(p.y, 0.9, 2.2), clampf(p.z, -0.2, 3.3))
+
+
 func _shot_valero(tight := false) -> Dictionary:
-	var h := valero.head_pos()
-	if tight:
-		return {"pos": h + Vector3(0.25, 0.02, 0.95), "look": h + Vector3(0, -0.02, 0), "fov": 30.0, "speed": 0.9}
-	return {"pos": h + Vector3(0.6, 0.05, 1.45), "look": h + Vector3(0, -0.06, 0), "fov": 34.0, "speed": 1.6}
+	var A := _axis()
+	var ha: Vector3 = A[0]; var hv: Vector3 = A[1]; var side: Vector3 = A[3]
+	var pos: Vector3 = ha.lerp(hv, 0.42 if tight else 0.12) + side * (0.42 if tight else 0.7) + Vector3(0, 0.04, 0)
+	return {"pos": _inside(pos), "look": hv + Vector3(0, -0.08, 0), "fov": 30.0 if tight else 36.0, "speed": 0.9 if tight else 1.6}
 
 
 func _shot_adri() -> Dictionary:
-	var h := adri.head_pos()
-	return {"pos": h + Vector3(-0.7, -0.02, -1.25), "look": h + Vector3(0, -0.05, 0), "fov": 34.0, "speed": 1.6}
+	var A := _axis()
+	var ha: Vector3 = A[0]; var hv: Vector3 = A[1]; var side: Vector3 = A[3]
+	var pos: Vector3 = hv.lerp(ha, 0.22) + side * 0.75 + Vector3(0, 0.02, 0)
+	return {"pos": _inside(pos), "look": ha + Vector3(0, -0.08, 0), "fov": 38.0, "speed": 1.6}
 
 
+## Por encima del hombro de Adri, pero bien abierto hacia un lado
 func _shot_over() -> Dictionary:
-	var h := adri.head_pos()
-	return {"pos": h + Vector3(0.45, 0.12, 0.75), "look": valero.head_pos() + Vector3(0, -0.1, 0), "fov": 40.0, "speed": 1.4}
+	var A := _axis()
+	var ha: Vector3 = A[0]; var hv: Vector3 = A[1]; var d: Vector3 = A[2]; var side: Vector3 = A[3]
+	var pos: Vector3 = ha - d * 0.55 + side * 0.95 + Vector3(0, 0.12, 0)
+	return {"pos": _inside(pos), "look": hv.lerp(ha, 0.3) + Vector3(0, -0.12, 0), "fov": 42.0, "speed": 1.4}
 
 
 func _ring_bell(d: float, freq: float, amp: float) -> void:
@@ -160,8 +182,13 @@ func _on_line(node: Dictionary) -> void:
 			shot = door_shot
 			Sound.sfx("bell")
 			_ring_bell(1.2, 30.0, 0.5)
-			adri.rotation.y = 0.0
-			get_tree().create_timer(1.4).timeout.connect(func(): if is_instance_valid(adri): adri.rotation.y = PI)
+			# Adri se gira (sin saltos), va hasta la puerta, empuja... y vuelve
+			_turn_adri(0.0, 0.45)
+			walk_target = 2.75
+			get_tree().create_timer(2.3).timeout.connect(func():
+				if is_instance_valid(adri):
+					_turn_adri(PI, 0.6)
+					walk_target = 1.6)
 		"item":
 			shot = counter_shot
 			bun.visible = true
@@ -211,8 +238,26 @@ func _mood(k: float) -> void:
 func _on_finished(scene: String) -> void:
 	for id in people:
 		people[id].talking = false
-	if scene != "":
+	if scene == "":
+		return
+	# salir de la tienda andando: se gira, va a la puerta, suena la campanilla
+	# y entonces funde (antes cortaba a negro con Adri quieto mirando a Valero)
+	_turn_adri(0.0, 0.5)
+	walk_target = 3.2
+	shot = {"pos": Vector3(-1.5, 1.55, 1.2), "look": Vector3(1.0, 1.25, 3.3), "fov": 46.0, "speed": 1.2}
+	valero.expr = "contento"
+	await wait(1.6)
+	Sound.sfx("bell")
+	_ring_bell(1.0, 25.0, 0.4)
+	await wait(0.4)
+	if is_inside_tree():
 		finish_to(scene)
+
+
+func _turn_adri(to: float, d: float) -> void:
+	var from := adri.rotation.y
+	var diff := atan2(sin(to - from), cos(to - from))
+	animate(d, func(k): adri.rotation.y = from + diff * k)
 
 
 func _process(dt: float) -> void:

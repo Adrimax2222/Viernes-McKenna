@@ -118,9 +118,15 @@ func build() -> void:
 		joan = place("joan", Vector3(5.05, 0.15, -20.6), -PI / 2 - 0.35)
 		joan.set_arm(0, -0.55, -0.45, -1.75); joan.set_arm(1, -0.5, 0.42, -1.8); joan.holding = true
 		var folder := Props.spawn("folder")
-		folder.position = Vector3(0.02, 0.34, 0.16)
-		folder.rotation = Vector3(-0.12, 0, 0.18)
-		joan.torso.add_child(folder)
+		if joan.hd:
+			# modelo HD: la carpeta va bajo el brazo (pegada al pecho tapaba la cara)
+			folder.position = Vector3(0.0, -0.06, 0.05)
+			folder.rotation = Vector3(1.4, 0, 0.2)
+			joan.hands[1].add_child(folder)
+		else:
+			folder.position = Vector3(0.02, 0.34, 0.16)
+			folder.rotation = Vector3(-0.12, 0, 0.18)
+			joan.torso.add_child(folder)
 		people = {"dalmau": dalmau, "joan": joan}
 	people["adri"] = adri
 	# Luz de personaje (truco de PS2): con la cámara fija y lejos, Adri no se
@@ -307,7 +313,10 @@ func _two_shot(other: Person, speaker: String) -> Dictionary:
 	if pos.x > 5.75:
 		var mid := (hs + hl) * 0.5
 		return {"pos": Vector3(mid.x - 2.6, 1.45, mid.z + 0.9), "look": mid + Vector3(0, -0.1, 0), "fov": 36.0, "speed": 1.6}
-	return {"pos": pos, "look": hs + Vector3(0, -0.06, 0), "fov": 34.0, "speed": 1.8}
+	# el retrato sale a la derecha: se encuadra al que habla en el tercio izquierdo
+	var look := hs + Vector3(0, -0.06, 0)
+	var right := (look - pos).cross(Vector3.UP).normalized()
+	return {"pos": pos, "look": look + right * 0.32, "fov": 36.0, "speed": 1.8}
 
 
 # ---------------------------------------------------------------------------
@@ -528,7 +537,11 @@ func _process(dt: float) -> void:
 			joan.look_at_point(adri.head_pos(), k)
 		else:
 			joan.look_at_point(Vector3(0, 1.4, -60) if sin(t * 0.35) > 0.2 else Vector3(4.6, 2.4, -20.6), k)
-		joan.rotation.y = -PI / 2 - 0.35 + sin(t * 0.3) * 0.12
+		# cuando hablas con él se gira hacia Adri (antes se le veía de espaldas)
+		var want_ry := -PI / 2 - 0.35 + sin(t * 0.3) * 0.12
+		if meet == joan:
+			want_ry = atan2(adri.position.x - joan.position.x, adri.position.z - joan.position.z)
+		joan.rotation.y += atan2(sin(want_ry - joan.rotation.y), cos(want_ry - joan.rotation.y)) * minf(1.0, dt * 3.0)
 	if look_down:
 		adri.head.rotation.x += (0.6 - adri.head.rotation.x) * minf(1.0, dt * 4.0)
 	# Árboles, farolas y postes que tapan a Adri
