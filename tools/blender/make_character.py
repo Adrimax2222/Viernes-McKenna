@@ -46,7 +46,7 @@ CHARACTERS = {
     "victor": {
         "phenotype": {"gender": 1.0, "age": age(20), "muscle": 0.45, "weight": 0.45, "height": 0.62, "proportions": 0.6, "race": CAUC},
         "skin": "young_caucasian_male2/young_caucasian_male2.mhmat", "eyes": "brownlight",
-        "hair": "long01/long01.mhclo", "hair_tint": (0.12, 0.45, 0.85),
+        "hair": "long01/long01.mhclo", "hair_tint": (0.11, 0.5, 0.55),
         "eyebrows": "eyebrow005/eyebrow005.mhclo",
         "clothes": ["male_casualsuit05/male_casualsuit05.mhclo", "shoes02/shoes02.mhclo"],
         "tint": {"male_casualsuit05": {"top": (0.07, 0.45, 0.42)}},
@@ -55,7 +55,7 @@ CHARACTERS = {
     "aleix": {
         "phenotype": {"gender": 1.0, "age": age(20), "muscle": 0.45, "weight": 0.5, "height": 0.52, "proportions": 0.6, "race": CAUC},
         "skin": "young_caucasian_male/young_caucasian_male.mhmat", "eyes": "brown",
-        "hair": "long01/long01.mhclo", "hair_tint": (0.06, 0.4, 0.22),
+        "hair": "long01/long01.mhclo", "hair_tint": (0.06, 0.45, 0.1),
         "eyebrows": "eyebrow009/eyebrow009.mhclo",
         "clothes": ["male_casualsuit02/male_casualsuit02.mhclo", "shoes06/shoes06.mhclo"],
         "tint": {"male_casualsuit02": {"top": (0.98, 0.65, 0.45)}},
@@ -64,7 +64,7 @@ CHARACTERS = {
     "gabriel": {
         "phenotype": {"gender": 1.0, "age": age(19), "muscle": 0.8, "weight": 0.55, "height": 0.55, "proportions": 0.65, "race": CAUC},
         "skin": "young_caucasian_male2/young_caucasian_male2.mhmat", "eyes": "blue",
-        "hair": "short04/short04.mhclo", "hair_tint": (0.11, 0.5, 0.8),
+        "hair": "short04/short04.mhclo", "hair_tint": (0.12, 0.55, 0.55),
         "eyebrows": "eyebrow002/eyebrow002.mhclo",
         "clothes": ["male_casualsuit06/male_casualsuit06.mhclo", "shoes05/shoes05.mhclo"],
         "tint": {"male_casualsuit06": {"top": (0.0, 0.0, 0.14)}},
@@ -90,7 +90,7 @@ CHARACTERS = {
     "valero": {
         "phenotype": {"gender": 1.0, "age": age(68), "muscle": 0.35, "weight": 0.75, "height": 0.4, "proportions": 0.4, "race": CAUC},
         "skin": "old_caucasian_male/old_caucasian_male.mhmat", "eyes": "brown",
-        "hair": "short01/short01.mhclo", "hair_tint": (0.0, 0.0, 0.85),
+        "hair": "short01/short01.mhclo", "hair_tint": (0.0, 0.0, 0.62),
         "eyebrows": "eyebrow011/eyebrow011.mhclo",
         "clothes": ["male_worksuit01/male_worksuit01.mhclo", "shoes03/shoes03.mhclo"],
         "tint": {"male_worksuit01": {"all": (0.0, 0.0, 0.95)}},
@@ -240,6 +240,7 @@ eye_c = Vector((sum(p.x for p in ev) / len(ev), sum(p.y for p in ev) / len(ev), 
 eye_front = min(p.y for p in ev)
 eye_half = (max(p.x for p in ev) - min(p.x for p in ev)) / 2
 print("EYES", eye_c, eye_front, eye_half)
+print("BODY_UV", [u.name for u in basemesh.data.uv_layers], basemesh.data.uv_layers.active.name, [m.type for m in basemesh.modifiers])
 helper_gi = None
 for name in ("HelperGeometry", "helper-geometry", "joint-ground"):
     if basemesh.vertex_groups.get(name):
@@ -274,6 +275,9 @@ def beard_region(top, width=1.0, chin_only=False, lip_only=False):
 
 
 def paint_skin(region_pred, color, strength, noise=0.5, soft=6):
+    mwb = basemesh.matrix_world
+    sel = [p for p in basemesh.data.polygons if region_pred(mwb @ p.center, p)]
+    print("PAINT faces", len(sel), "left", sum(1 for p in sel if (mwb @ p.center).x < 0), "right", sum(1 for p in sel if (mwb @ p.center).x > 0))
     node = diffuse_node(basemesh)
     if node is None:
         return

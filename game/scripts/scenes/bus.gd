@@ -1,5 +1,5 @@
 extends ExploreScene
-## MISIÓN 2 (2/3): dentro del L9, de la Estació del Nord a Les Arenes.
+## MISIÓN 2 (2/3): dentro del L2 (Volvo 7900 Hybrid rojo de TMESA), de la Estació Nord a Les Arenes (Estació Est).
 ## El trayecto es jugable con cuenta atrás (como pide el documento: los viajes
 ## en bus son el tiempo de carga del siguiente mapa). Fuera pasa la ciudad al
 ## atardecer y sus edificios proyectan sombras de verdad que barren el pasillo.
@@ -44,7 +44,7 @@ func build() -> void:
 	_outside()
 	_lights()
 	adri = place("adri", Vector3(0.0, 0, -4.4), PI)
-	joan = place("joan", Vector3(0.85, 0, 4.6), PI, "bench")
+	joan = place("joan", Vector3(0.85, 0, 5.2), PI, "bench")
 	aleix = place("aleix", Vector3(-0.55, 0, 0.3), PI / 2)
 	people = {"adri": adri, "joan": joan, "aleix": aleix}
 	joan.set_arm(0, -0.75, -0.2, -1.2); joan.set_arm(1, -0.7, 0.2, -1.25); joan.holding = true
@@ -54,7 +54,7 @@ func build() -> void:
 	aleix.set_arm(1, -1.25, 0.25, -1.0); aleix.set_arm(0, -1.1, -0.35, -1.0); aleix.holding = true
 	char_light(adri, 0.5)
 
-	add_spot("Hablar con Joan Botella", "joan", Vector3(0.3, 0, 4.4), "talk", 1.2, "joan", "joan_again", "j_bus")
+	add_spot("Hablar con Joan Botella", "joan", Vector3(0.3, 0, 5.0), "talk", 1.2, "joan", "joan_again", "j_bus")
 	add_spot("Hablar con Aleix", "aleix", Vector3(0.25, 0, 0.3), "talk", 1.2, "aleix", "aleix_again", "al_bus")
 	add_spot("Mirar por la ventana", "x_ventana", Vector3(-0.3, 0, -2.6), "examine", 1.0)
 	add_spot("Pulsar el botón de parada", "x_boton", Vector3(0.3, 0, 1.6), "examine", 0.9)
@@ -63,7 +63,7 @@ func build() -> void:
 	add_spot("Mirar al conductor", "x_conductor", Vector3(0.0, 0, -4.9), "examine", 0.9)
 	add_spot("Mirar debajo del asiento", "x_chicle", Vector3(0.3, 0, 2.6), "examine", 0.9)
 	var boxes := []
-	for z in [-3.2, -2.2, 1.6, 2.6, 3.6, 4.6]:
+	for z in [-3.2, -2.2, 2.2, 3.2, 4.2, 5.2]:
 		boxes.append({"x0": -HW, "x1": -0.42, "z0": z - 0.35, "z1": z + 0.35})
 		boxes.append({"x0": 0.42, "x1": HW, "z0": z - 0.35, "z1": z + 0.35})
 	boxes.append({"x0": 0.4, "x1": HW, "z0": L0, "z1": L0 + 1.3})   # cabina
@@ -78,7 +78,7 @@ func build() -> void:
 	]
 	CAMTEST = [Vector3(0, 0, -4), Vector3(0, 0, -1.5), Vector3(0, 0, 0.8), Vector3(0, 0, 3.5), Vector3(0, 0, 5.4)]
 	talk_shots = {
-		"joan": func(): return _face(joan, Vector3(-0.2, 0.05, -1.1)),
+		"joan": func(): return _face(joan, Vector3(-0.75, 0.3, -0.6)),
 		"aleix": func(): return _face(aleix, Vector3(0.95, 0.05, 0.35)),
 		"adri": func(): return _face(adri, Vector3(-0.55, 0.05, -1.0)) if meet == "" else _face(adri, (people[meet].position - adri.position).normalized() * 0.9 + Vector3(0.2, 0.05, 0)),
 		"narrador": func(): return {},
@@ -92,7 +92,7 @@ func build() -> void:
 	ui.fade_to(Color.BLACK, 0.0, 1.2)
 	Sound.play("street")
 	GameState.flags["min"] = 18 * 60 + 12
-	ui.set_hud("VIE 8", "18:12", "L9 · Direcció Les Arenes")
+	ui.set_hud("VIE 8", "18:12", "L2 · Direcció Les Arenes")
 	ui.objective("Llega a Les Arenes antes del atardecer")
 	runner.load_file("res://data/dialogue/escena7_bus.json")
 	await wait(1.4)
@@ -159,13 +159,13 @@ func _bus() -> void:
 	Kit.box(r, "Mirror", Vector3(0.28, 0.1, 0.02), Vector3(0.1, 2.05, L0 + 0.15), Kit.flat(Color("#9aa4aa"), 0.05), Vector3(0.3, 0.3, 0))
 	# panel LED de la próxima parada
 	Kit.box(r, "LEDBox", Vector3(1.4, 0.22, 0.12), Vector3(0, HH - 0.16, L0 + 1.4), Kit.flat(Color("#111111"), 0.4))
-	led = Kit.sign(r, "L9 · Pròxima parada: Les Arenes", Vector3(0, HH - 0.16, L0 + 1.47), 26, Color("#ff3a1e"), Vector3.ZERO, true)
+	led = Kit.sign(r, "L2 · Pròxima parada: Estació Nord-2", Vector3(0, HH - 0.16, L0 + 1.47), 26, Color("#ff3a1e"), Vector3.ZERO, true)
 	led.modulate = Color(2.5, 0.5, 0.3)
 	led.rotation.y = PI
 	stop_sign = Kit.sign(r, "PARADA SOL·LICITADA", Vector3(0, HH - 0.42, L0 + 1.47), 18, Color(2.5, 0.3, 0.2), Vector3(0, PI, 0), true)
 	stop_sign.visible = false
 	# asientos dobles con su moqueta
-	for z in [-3.2, -2.2, 1.6, 2.6, 3.6, 4.6]:
+	for z in [-3.2, -2.2, 2.2, 3.2, 4.2, 5.2]:
 		for s in [-1.0, 1.0]:
 			_seat(Vector3(s * 0.84, 0, z))
 	# barras: verticales amarillas con pulsador, horizontales en el techo
@@ -334,3 +334,9 @@ func tick(dt: float) -> void:
 	for p in [joan, aleix]:
 		p.rotation.z = sway
 	led.modulate = Color(2.5, 0.5, 0.3) * (0.92 + 0.08 * sin(t * 40.0))
+	# paradas reales del L2 (TMESA) de la Estació Nord en dirección Les Arenes
+	const STOPS := ["Estació Nord-2", "Seu d'Egara", "Facultat d'Òptica", "Pl. de la Dona", "Institut Blanxart", "CAP Nord", "Pl. la Pola", "Camprodon", "Borges Blanques", "Millars", "Bidasoa", "Estació Est · Les Arenes"]
+	var si := clampi(int((1.0 - ride_t / RIDE) * STOPS.size()), 0, STOPS.size() - 1)
+	var txt: String = "L2 · Pròxima parada: " + String(STOPS[si])
+	if led.text != txt and not led.text.contains("viernes"):
+		led.text = txt

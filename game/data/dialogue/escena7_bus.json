@@ -1,6 +1,6 @@
 {
   "scene": "escena7_bus",
-  "description": "MISIÓN 2 (2/3). El L9 desde la Estació del Nord hasta Les Arenes. El trayecto es una zona jugable con cuenta atrás (mientras 'carga' el siguiente mapa): Joan Botella por fin ha cogido el bus, Aleix va a hacer fotos al atardecer, la ventana, el pulsador de parada y el panel.",
+  "description": "MISIÓN 2 (2/3). El L2 desde la Estació Nord hasta Les Arenes (última parada, Estació Est). El trayecto es una zona jugable con cuenta atrás (mientras 'carga' el siguiente mapa): Joan Botella por fin ha cogido el bus, Aleix va a hacer fotos al atardecer, la ventana, el pulsador de parada y el panel.",
   "start": "b01",
   "entries": {
     "joan": "j01", "joan_again": "j_again",
@@ -10,12 +10,12 @@
     "llegada": "l01"
   },
   "nodes": {
-    "b01": {"speaker": "narrador", "cue": "intro", "text": "Estació del Nord, 18:12. El L9 llega resoplando, con su acordeón de goma y la calefacción a tope aunque fuera hagan veinte grados.", "next": "b02"},
+    "b01": {"speaker": "narrador", "cue": "intro", "text": "Estació Nord, 18:12. El L2 llega resoplando, rojo TMESA de arriba abajo, con su olor a goma y la calefacción a tope aunque fuera hagan veinte grados.", "next": "b02"},
     "b02": {"speaker": "narrador", "text": "Picas la tarjeta. El conductor ni te mira. El bus arranca con un tirón que casi te sienta encima de una señora.", "next": "b03"},
-    "b03": {"speaker": "adri", "cue": "timer", "text": "(Unos minutos hasta Les Arenes. El sol ya está bajo. Si el L9 no se pierde, llego.)"},
+    "b03": {"speaker": "adri", "cue": "timer", "text": "(Unos minutos hasta Les Arenes. El sol ya está bajo. Si el L2 no se pierde, llego.)"},
 
     "j01": {"speaker": "narrador", "cue": "talk", "text": "En el asiento del fondo, con la carpeta azul en las rodillas, está Joan Botella. Mira por la ventana con la cara de quien ha ganado una guerra.", "effects": [{"set": "flags.j_bus", "value": true}], "next": "j02"},
-    "j02": {"speaker": "joan", "expression": "contento", "text": "¡Adri! ¡Mírame! ¡Dentro del L9! Una semana entera esperando en esa parada y por fin, ¡por fin!, el autobús existe.", "next": "j03"},
+    "j02": {"speaker": "joan", "expression": "contento", "text": "¡Adri! ¡Mírame! Una semana entera esperando el L9 en aquella parada. Hoy me he rendido, me he subido al L2... ¡y existe! ¡El autobús existe!", "next": "j03"},
     "j03": {"speaker": "adri", "text": "...",
       "choices": [
         {"text": "¿Una semana entera esperando? ¿Literal?", "next": "j04a", "effects": [{"add": "stats.cordura", "value": -1}]},
@@ -25,7 +25,7 @@
     "j04a": {"speaker": "joan", "expression": "preocupado", "text": "Hombre, literal literal... A ver. Me fui a casa. Creo. Volví el lunes. Y el martes. Y... Qué cosa. Tengo la semana como un vídeo con los anuncios cortados.", "next": "j05"},
     "j04b": {"speaker": "joan", "expression": "contento", "text": "¡Gracias! Por fin alguien que me entiende. Me lo apunto en la libreta. En la sección buena, que es muy cortita.", "next": "j05"},
     "j04c": {"speaker": "joan", "text": "Veintinueve. El treinta es de un tal Navarro, Adrià. Una redacción sobre «¿Qué harías si el tiempo se repitiera?». Todavía no la he entregado. Digo, no la ha entregado.", "next": "j05"},
-    "j05": {"speaker": "joan", "expression": "preocupado", "text": "Oye. ¿Ese bulto en la chaqueta es pan? Huele a horno de leña. Aquí dentro. En el L9. Qué raro es todo últimamente."},
+    "j05": {"speaker": "joan", "expression": "preocupado", "text": "Oye. ¿Ese bulto en la chaqueta es pan? Huele a horno de leña. Aquí dentro. En el L2. Qué raro es todo últimamente."},
     "j_again": {"speaker": "joan", "expression": "contento", "text": "Me bajo en la última. No pienso desaprovechar ni una parada de este autobús. Ni una."},
 
     "al01": {"speaker": "aleix", "expression": "contento", "cue": "talk", "text": "Bro! ¿Tú también vas a Les Arenes? Voy a pillar la golden hour en la fuente. Esta luz, man. Esta luz es una locura.", "effects": [{"set": "flags.al_bus", "value": true}], "next": "al02"},
@@ -43,12 +43,12 @@
 
     "x_ventana": {"speaker": "narrador", "text": "Por la ventana pasan naves industriales, una rotonda con una escultura que nadie entiende y bloques de pisos con la ropa tendida. El sol se refleja en todos los cristales a la vez, como si la ciudad parpadeara."},
     "x_boton": {"speaker": "narrador", "cue": "stop_button", "text": "Pulsas el botón rojo. «PARADA SOL·LICITADA». El conductor suspira por el retrovisor. No es tu parada. Pero se ha encendido igual."},
-    "x_panel": {"speaker": "narrador", "text": "El panel de LED rojos dice: «L9 · Pròxima parada: Les Arenes». Luego, por un segundo: «L9 · Pròxima parada: viernes». Luego otra vez Les Arenes.", "effects": [{"add": "stats.cordura", "value": -1}]},
+    "x_panel": {"speaker": "narrador", "text": "El panel de LED rojos dice: «L2 · Pròxima parada: Les Arenes». Luego, por un segundo: «L2 · Pròxima parada: viernes». Luego otra vez Les Arenes.", "effects": [{"add": "stats.cordura", "value": -1}]},
     "x_anuncio": {"speaker": "narrador", "text": "Un anuncio viejo pegado sobre la ventana: «Forn Valero · Pa de pagès des de 1979 · Obert fins a les 21:00». Alguien ha escrito encima con boli: «o no»."},
     "x_conductor": {"speaker": "narrador", "text": "El conductor lleva un bigote de los que ya no se fabrican y una radio pequeña con un partido de hace años. Por el retrovisor, por un instante, te parece que te guiña un ojo. Uno solo. El tercero."},
     "x_chicle": {"speaker": "narrador", "text": "Debajo del asiento hay una colonia entera de chicles fosilizados. Algunos son de antes del euro. Esto es arqueología."},
 
-    "l01": {"speaker": "narrador", "cue": "arrive", "text": "«Les Arenes». Las puertas se abren con un bufido. Fuera, el cielo es de color naranja butano.", "next": "l02"},
+    "l01": {"speaker": "narrador", "cue": "arrive", "text": "«Estació Est · Les Arenes». Final de trayecto. Las puertas se abren con un bufido. Fuera, el cielo es de color naranja butano.", "next": "l02"},
     "l02": {"speaker": "adri", "text": "(La fuente. Antes de que se ponga el sol. Allá vamos.)", "goto_scene": "arenes"}
   }
 }

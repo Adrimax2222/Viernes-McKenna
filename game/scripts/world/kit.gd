@@ -164,6 +164,34 @@ static func spot(parent: Node, n: String, pos: Vector3, look: Vector3, col: Colo
 	return s
 
 
+## Modelo CC0 de Poly Haven (assets/ph/<nombre>). fit_h: altura final en metros
+## (0 = tamaño real). Se apoya en el suelo y gira en Y. Devuelve null si no está.
+static func ph(parent: Node, n: String, pos: Vector3, ry := 0.0, fit_h := 0.0) -> Node3D:
+	var path := "res://assets/ph/%s/%s_1k.gltf" % [n, n]
+	if not ResourceLoader.exists(path):
+		return null
+	var root := Node3D.new()
+	root.name = n
+	parent.add_child(root)
+	var inst: Node3D = load(path).instantiate()
+	root.add_child(inst)
+	var aabb := AABB()
+	var first := true
+	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+		var b: AABB = (mi as MeshInstance3D).get_aabb()
+		b = (mi as Node3D).transform * b if mi.get_parent() == inst else b
+		aabb = b if first else aabb.merge(b)
+		first = false
+	var k := 1.0
+	if fit_h > 0.0 and aabb.size.y > 0.001:
+		k = fit_h / aabb.size.y
+	inst.scale = Vector3.ONE * k
+	inst.position = Vector3(-aabb.get_center().x * k, -aabb.position.y * k, -aabb.get_center().z * k)
+	root.position = pos
+	root.rotation.y = ry
+	return root
+
+
 # ---------------------------------------------------------------------------
 # Muebles y objetos
 # ---------------------------------------------------------------------------

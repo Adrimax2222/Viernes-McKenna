@@ -22,7 +22,7 @@ const SEQ := [
 	["Si no lo cumples, el viernes vuelve. Y tú con él.", 24, "ink", "", 2.0],
 	["VIERNES MCKENNA", 72, "gold", "boom", 1.6],
 	["MISIÓN 2 · ████████ ███ █████████", 30, "red", "glitch", 1.8],
-	["Próximamente: el insti, el bus L9, Les Arenes... y lo que el Cliente pida.", 20, "ink", "", 1.6],
+	["Próximamente: el insti, el bus L2, Les Arenes... y lo que el Cliente pida.", 20, "ink", "", 1.6],
 	["Continuará...", 56, "ink", "", 0.8],
 ]
 
@@ -184,6 +184,12 @@ func play_teaser() -> void:
 		return
 	teaser_started = true
 	$Summary.visible = false
+	if GameState.flags.get("mision2", false):
+		var days := [9, 10, 11, 12, 13, 14, 15]
+		var cl: Array = $Teaser/Calendar.get_children()
+		for i in mini(cl.size(), 7):
+			var num := cl[i].find_child("Num", true, false) as Label
+			if num: num.text = str(days[i])
 	$Teaser.visible = true
 	Sound.sfx("whoosh")
 	var cells: Array = $Teaser/Calendar.get_children()

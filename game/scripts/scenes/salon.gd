@@ -35,13 +35,26 @@ func setup_environment(e: Environment, _c: Camera3D) -> void:
 
 func make_lights(holder: Node3D, level: String) -> void:
 	super(holder, level)
+	# con el salón nuevo (materiales reales) las luces de colores se suavizan
+	if ResourceLoader.exists("res://assets/models/salon_hd.glb"):
+		for l in holder.get_children():
+			if l is OmniLight3D:
+				l.light_energy *= 0.7
+				l.light_color = l.light_color.lerp(Color("#ffd7a8"), 0.35)
 	for l in holder.get_children():
 		if l is DirectionalLight3D:
 			l.shadow_enabled = true
 
 
 func build() -> void:
-	var room := add_model("res://assets/models/salon.glb")
+	# Salón nuevo montado en Blender (modelos y texturas CC0 de Poly Haven), si está
+	var room: Node3D
+	if ResourceLoader.exists("res://assets/models/salon_hd.glb"):
+		if has_node("Set"):
+			get_node("Set").free()
+		room = add_model("res://assets/models/salon_hd.glb")
+	else:
+		room = add_model("res://assets/models/salon.glb")
 	door = room.find_child("door_pivot", true, false)
 	level_lights("salon")
 	if cam.get_node_or_null("Fill") == null:

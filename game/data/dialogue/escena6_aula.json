@@ -1,6 +1,6 @@
 {
   "scene": "escena6_aula",
-  "description": "MISIÓN 2 (1/3). Una semana después, viernes 8 a mediodía, clase de informática con Dalmau. Pregunta de clase (estilo Persona). Los monitores CRT se cuelgan a la vez y el Ente habla por ellos en modo terminal: encarga la misión 2. Después el aula es jugable hasta salir hacia la parada del L9.",
+  "description": "MISIÓN 2 (1/3). Una semana después, viernes 8 a mediodía, clase de informática con Dalmau. Pregunta de clase (estilo Persona). Los monitores CRT se cuelgan a la vez y el Ente habla por ellos en modo terminal: encarga la misión 2. Después el aula es jugable hasta salir hacia la parada del L2.",
   "start": "a01",
   "entries": {
     "victor": "v01", "victor_again": "v_again",
@@ -50,7 +50,7 @@
     "g05c": {"speaker": "ente", "text": "> NO LE MIRES TANTO. ÉL YA HA VIVIDO ESTE MINUTO. MUCHAS VECES. POR ESO SE LE OLVIDA.", "next": "g06"},
     "g06": {"speaker": "ente", "cue": "mission", "text": "> MISIÓN 2: LLEVA EL PANECILLO MARCADO A LES ARENES.", "next": "g07"},
     "g07": {"speaker": "ente", "text": "> ALGUIEN TE ESPERA JUNTO A LA FUENTE. TIENE HAMBRE DESDE HACE MUCHO. LLEGA ANTES DE QUE SE PONGA EL SOL.", "next": "g08"},
-    "g08": {"speaker": "ente", "text": "> COGE EL L9 EN LA ESTACIÓ DEL NORD. Y NO TE COMAS EL PANECILLO, {chosen_name}. SE NOTA CUANDO MIENTES.", "next": "g09"},
+    "g08": {"speaker": "ente", "text": "> COGE EL L2 EN LA ESTACIÓ DEL NORD. Y NO TE COMAS EL PANECILLO, {chosen_name}. SE NOTA CUANDO MIENTES.", "next": "g09"},
     "g09": {"speaker": "narrador", "cue": "unfreeze", "text": "Y suena el timbre. Todo vuelve a moverse como si nada. Los monitores enseñan otra vez el salvapantallas de las tuberías.", "next": "g10"},
     "g10": {"speaker": "dalmau", "expression": "preocupado", "text": "...y por eso, señores, los bucles hay que cerrarlos bien. Fuera. ¿Adrià? Estás blanco.", "next": "g11"},
     "g11": {"speaker": "adri", "text": "(Les Arenes. Antes del atardecer. Con un panecillo que llevo una semana entera en el bolsillo de la chaqueta. Y que sigue tibio.)"},
@@ -88,8 +88,8 @@
       ]},
     "dz04a": {"speaker": "dalmau", "expression": "sorprendido", "text": "...Eso. Exactamente eso te dije. Qué cosa más extraña. Tengo la sensación de habértelo dicho más de una vez.", "next": "dz05"},
     "dz04b": {"speaker": "dalmau", "text": "Ya. Será la edad. Tengo la cabeza como un disco duro de los noventa: hace ruido y pierde sectores.", "next": "dz05"},
-    "dz05": {"speaker": "dalmau", "text": "Vete, vete. Y si vas hacia el norte, el L9 pasa cada doce minutos por la Estació del Nord. En teoría."},
-    "dz_again": {"speaker": "dalmau", "text": "El L9, Adrià. Cada doce minutos. En teoría. La práctica es otra asignatura."},
+    "dz05": {"speaker": "dalmau", "text": "Vete, vete. Y si vas hacia el norte, el L2 pasa cada doce minutos por la Estació del Nord. En teoría."},
+    "dz_again": {"speaker": "dalmau", "text": "El L2, Adrià. Cada doce minutos. En teoría. La práctica es otra asignatura."},
 
     "x_pizarra": {"speaker": "narrador", "text": "En la pizarra, con la letra elegante de Dalmau: «while (viernes) { repetir(); }». Debajo, en pequeño, alguien ha añadido: «¿y el break qué?»."},
     "x_ventana": {"speaker": "narrador", "text": "Terrassa a mediodía. Tejados, antenas y, al fondo, La Mola con su ermita como una miga de pan encima. El sol entra de lado y hace bailar el polvo."},
@@ -98,7 +98,7 @@
     "x_cartel": {"speaker": "narrador", "text": "Un póster del Departament d'Educació sobre «L'ús responsable de les TIC». Alguien le ha dibujado un bigote al ordenador."},
     "x_radiador": {"speaker": "narrador", "text": "El radiador hace «clonc». Luego otra vez «clonc». En septiembre alguien juró que había un gato dentro. Nunca se demostró lo contrario."},
 
-    "p01": {"speaker": "adri", "text": "(Estació del Nord, el L9 y Les Arenes. Antes de que se ponga el sol. Vamos.)",
+    "p01": {"speaker": "adri", "text": "(Estació del Nord, el L2 y Les Arenes. Antes de que se ponga el sol. Vamos.)",
       "choices": [
         {"text": "Salir hacia la parada", "next": "p02"},
         {"text": "Quedarme un poco más", "next": "p03"}

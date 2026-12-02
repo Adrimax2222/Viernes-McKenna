@@ -105,12 +105,16 @@ func _face(p: Person, off: Vector3) -> Dictionary:
 # Quimet: el modelo de Valero, con abrigo, barba y gorro de lana
 # ---------------------------------------------------------------------------
 func _make_quimet() -> Person:
-	var q := Person.create("valero")
+	var hd := ResourceLoader.exists(Person.HD_PATH % "quimet")
+	var q := Person.create("quimet" if hd else "valero")
 	q.name = "Quimet"
 	add_child(q)
 	q.position = BENCH + Vector3(0.25, 0, -0.05)
 	q.rotation.y = PI
 	q.set_pose("bench")
+	if hd:
+		Kit.box(set_root, "Bag", Vector3(0.25, 0.3, 0.15), BENCH + Vector3(-0.55, 0.62, 0.05), Kit.flat(Color("#d9d2c4"), 0.7), Vector3(0, 0.4, 0.1))
+		return q
 	var coat := Kit.flat(Color("#4b4a36"), 0.95)
 	var pants := Kit.flat(Color("#3a3028"), 0.95)
 	for mi in q.find_children("*", "MeshInstance3D", true, false):
@@ -164,9 +168,9 @@ func _plaza() -> void:
 	for sx in [-1.5, 1.5]:
 		Kit.box(st, "Post", Vector3(0.07, 2.45, 0.07), Vector3(sx, 1.22, -0.55), Kit.m("metal_dark"))
 	var pl := Kit.box(st, "Sign", Vector3(0.6, 0.6, 0.06), Vector3(1.9, 2.4, 0.3), Kit.flat(Color("#c8202a"), 0.5))
-	Kit.sign(pl, "L9", Vector3(0, 0, 0.035), 60, Color.WHITE)
+	Kit.sign(pl, "L2", Vector3(0, 0, 0.035), 60, Color.WHITE)
 	Kit.cyl(st, "SignPole", 0.04, 2.4, Vector3(1.9, 1.2, 0.3), Kit.m("metal"))
-	Kit.sign(st, "LES ARENES", Vector3(0, 2.25, 0.66), 26, Color("#f2f2f2"))
+	Kit.sign(st, "ESTACIÓ EST · LES ARENES", Vector3(0, 2.25, 0.66), 22, Color("#f2f2f2"))
 
 
 func _tree(p: Vector3) -> void:
@@ -321,7 +325,15 @@ func _furniture() -> void:
 	var r := set_root
 	Kit.bench(r, "QuimetBench", BENCH + Vector3(0, 0, 0.1), PI)
 	for b in [[Vector3(-4.3, 0, 3.0), PI * 0.75], [Vector3(4.3, 0, 3.0), -PI * 0.75], [Vector3(-4.3, 0, -3.8), PI * 0.25], [Vector3(4.6, 0, -3.8), -PI * 0.25]]:
-		Kit.bench(r, "Bench", b[0], b[1])
+		if Kit.ph(r, "painted_wooden_bench", b[0], b[1] + PI) == null:
+			Kit.bench(r, "Bench", b[0], b[1])
+	# jardineras, papeleras y una boca de riego (Poly Haven, CC0)
+	for p in [[Vector3(-2.2, 0, -9.5), 0.0], [Vector3(2.4, 0, -9.5), 0.0], [Vector3(10.5, 0, 1.5), PI / 2]]:
+		Kit.ph(r, "planter_box_01", p[0], p[1])
+	for p in [Vector3(-6.8, 0, 2.2), Vector3(6.9, 0, -1.8)]:
+		Kit.ph(r, "metal_trash_can", p, randf() * TAU)
+	Kit.ph(r, "fire_hydrant", Vector3(5.6, 0, 14.4), 0.0)
+	Kit.ph(r, "utility_box_01", Vector3(-11.6, 0, 12.5), PI / 2)
 	# farolas de parque (se encienden al ponerse el sol)
 	for p in [Vector3(-6, 0, 0), Vector3(6, 0, 0), Vector3(0, 0, -7), Vector3(-6, 0, 11), Vector3(6, 0, 11)]:
 		lamps.append(Kit.park_lamp(r, "ParkLamp", p, 0.15))

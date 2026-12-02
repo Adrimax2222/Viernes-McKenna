@@ -250,11 +250,19 @@ func _furniture() -> void:
 	var n := 0
 	for z in rows:
 		for x in cols:
-			Kit.desk(r, "Desk", Vector3(x, 0, z), 0.0, 2.0)
+			var hd_desk := ResourceLoader.exists("res://assets/ph/SchoolDesk_01/SchoolDesk_01_1k.gltf")
+			if not hd_desk:
+				Kit.desk(r, "Desk", Vector3(x, 0, z), 0.0, 2.0)
 			for s in [-0.5, 0.5]:
 				var mat := _screen_mat(n)
-				Kit.crt(r, "CRT", Vector3(x + s * 0.95 - 0.05, 0.755, z - 0.1), PI, mat)
-				Kit.chair(r, "Chair", Vector3(x + s * 0.95 - 0.05, 0, z + 0.55), PI, Color("#2f5d8a") if n % 3 else Color("#8a3a2f"))
+				var dx: float = x + s * 0.95 - 0.05
+				if hd_desk:
+					# pupitre y silla de instituto reales (Poly Haven, CC0)
+					Kit.ph(r, "SchoolDesk_01", Vector3(dx, 0, z), PI, 0.75)
+					Kit.ph(r, "SchoolChair_01", Vector3(dx, 0, z + 0.55), PI, 0.85)
+				else:
+					Kit.chair(r, "Chair", Vector3(dx, 0, z + 0.55), PI, Color("#2f5d8a") if n % 3 else Color("#8a3a2f"))
+				Kit.crt(r, "CRT", Vector3(dx, 0.755, z - 0.1), PI, mat)
 				n += 1
 			# regleta y cables
 			Kit.box(r, "Cable", Vector3(1.6, 0.02, 0.02), Vector3(x, 0.02, z - 0.2), Kit.m("rubber"))
