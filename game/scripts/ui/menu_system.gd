@@ -403,8 +403,32 @@ func _input(e: InputEvent) -> void:
 			_fill_rows()
 			get_viewport().set_input_as_handled()
 		return
-	var pressed: bool = (e is InputEventKey and e.pressed and not e.echo) or (e is InputEventJoypadButton and e.pressed) \
-		or (e is InputEventMouseButton and e.pressed)
+	# Ratón: pasar por encima selecciona; clic izquierdo acepta SOLO si está
+	# encima de una opción (antes aceptaba lo marcado aunque clicaras otra cosa);
+	# clic derecho = rechazar; la rueda = arriba/abajo
+	if e is InputEventMouseMotion:
+		if not busy and state != "intro":
+			_hover(e.position)
+		return
+	if e is InputEventMouseButton:
+		if not e.pressed:
+			return
+		get_viewport().set_input_as_handled()
+		if busy:
+			return
+		if state == "intro":
+			_intro_to_main()
+		elif e.button_index == MOUSE_BUTTON_LEFT:
+			if _hover(e.position):
+				_click(e.position)
+		elif e.button_index == MOUSE_BUTTON_RIGHT:
+			_back()
+		elif e.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_move(Vector2i(0, -1))
+		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_move(Vector2i(0, 1))
+		return
+	var pressed: bool = (e is InputEventKey and e.pressed and not e.echo) or (e is InputEventJoypadButton and e.pressed)
 	if not pressed:
 		return
 	get_viewport().set_input_as_handled()
@@ -420,6 +444,72 @@ func _input(e: InputEvent) -> void:
 		_back()
 	elif d != Vector2i.ZERO:
 		_move(d)
+
+
+## Selecciona lo que hay bajo el ratón. Devuelve true si hay una opción debajo
+func _hover(p: Vector2) -> bool:
+	match state:
+		"main":
+			for i in main_labels.size():
+				if main_labels[i].get_global_rect().grow(8).has_point(p):
+					if sel != i:
+						sel = i
+						Sound.sfx("click", 0.6)
+						_paint_main()
+					return true
+		"cont":
+			var vs := get_viewport_rect().size
+			if p.y > vs.y * 0.3:
+				var want := 0 if p.x < vs.x * 0.5 else 1
+				if hands.target_sel != want:
+					_move(Vector2i(-1 if want == 0 else 1, 0))
+				return true
+		"load":
+			var labels := load_box.get_children().slice(1)
+			for i in mini(labels.size(), _slots.size()):
+				if (labels[i] as Control).get_global_rect().grow(6).has_point(p):
+					if row != i:
+						row = i
+						Sound.sfx("click", 0.6)
+						_paint_load()
+					return true
+		"opts", "rows":
+			for i in cat_labels.size():
+				if cat_labels[i].get_global_rect().grow(8).has_point(p):
+					if state == "rows":
+						state = "opts"
+						row = -1
+						_paint_rows()
+					if cat != i:
+						_select_cat(i)
+					return true
+			for i in row_labels.size():
+				var rr: Rect2 = (row_labels[i][0] as Control).get_global_rect().merge((row_labels[i][1] as Control).get_global_rect()).grow(4)
+				if rr.has_point(p):
+					if state != "rows" or row != i:
+						state = "rows"
+						row = i
+						Sound.sfx("click", 0.5)
+						_paint_rows()
+					return true
+		"quit":
+			for i in 2:
+				var st: Control = star_top if i == 0 else star_bot
+				if st.get_global_transform().origin.distance_to(p) < 110.0:
+					if sel != i:
+						_move(Vector2i(0, -1 if i == 0 else 1))
+					return true
+	return false
+
+
+## Clic sobre una opción: en las filas de opciones, los deslizadores bajan o
+## suben según si clicas a la izquierda o a la derecha del valor
+func _click(p: Vector2) -> void:
+	if state == "rows" and row >= 0 and row < rows.size() and rows[row].t == "slider":
+		var v: Control = row_labels[row][1]
+		_change_row(-1 if p.x < v.get_global_rect().get_center().x else 1)
+		return
+	_accept()
 
 
 func _dir(e: InputEvent) -> Vector2i:
@@ -506,7 +596,9 @@ func _accept() -> void:
 				3: _info()
 				4: _open_quit()
 		"cont":
-			if hands.target_sel == 0:
+			if hands.target_sel < 0:
+				_move(Vector2i(-1, 0))   # sin nada marcado, aceptar marca la primera opción
+			elif hands.target_sel == 0:
 				if has_save():
 					Sound.sfx("select")
 					_go(func(): continue_pressed.emit("auto"))
@@ -523,6 +615,7 @@ func _accept() -> void:
 				_go(func(): continue_pressed.emit(path))
 		"opts":
 			if cat < 0:
+				_select_cat(0)
 				return
 			Sound.sfx("select")
 			if cat == 4:
@@ -536,7 +629,9 @@ func _accept() -> void:
 		"rows":
 			_activate_row()
 		"quit":
-			if sel == 0:
+			if sel < 0:
+				_move(Vector2i(0, -1))
+			elif sel == 0:
 				_close_quit()
 			elif sel == 1:
 				Sound.sfx("whoosh")
