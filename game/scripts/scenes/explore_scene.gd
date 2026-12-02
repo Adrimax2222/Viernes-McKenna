@@ -150,9 +150,17 @@ func after_dialogue() -> void:
 		explorer.start()
 
 
+## Mientras dura una cinemática (bus llegando...), la escena no mueve a Adri ni la cámara
+var cine_lock := false
+
+
 func _process(dt: float) -> void:
 	t += dt
 	if adri == null:
+		return
+	if cine_lock:
+		tick(dt)
+		K.update(dt)
 		return
 	var speed := 0.0
 	var p := adri.position

@@ -95,9 +95,57 @@ func build() -> void:
 	ui.set_hud("VIE 8", "18:12", "L2 · Direcció Les Arenes")
 	ui.objective("Llega a Les Arenes antes del atardecer")
 	runner.load_file("res://data/dialogue/escena7_bus.json")
-	await wait(1.4)
+	# cinemática: el L2 llega a la parada de Estació Nord y Adri sube
+	await _cine_arrive()
 	if is_inside_tree():
 		runner.start()
+
+
+## Decorado de parada montado lejos del interior; se borra al terminar
+func _cine(stop: String) -> BusStopCine:
+	var c := BusStopCine.new()
+	add_child(c)
+	c.position = Vector3(300, 0, 0)
+	c.build(stop)
+	return c
+
+
+func _cine_arrive() -> void:
+	cine_lock = true
+	ui.hud.visible = false
+	var keep := adri.transform
+	var c := _cine("Estació Nord")
+	await c.arrive(K, adri)
+	ui.fade_to(Color.BLACK, 1.0, 0.5)
+	await wait(0.55)
+	c.queue_free()
+	adri.transform = keep
+	adri.set_pose("stand")
+	K.cut(zones[0].shot)
+	cine_lock = false
+	ui.hud.visible = true
+	ui.fade_to(Color.BLACK, 0.0, 0.8)
+	await wait(0.6)
+
+
+## Al llegar a Les Arenes: Adri baja y el bus se va (antes cortaba a negro)
+func _on_finished(scene: String) -> void:
+	if scene == "arenes" and not cine_lock:
+		for id in people:
+			people[id].talking = false
+		talker = ""
+		cine_lock = true
+		if explorer:
+			explorer.stop()
+		ui.fade_to(Color.BLACK, 1.0, 0.4)
+		await wait(0.45)
+		ui.hud.visible = false
+		var c := _cine("Estació Est · Les Arenes")
+		ui.fade_to(Color.BLACK, 0.0, 0.6)
+		await c.depart(K, adri)
+		finish_to(scene)
+		return
+	super(scene)
 
 
 func _face(p: Person, off: Vector3) -> Dictionary:
