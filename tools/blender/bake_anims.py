@@ -17,6 +17,7 @@ DEFAULT = {
     "Walk_Formal_Loop": "walk_formal", "Sitting_Idle_Loop": "sit", "Sitting_Talking_Loop": "sit_talk",
     "Sitting_Enter": "sit_down", "Sitting_Exit": "stand_up", "Interact": "interact",
     "PickUp_Table": "pick_up", "Driving_Loop": "drive", "Hit_Chest": "flinch", "Crouch_Idle_Loop": "crouch",
+    "Fixing_Kneeling": "kneel",
 }
 
 

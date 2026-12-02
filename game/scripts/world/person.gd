@@ -114,7 +114,7 @@ func _setup_hd() -> void:
 	skel = hd_model.find_children("*", "Skeleton3D", true, false)[0]
 	anim = hd_model.find_children("*", "AnimationPlayer", true, false)[0]
 	anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	for a in ["idle", "walk", "run", "sit", "talk", "sit_talk", "drive", "crouch", "walk_formal"]:
+	for a in ["idle", "walk", "run", "sit", "talk", "sit_talk", "drive", "crouch", "walk_formal", "kneel"]:
 		if anim.has_animation(a):
 			anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	_head_bone = skel.find_bone("head")
@@ -153,7 +153,8 @@ func _hd_pose(kind: String) -> void:
 		"sofa", "bench":
 			_base_anim = "sit"
 		"floorSit":
-			_base_anim = "crouch" if anim.has_animation("crouch") else "sit"
+			# sentado en el suelo: de rodillas (antes era agachado en cuclillas y se veía raro)
+			_base_anim = "kneel" if anim.has_animation("kneel") else ("crouch" if anim.has_animation("crouch") else "sit")
 		_:
 			_base_anim = "idle"
 	hd_model.rotation = Vector3(-PI / 2, 0, 0) if _lying else Vector3.ZERO
@@ -175,6 +176,10 @@ func _process_hd(dt: float) -> void:
 	else:
 		_play(_base_anim, 0.35)
 	anim.advance(dt)
+	# cámara subjetiva: si la escena oculta la cabeza (head.visible = false), en el
+	# modelo HD se encoge el hueso de la cabeza para que la cámara no quede dentro
+	if _head_bone >= 0 and head and not head.visible:
+		skel.set_bone_pose_scale(_head_bone, Vector3.ONE * 0.001)
 	# la cabeza mira por encima de la animación
 	_look_on = maxf(0.0, _look_on - dt * 1.5)
 	if _head_bone >= 0 and _look_on > 0.0:
