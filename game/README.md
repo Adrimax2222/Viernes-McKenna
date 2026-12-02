@@ -182,6 +182,17 @@ godot --headless --path . --export-release "Linux" ../export/linux/ViernesMcKenn
 
 La versión web usa el renderizador de compatibilidad: sin niebla volumétrica, SSAO ni reflejos, y con el brillo rebajado.
 
+## Herramientas de prueba
+
+- `tools/menu_check.gd`: recorre los menús pulsando teclas (plan `todo`) o con el ratón (plan `raton`) y comprueba en qué pantalla queda cada paso:
+  `godot --path . -s res://tools/menu_check.gd -- --plan=raton --out=C:/carpeta`
+- `--shot-every=0.8` junto a `--shots=carpeta` saca capturas más seguidas (por defecto cada 2,5 s).
+- `tools/vista_modelo.tscn`: fotos de un modelo suelto (`-- --glb=res://... --out=C:/carpeta`).
+
+## Bus L2 (Volvo 7900 Hybrid)
+
+El bus de fuera es `assets/models/vehicles/volvo7900_l2.glb`, generado con `tools/blender/make_bus.py` (Blender, por código). Sus puertas (`door_f_a`...) y ruedas (`wheel_fl`...) tienen nombre para animarlas. La cinemática de la parada está en `scripts/world/bus_stop_cine.gd`: `arrive()` (llega a Estació Nord y Adri sube) y `depart()` (Adri baja en Les Arenes y el bus se va); la usa `scripts/scenes/bus.gd`.
+
 ## Ideas para seguir
 
 - Los modelos están exportados desde la versión web. Se pueden ir sustituyendo por modelos hechos en Blender **con los mismos nombres de articulaciones** (hips, torso, neck, head, thigh_R/L, knee_R/L, shoulder_R/L, elbow_R/L, hand_R/L), y todo seguirá funcionando.

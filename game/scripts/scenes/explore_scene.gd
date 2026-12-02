@@ -112,8 +112,46 @@ func zone_shot() -> Dictionary:
 func line_shot(sp: String) -> Dictionary:
 	if talk_shots.has(sp):
 		var s = talk_shots[sp]
-		return s.call() if s is Callable else s
+		var sh: Dictionary = s.call() if s is Callable else s
+		return unblock(sh, sp)
 	return {}
+
+
+## Si alguien (casi siempre Adri) queda entre la cámara y quien habla, la cámara
+## se aparta hacia un lado y sube un poco hasta que lo ve limpio
+func unblock(sh: Dictionary, sp: String) -> Dictionary:
+	if sh.is_empty() or not sh.has("pos") or not sh.has("look"):
+		return sh
+	var pos: Vector3 = sh.pos
+	var look: Vector3 = sh.look
+	for _i in 6:
+		var blocker: Person = null
+		var bd := 0.0
+		for id in people:
+			if id == sp:
+				continue
+			var p: Person = people[id]
+			if not is_instance_valid(p) or not p.visible:
+				continue
+			var h := p.head_pos() + Vector3(0, -0.15, 0)   # cabeza y hombros
+			var seg := look - pos
+			var k := clampf((h - pos).dot(seg) / seg.length_squared(), 0.0, 1.0)
+			if k <= 0.02 or k >= 0.9:
+				continue
+			var d := h.distance_to(pos + seg * k)
+			if d < 0.42 and (blocker == null or d < bd):
+				blocker = p
+				bd = d
+		if blocker == null:
+			break
+		var right := (look - pos).cross(Vector3.UP).normalized()
+		var side := signf(right.dot(pos - blocker.head_pos()))
+		if side == 0.0:
+			side = 1.0
+		pos += right * side * 0.35 + Vector3(0, 0.06, 0)
+	var out := sh.duplicate()
+	out.pos = pos
+	return out
 
 
 func _on_line(node: Dictionary) -> void:
