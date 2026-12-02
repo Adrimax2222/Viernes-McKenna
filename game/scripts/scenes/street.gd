@@ -123,6 +123,14 @@ func build() -> void:
 		joan.torso.add_child(folder)
 		people = {"dalmau": dalmau, "joan": joan}
 	people["adri"] = adri
+	# Luz de personaje (truco de PS2): con la cámara fija y lejos, Adri no se
+	# pierde en la oscuridad de la calle
+	var rim := OmniLight3D.new()
+	rim.name = "CharLight"
+	rim.light_color = Color("#ffd9b0"); rim.light_energy = 0.9; rim.omni_range = 2.6
+	rim.position = Vector3(0.3, 2.1, 0.6)
+	rim.light_volumetric_fog_energy = 0.0
+	adri.add_child(rim)
 	_build_bag()
 	_build_phone()
 	if epilogue:
@@ -253,11 +261,30 @@ func _lerp_arm(p: Person, i: int, to: Array, d := 0.5) -> Tween:
 # ---------------------------------------------------------------------------
 # Cámaras
 # ---------------------------------------------------------------------------
+## Planos fijos de la calle (uno por tramo). La cámara no sigue a Adri: corta
+## al plano del tramo en el que entra. Se alternan planos hacia delante y
+## contraplanos desde el final del tramo, como en los juegos de PS2.
+var ZONES := [
+	_Z(-1.0, 8.0, Vector3(-2.5, 2.4, -2.0), Vector3(4.8, 1.0, 5.0), 44.0),
+	_Z(-8.0, -1.0, Vector3(-2.0, 2.6, 2.5), Vector3(4.5, 0.9, -6.0), 44.0),
+	_Z(-16.0, -8.0, Vector3(-2.5, 2.3, -18.0), Vector3(5.0, 1.0, -10.0), 42.0),
+	_Z(-24.0, -16.0, Vector3(-2.5, 2.5, -13.5), Vector3(4.5, 1.0, -21.5), 42.0),
+	_Z(-32.0, -24.0, Vector3(-2.5, 2.6, -34.0), Vector3(4.5, 0.9, -26.0), 44.0),
+	_Z(-40.0, -32.0, Vector3(-3.5, 4.5, -29.5), Vector3(5.0, 0.8, -38.5), 46.0),
+	_Z(-48.0, -40.0, Vector3(-2.0, 2.6, -50.0), Vector3(4.5, 1.0, -42.0), 44.0),
+	_Z(-61.0, -48.0, Vector3(-2.0, 2.8, -45.0), Vector3(4.0, 0.8, -56.0), 46.0),
+]
+
+
+static func _Z(z0: float, z1: float, pos: Vector3, look: Vector3, fov: float) -> Dictionary:
+	return {"x0": -6.0, "x1": 6.0, "z0": z0, "z1": z1, "shot": {"pos": pos, "look": look, "fov": fov}}
+
+var zone := -1
+
+
 func _follow() -> Dictionary:
-	var a := adri.position
-	var run := adri.run_k
-	return {"pos": Vector3(clampf(a.x - 1.35, -4.4, 4.4), 2.15 + run * 0.1, a.z + 3.9 + run * 0.7),
-		"look": Vector3(a.x - 0.2, 1.2, a.z - 3.6), "fov": 52.0 + run * 5.0, "speed": 3.4}
+	zone = SmoothCam.pick_zone(ZONES, adri.position, zone)
+	return ZONES[maxi(zone, 0)].shot
 
 
 ## Plano/contraplano por encima del hombro del que escucha
@@ -506,14 +533,9 @@ func _process(dt: float) -> void:
 		adri.head.rotation.x += (0.6 - adri.head.rotation.x) * minf(1.0, dt * 4.0)
 	# Árboles, farolas y postes que tapan a Adri
 	fx.update(dt, cam.position, p)
-	# Cámara (mientras Adri se acerca a hablar, el plano le sigue en vez de quedarse donde empezó la frase)
-	if meet and not auto.is_empty() and talker != "" and talker != "narrador":
-		shot = _two_shot(meet, talker)
-	# Cámara
+	# Cámara: plano fijo del tramo (o el del diálogo). Solo corta, nunca se desliza.
 	K.target = shot if not shot.is_empty() else _follow()
-	var vp := get_viewport()
-	var mp := vp.get_mouse_position() / vp.get_visible_rect().size
-	K.update(dt, Vector3((clampf(mp.x, 0, 1) - 0.5) * 0.25, sin(t * 0.5) * 0.02, 0))
+	K.update(dt)
 
 
 func _update_traffic(dt: float, p: Vector3) -> void:

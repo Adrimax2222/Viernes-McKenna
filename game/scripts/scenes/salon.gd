@@ -133,6 +133,7 @@ func sit_up() -> void:
 		return
 	sat_up = true
 	pov = false
+	get_tree().create_timer(1.9).timeout.connect(func(): _focus_shots.clear())
 	Sound.sfx("whoosh", 0.8)
 	get_tree().create_timer(0.25).timeout.connect(func(): if is_instance_valid(adri): adri.head.visible = true)
 	var A := adri.pose.duplicate()
@@ -198,6 +199,7 @@ func _on_line(node: Dictionary) -> void:
 
 
 func _on_finished(scene: String) -> void:
+	_focus_shots.clear()
 	for id in people:
 		people[id].talking = false
 	if scene != "":
@@ -250,24 +252,22 @@ func _process(dt: float) -> void:
 			adri.look_at_point(explorer.near.pos + Vector3(0, 1.0, 0), minf(1.0, dt * 3.0))
 		else:
 			adri.look_at_point(adri.to_global(Vector3(0, 1.5, 2)), minf(1.0, dt * 3.0))
-	# Cámara
-	var target: Dictionary = _pov_cam() if pov else (_free_cam() if free_on else wide)
-	var look: Vector3 = target.look
-	var pos: Vector3 = target.pos
-	if not pov and people.has(focus) and focus != "adri" and (not free_on or talk_with != ""):
-		var hp: Vector3 = people[focus].head_pos()
-		look = look.lerp(hp, 0.25)
-		pos = pos.lerp(hp, 0.08)
-	if not pov and not free_on:
-		var vp := get_viewport()
-		var mp := vp.get_mouse_position() / vp.get_visible_rect().size
-		pos.x += (clampf(mp.x, 0, 1) - 0.5) * 0.35
-		pos.y += (clampf(mp.y, 0, 1) - 0.5) * -0.2 + sin(t * 0.4) * 0.03
-	var k := minf(1.0, dt * (6.0 if pov else (3.0 if free_on else 1.6)))
-	cam_pos = cam_pos.lerp(pos, k)
-	cam_look = cam_look.lerp(look, k)
-	cam_fov += (float(target.fov) - cam_fov) * k
-	cam_up = cam_up.lerp(target.get("up", Vector3.UP), k).normalized()
+	# Cámara. Subjetiva al despertar (va con la cabeza de Adri); después, planos
+	# fijos que cortan en seco: el general, uno por cada personaje que habla y
+	# uno por zona del salón cuando paseas. Nunca sigue a Adri.
+	if pov:
+		var target: Dictionary = _pov_cam()
+		var k := minf(1.0, dt * 6.0)
+		cam_pos = cam_pos.lerp(target.pos, k)
+		cam_look = cam_look.lerp(target.look, k)
+		cam_fov += (float(target.fov) - cam_fov) * k
+		cam_up = cam_up.lerp(target.get("up", Vector3.UP), k).normalized()
+	else:
+		var s := _fixed_shot()
+		if not SmoothCam.same(s, _cur_shot):
+			_cur_shot = s
+			cam_pos = s.pos; cam_look = s.look; cam_fov = s.fov
+		cam_up = Vector3.UP
 	cam_shake = maxf(0.0, cam_shake - dt * 0.6)
 	var p2 := cam_pos + Vector3(sin(t * 13.0), cos(t * 11.0), 0) * cam_shake * 0.02
 	if pov:
@@ -276,3 +276,31 @@ func _process(dt: float) -> void:
 	if not p2.is_equal_approx(cam_look):
 		cam.look_at(cam_look, cam_up)
 	cam.fov = cam_fov
+
+
+## Planos fijos del salón para pasear (por zonas)
+const ZONES := [
+	{"x0": -1.2, "x1": 4.4, "z0": -3.5, "z1": 4.3,
+		"shot": {"pos": Vector3(3.7, 2.55, 3.85), "look": Vector3(-0.8, 0.5, -0.9), "fov": 58.0}},
+	{"x0": -4.5, "x1": -1.2, "z0": -3.5, "z1": 4.3,
+		"shot": {"pos": Vector3(2.0, 2.6, -3.0), "look": Vector3(-3.0, 0.6, 2.2), "fov": 58.0}},
+]
+var zone := -1
+var _cur_shot := {}
+var _focus_shots := {}
+
+
+func _fixed_shot() -> Dictionary:
+	if free_on and talk_with == "":
+		zone = SmoothCam.pick_zone(ZONES, adri.position, zone)
+		return ZONES[maxi(zone, 0)].shot
+	if people.has(focus) and focus != "adri":
+		# plano hacia quien habla: se calcula una vez y se queda quieto
+		if not _focus_shots.has(focus):
+			var hp: Vector3 = people[focus].head_pos()
+			var base: Dictionary = wide if not free_on else ZONES[maxi(zone, 0)].shot
+			_focus_shots[focus] = {"pos": (base.pos as Vector3).lerp(hp, 0.3), "look": (base.look as Vector3).lerp(hp, 0.6), "fov": 36.0}
+		return _focus_shots[focus]
+	if free_on:
+		return ZONES[maxi(zone, 0)].shot
+	return wide

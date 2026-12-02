@@ -237,7 +237,7 @@ func _process(dt: float) -> void:
 	adri.look_at_point(valero.head_pos(), k)
 	valero.look_at_point(adri.head_pos(), k)
 	K.target = shot
-	var off := Vector3(0, sin(t * 0.6) * 0.01, 0)
+	var off := Vector3.ZERO   # plano fijo; solo tiembla un pelo en el momento raro
 	if weird:
 		off.x += sin(t * 7.0) * 0.003
 	K.update(dt, off)

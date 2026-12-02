@@ -22,6 +22,14 @@ var speed := 0.0
 var dir = null
 var near = null
 var _step := 0.0
+var _yaw = null
+
+
+static func _cam_yaw(cam: Camera3D) -> float:
+	if cam == null:
+		return 0.0
+	var f := -cam.global_transform.basis.z
+	return atan2(-f.x, -f.z)
 
 
 func _init(p_rig: Person, p_ui: GameUI) -> void:
@@ -78,8 +86,17 @@ func update(dt: float, cam: Camera3D) -> float:
 	var m := minf(1.0, v.length())
 	var target := (run_speed if running else walk_speed) * maxf(0.45, m) if m > 0.1 else 0.0
 	speed += (target - speed) * minf(1.0, dt * (5.0 if target > speed else 9.0))
+	# Controles relativos a la cámara fija. Al cortar de plano se mantienen los
+	# ejes del plano anterior mientras sigas pulsando (como en los survival de
+	# PS2), para no darte la vuelta de golpe en el corte.
+	if m < 0.1 or _yaw == null:
+		_yaw = _cam_yaw(cam)
 	if m > 0.1:
-		dir = atan2(v.x, v.y)
+		var y: float = _yaw
+		var fwd := Vector2(-sin(y), -cos(y))     # hacia donde mira la cámara (x, z)
+		var right := Vector2(cos(y), -sin(y))
+		var w := right * v.x + fwd * -v.y
+		dir = atan2(w.x, w.y)
 	var x0 := p.x
 	var z0 := p.z
 	if dir != null and speed > 0.02:
