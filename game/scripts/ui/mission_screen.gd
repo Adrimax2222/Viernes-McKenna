@@ -6,8 +6,17 @@ extends Control
 
 signal replay_pressed
 signal menu_pressed
+signal next_pressed      # seguir con la siguiente misión
 
 const DAYS := [["SÁB", 2], ["DOM", 3], ["LUN", 4], ["MAR", 5], ["MIÉ", 6], ["JUE", 7], ["VIE", 8]]
+const SEQ2 := [
+	["Una casilla sin picar. Un billete de cartón. VIERNES 15.", 24, "ink", "", 1.8],
+	["Quimet corrió. Valero se quedó. ¿Y tú?", 24, "ink", "", 2.0],
+	["VIERNES MCKENNA", 72, "gold", "boom", 1.6],
+	["MISIÓN 3 · ██████ ██ ██ ██████", 30, "red", "glitch", 1.8],
+	["Próximamente: Codelearn, la Rambla de noche, la Estació del Nord... y la primera vez que el Ente no pide, sino que exige.", 20, "ink", "", 1.8],
+	["Continuará...", 56, "ink", "", 0.8],
+]
 const SEQ := [
 	["Siete días para entender qué quiere el Cliente.", 24, "ink", "", 1.8],
 	["Si no lo cumples, el viernes vuelve. Y tú con él.", 24, "ink", "", 2.0],
@@ -99,6 +108,12 @@ func _ready() -> void:
 	UIKit.wire_button(cont, play_teaser)
 	UIKit.wire_button(find_child("Replay", true, false), func(): replay_pressed.emit())
 	UIKit.wire_button(find_child("Menu", true, false), func(): menu_pressed.emit())
+	var acts: Node = find_child("Actions", true, false)
+	if acts and not GameState.flags.get("mision2", false):
+		var nb := UIKit.button("Next", "Seguir: misión 2")
+		acts.add_child(nb)
+		acts.move_child(nb, 0)
+		UIKit.wire_button(nb, func(): next_pressed.emit())
 	cont.grab_focus.call_deferred()
 
 
@@ -121,6 +136,32 @@ func fill(ui: GameUI) -> void:
 	for k in GameState.relaciones:
 		rel.add_child(_bar(ui.char_info(k).get("name", k), float(GameState.relaciones[k]), -10.0, 10.0))
 	($Summary/Card/Content/NameNote as Label).text = "El Ente te llama «%s». Valero también." % GameState.format_text("{chosen_name}")
+
+
+## Resumen de la misión 2 (Les Arenes)
+func _fill_m2(ui: GameUI) -> void:
+	var k := find_child("Kicker", true, false) as Label
+	if k: k.text = "VIERNES 8 · MISIÓN 2"
+	($Summary/Left/Result as Label).text = "Quimet ya puede dormir. El sol se puso a las 18:58."
+	var got := $Summary/Card/Content/Got
+	for c in got.get_children(): c.free()
+	got.add_child(UIKit.text("Ticket", "◆ Billete de bus antiguo: «VIERNES 15»"))
+	got.add_child(UIKit.text("Answer", "◆ Respuesta de clase: " + ("perfecta" if GameState.flags.get("q2", false) else "aprobada")))
+	var stats := $Summary/Card/Content/Stats
+	for c in stats.get_children(): c.free()
+	for s in ["confianza", "cordura", "salud", "puestada"]:
+		stats.add_child(_bar(s.capitalize(), float(GameState.stats.get(s, 0)), 0.0, 100.0))
+	var rel := $Summary/Card/Content/Relations
+	for c in rel.get_children(): c.free()
+	for r in GameState.relaciones:
+		rel.add_child(_bar(ui.char_info(r).get("name", r), float(GameState.relaciones[r]), -10.0, 10.0))
+	($Summary/Card/Content/NameNote as Label).text = "El Ente te llama «%s». Quimet también." % GameState.format_text("{chosen_name}")
+	# el calendario pasa a la semana siguiente
+	var days := [["SÁB", 9], ["DOM", 10], ["LUN", 11], ["MAR", 12], ["MIÉ", 13], ["JUE", 14], ["VIE", 15]]
+	var cells: Array = $Teaser/Calendar.get_children()
+	for i in mini(cells.size(), days.size()):
+		var num := cells[i].find_child("Num", true, false) as Label
+		if num: num.text = str(days[i][1])
 
 
 func _bar(n: String, v: float, lo: float, hi: float) -> Control:
@@ -159,7 +200,7 @@ func play_teaser() -> void:
 		Sound.sfx("impact" if i == 6 else "click")
 		await get_tree().create_timer(1.0 if i == 6 else 0.32).timeout
 	var cols := {"ink": GameUI.C_INK, "gold": GameUI.C_GOLD, "red": GameUI.C_RED}
-	for s in SEQ:
+	for s in (SEQ2 if GameState.flags.get("mision2", false) else SEQ):
 		if not is_inside_tree():
 			return
 		var l := UIKit.big_label("Line", s[0], s[1], cols[s[2]])

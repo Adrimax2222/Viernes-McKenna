@@ -11,6 +11,9 @@ const SCENES := {
 	"calle": "res://scenes/levels/street.tscn",
 	"epilogo": "res://scenes/levels/street.tscn",
 	"panaderia": "res://scenes/levels/bakery.tscn",
+	"aula": "res://scenes/levels/aula.tscn",
+	"bus": "res://scenes/levels/bus.tscn",
+	"arenes": "res://scenes/levels/arenes.tscn",
 }
 const TITLE := "res://scenes/ui/title.tscn"
 const MISSION := "res://scenes/ui/mission_clear.tscn"
@@ -166,6 +169,9 @@ func _mission_clear() -> void:
 	var m: MissionScreen = load(MISSION).instantiate() if ResourceLoader.exists(MISSION) else MissionScreen.build()
 	m.replay_pressed.connect(new_game)
 	m.menu_pressed.connect(func(): go_to("title"))
+	m.next_pressed.connect(func():
+		ui.flash_set(Color.BLACK, 1.0)
+		go_to("aula"))
 	screens.add_child(m)
 	m.fill(ui)
 	screen = m

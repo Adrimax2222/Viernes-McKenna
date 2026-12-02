@@ -52,7 +52,7 @@ func _force(sc, k: int) -> void:
 	main.ui.hide_dialogue()
 	if "free_on" in sc:
 		sc.free_on = true; sc.pov = false; sc.sat_up = true; sc.talk_with = ""; sc.focus = ""
-	if "meet" in sc: sc.meet = null
+	if "meet" in sc: sc.meet = "" if sc.meet is String else null
 	if "shot" in sc: sc.shot = {}
 	sc.adri.position = pts[k]
 	sc.adri.head.visible = true

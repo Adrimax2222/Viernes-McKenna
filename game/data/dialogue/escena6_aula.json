@@ -1,0 +1,109 @@
+{
+  "scene": "escena6_aula",
+  "description": "MISIÓN 2 (1/3). Una semana después, viernes 8 a mediodía, clase de informática con Dalmau. Pregunta de clase (estilo Persona). Los monitores CRT se cuelgan a la vez y el Ente habla por ellos en modo terminal: encarga la misión 2. Después el aula es jugable hasta salir hacia la parada del L9.",
+  "start": "a01",
+  "entries": {
+    "victor": "v01", "victor_again": "v_again",
+    "gabriel": "ga01", "gabriel_again": "g_again",
+    "dalmau": "dz01", "dalmau_again": "dz_again",
+    "x_pizarra": "x_pizarra", "x_ventana": "x_ventana", "x_crt": "x_crt",
+    "x_panecillo": "x_panecillo", "x_cartel": "x_cartel", "x_radiador": "x_radiador",
+    "puerta": "p01"
+  },
+  "nodes": {
+    "a01": {"speaker": "narrador", "cue": "intro", "text": "Viernes 8. Las 12:40. Aula 2.14, informática. El radiador suena como un submarino y huele a polvo quemado.", "next": "a02"},
+    "a02": {"speaker": "adri", "text": "(Una semana entera esperando este viernes. Esperando al Ente. Y de momento lo único que ha pasado es un tema de bucles y un bocadillo de tortilla.)", "next": "a03"},
+    "a03": {"speaker": "dalmau", "expression": "contento", "cue": "dalmau_talk", "text": "Bien. Antes de que suene el timbre y salgáis en estampida como ñus, una pregunta. Y la va a contestar...", "next": "a04"},
+    "a04": {"speaker": "dalmau", "text": "...el señor Navarro, que hoy le veo especialmente despierto. Para variar.", "next": "a05"},
+    "a05": {"speaker": "victor", "expression": "contento", "text": "Despierto dice. Lleva toda la clase mirando el monitor apagado como si le fuera a hablar.", "next": "q1"},
+    "q1": {"speaker": "dalmau", "cue": "question", "text": "Un bucle cuya condición es siempre verdadera, que se repite y se repite y nunca termina. ¿Cómo lo llamamos?",
+      "choices": [
+        {"text": "Un bucle infinito.", "next": "q1a", "effects": [{"add": "stats.confianza", "value": 3}, {"add": "relaciones.dalmau", "value": 1}, {"set": "flags.q1", "value": true}]},
+        {"text": "Un viernes.", "next": "q1b", "effects": [{"add": "relaciones.victor", "value": 1}, {"add": "relaciones.gabriel", "value": 1}]},
+        {"text": "Una función recursiva.", "next": "q1c", "effects": [{"add": "stats.confianza", "value": -1}]}
+      ]},
+    "q1a": {"speaker": "dalmau", "expression": "contento", "cue": "right", "text": "Correcto. Un bucle infinito. Lo que ocurre cuando alguien no cierra bien la condición. Bravo, Adrià.", "next": "q2"},
+    "q1b": {"speaker": "gabriel", "expression": "contento", "text": "JAJAJA. Un viernes. Hermano, eso es de cuadernito.", "next": "q1b2"},
+    "q1b2": {"speaker": "dalmau", "expression": "preocupado", "text": "...Muy gracioso. Aunque, curiosamente, no del todo incorrecto. La respuesta es «bucle infinito». Siguiente.", "next": "q2"},
+    "q1c": {"speaker": "dalmau", "cue": "wrong", "text": "Casi. Una función recursiva se llama a sí misma, que no es lo mismo. Aunque si nadie le pone un caso base... también acaba dando vueltas para siempre.", "next": "q2"},
+    "q2": {"speaker": "dalmau", "text": "Segunda, y os dejo ir. Estás dentro de un bucle infinito. ¿Cómo sales de él?",
+      "choices": [
+        {"text": "Con un «break».", "next": "q2a", "effects": [{"add": "stats.confianza", "value": 2}]},
+        {"text": "Cambiando la condición desde dentro.", "next": "q2b", "effects": [{"add": "stats.confianza", "value": 4}, {"add": "relaciones.dalmau", "value": 2}, {"set": "flags.q2", "value": true}]},
+        {"text": "Apagando el ordenador y yéndote a casa.", "next": "q2c", "effects": [{"add": "relaciones.gabriel", "value": 1}, {"add": "stats.cordura", "value": 1}]}
+      ]},
+    "q2a": {"speaker": "dalmau", "cue": "right", "text": "Válido. Rompes el bucle desde fuera de su lógica. Rápido y un poco sucio, como casi todo lo que funciona.", "next": "g00"},
+    "q2b": {"speaker": "dalmau", "expression": "sorprendido", "cue": "right", "text": "...Vaya. Haces que la condición deje de ser cierta desde dentro del propio bucle. Eso es más filosofía que informática, Adrià. Me gusta.", "next": "g00"},
+    "q2c": {"speaker": "dalmau", "expression": "contento", "text": "La solución del técnico de guardia. Funciona siempre. Y no explica nada.", "next": "g00"},
+    "g00": {"speaker": "narrador", "cue": "crt_glitch", "text": "Entonces, todas las pantallas del aula parpadean a la vez. Treinta monitores CRT, el mismo zumbido, la misma luz verde.", "next": "g01"},
+    "g01": {"speaker": "narrador", "cue": "freeze", "text": "Dalmau se queda con el rotulador en el aire. Víctor, a medio bostezo. Una mota de polvo, quieta delante de la ventana. Nada se mueve. Nada, excepto tú.", "next": "g02"},
+    "g02": {"speaker": "ente", "cue": "ente_crt", "text": "> HOLA, {chosen_name}.", "next": "g03"},
+    "g03": {"speaker": "ente", "text": "> EL PAN ERA UNA PRUEBA. LA PASASTE. VALERO TE MANDA RECUERDOS.", "next": "g04"},
+    "g04": {"speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "¿Por qué me hablas por un monitor de 1998?", "next": "g05a", "effects": [{"add": "stats.cordura", "value": -1}]},
+        {"text": "Valero me habló del Cliente. ¿Eres tú?", "next": "g05b", "effects": [{"add": "stats.confianza", "value": 1}]},
+        {"text": "(Mirar a Dalmau, congelado a medio gesto)", "next": "g05c", "effects": [{"add": "stats.cordura", "value": -2}]}
+      ]},
+    "g05a": {"speaker": "ente", "text": "> CADA VEZ ME VES A TRAVÉS DE ALGO DISTINTO. EL CIELO. LA LUNA. UN TUBO DE RAYOS CATÓDICOS. NO SOY YO EL QUE CAMBIA.", "next": "g06"},
+    "g05b": {"speaker": "ente", "text": "> EL CLIENTE PIDE. YO SOLO TRAIGO EL PEDIDO. NO CONFUNDAS AL MENSAJERO CON EL HAMBRE.", "next": "g06"},
+    "g05c": {"speaker": "ente", "text": "> NO LE MIRES TANTO. ÉL YA HA VIVIDO ESTE MINUTO. MUCHAS VECES. POR ESO SE LE OLVIDA.", "next": "g06"},
+    "g06": {"speaker": "ente", "cue": "mission", "text": "> MISIÓN 2: LLEVA EL PANECILLO MARCADO A LES ARENES.", "next": "g07"},
+    "g07": {"speaker": "ente", "text": "> ALGUIEN TE ESPERA JUNTO A LA FUENTE. TIENE HAMBRE DESDE HACE MUCHO. LLEGA ANTES DE QUE SE PONGA EL SOL.", "next": "g08"},
+    "g08": {"speaker": "ente", "text": "> COGE EL L9 EN LA ESTACIÓ DEL NORD. Y NO TE COMAS EL PANECILLO, {chosen_name}. SE NOTA CUANDO MIENTES.", "next": "g09"},
+    "g09": {"speaker": "narrador", "cue": "unfreeze", "text": "Y suena el timbre. Todo vuelve a moverse como si nada. Los monitores enseñan otra vez el salvapantallas de las tuberías.", "next": "g10"},
+    "g10": {"speaker": "dalmau", "expression": "preocupado", "text": "...y por eso, señores, los bucles hay que cerrarlos bien. Fuera. ¿Adrià? Estás blanco.", "next": "g11"},
+    "g11": {"speaker": "adri", "text": "(Les Arenes. Antes del atardecer. Con un panecillo que llevo una semana entera en el bolsillo de la chaqueta. Y que sigue tibio.)"},
+
+    "v01": {"speaker": "victor", "expression": "contento", "cue": "talk", "text": "Elegido. ¿Has visto eso? Las pantallas. Todas a la vez. ¿O me he dormido y lo he soñado?", "effects": [{"set": "flags.v_aula", "value": true}], "next": "v02"},
+    "v02": {"speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Lo he visto. Me ha hablado.", "next": "v03a", "effects": [{"add": "relaciones.victor", "value": 2}, {"add": "stats.cordura", "value": -1}]},
+        {"text": "Te has dormido, tío.", "next": "v03b", "effects": [{"add": "relaciones.victor", "value": -1}]},
+        {"text": "Habrá sido un pico de tensión.", "next": "v03c"}
+      ]},
+    "v03a": {"speaker": "victor", "expression": "sorprendido", "text": "¿Te ha hablado? ¿El monitor? Vale. Vale. Yo no he dicho nada. Pero si mañana el microondas me pide pan, te llamo.", "next": "v04"},
+    "v03b": {"speaker": "victor", "text": "Ya. Me he dormido de pie, con los ojos abiertos y a medio bostezo. Lo normal un viernes.", "next": "v04"},
+    "v03c": {"speaker": "victor", "text": "Un pico de tensión. Claro. Treinta ordenadores poniendo «HOLA» a la vez por un pico de tensión. Tú estudia ingeniería.", "next": "v04"},
+    "v04": {"speaker": "victor", "expression": "preocupado", "text": "Por cierto. ¿Esta conversación no la hemos tenido ya? Tú, yo, aquí, el radiador... Tengo un déjà vu que me está dando hasta hambre."},
+    "v_again": {"speaker": "victor", "text": "Vete ya, que se te va a hacer de noche. Y si ves al microondas parlante, salúdale de mi parte."},
+
+    "ga01": {"speaker": "gabriel", "expression": "contento", "cue": "talk", "text": "Hermano. Te has quedado más tieso que yo cuando hago sentadilla búlgara. ¿Qué ha pasado con las pantallas?", "effects": [{"set": "flags.g_aula", "value": true}], "next": "ga02"},
+    "ga02": {"speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Me voy a Les Arenes. Tengo que entregar una cosa.", "next": "ga03a", "effects": [{"add": "relaciones.gabriel", "value": 2}]},
+        {"text": "Nada. Hambre.", "next": "ga03b", "effects": [{"add": "relaciones.gabriel", "value": 1}]}
+      ]},
+    "ga03a": {"speaker": "gabriel", "text": "¿Les Arenes? ¿Con este solazo? Lleva agua, hermano. Y si ves la fuente, no bebas, que el año pasado salió un pez de tres ojos en el diario.", "next": "ga04"},
+    "ga03b": {"speaker": "gabriel", "expression": "contento", "text": "¡Eso es lo que yo digo! El cuerpo pide proteína. Toma, media barrita. Sabor «galleta». Sabe a pared.", "next": "ga04"},
+    "ga04": {"speaker": "gabriel", "expression": "preocupado", "text": "Oye... ¿tú no me habías dicho ya esto? ¿Lo de la fuente? Qué raro. Será el preentreno."},
+    "g_again": {"speaker": "gabriel", "text": "Hermano, que hoy es día de pierna. Si me ves bajar las escaleras como un pingüino es por eso."},
+
+    "dz01": {"speaker": "dalmau", "cue": "talk", "text": "Adrià. Buena respuesta la de antes. Mucho mejor que tus prácticas de redes, que por cierto siguen sin aparecer.", "effects": [{"set": "flags.dz_aula", "value": true}], "next": "dz02"},
+    "dz02": {"speaker": "dalmau", "expression": "preocupado", "text": "Una pregunta rara, si me permites. ¿Tú y yo nos vimos el viernes pasado por la noche? ¿En el Carrer Major? Yo estaba leyendo en un banco y...", "next": "dz03"},
+    "dz03": {"speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "Sí. Me dijo que cerrara bien el bucle.", "next": "dz04a", "effects": [{"add": "relaciones.dalmau", "value": 2}]},
+        {"text": "No sé de qué me habla, profe.", "next": "dz04b", "effects": [{"add": "relaciones.dalmau", "value": -1}]}
+      ]},
+    "dz04a": {"speaker": "dalmau", "expression": "sorprendido", "text": "...Eso. Exactamente eso te dije. Qué cosa más extraña. Tengo la sensación de habértelo dicho más de una vez.", "next": "dz05"},
+    "dz04b": {"speaker": "dalmau", "text": "Ya. Será la edad. Tengo la cabeza como un disco duro de los noventa: hace ruido y pierde sectores.", "next": "dz05"},
+    "dz05": {"speaker": "dalmau", "text": "Vete, vete. Y si vas hacia el norte, el L9 pasa cada doce minutos por la Estació del Nord. En teoría."},
+    "dz_again": {"speaker": "dalmau", "text": "El L9, Adrià. Cada doce minutos. En teoría. La práctica es otra asignatura."},
+
+    "x_pizarra": {"speaker": "narrador", "text": "En la pizarra, con la letra elegante de Dalmau: «while (viernes) { repetir(); }». Debajo, en pequeño, alguien ha añadido: «¿y el break qué?»."},
+    "x_ventana": {"speaker": "narrador", "text": "Terrassa a mediodía. Tejados, antenas y, al fondo, La Mola con su ermita como una miga de pan encima. El sol entra de lado y hace bailar el polvo."},
+    "x_crt": {"speaker": "narrador", "text": "El monitor vuelve a enseñar el salvapantallas de tuberías 3D. Por un instante, las tuberías dibujan un ojo. O eso te parece.", "effects": [{"add": "stats.cordura", "value": -1}]},
+    "x_panecillo": {"speaker": "narrador", "text": "Bolsillo interior de la chaqueta: el panecillo marcado. Una semana después sigue tibio y huele a recién hecho. Eso no es normal. Nada de esto es normal."},
+    "x_cartel": {"speaker": "narrador", "text": "Un póster del Departament d'Educació sobre «L'ús responsable de les TIC». Alguien le ha dibujado un bigote al ordenador."},
+    "x_radiador": {"speaker": "narrador", "text": "El radiador hace «clonc». Luego otra vez «clonc». En septiembre alguien juró que había un gato dentro. Nunca se demostró lo contrario."},
+
+    "p01": {"speaker": "adri", "text": "(Estació del Nord, el L9 y Les Arenes. Antes de que se ponga el sol. Vamos.)",
+      "choices": [
+        {"text": "Salir hacia la parada", "next": "p02"},
+        {"text": "Quedarme un poco más", "next": "p03"}
+      ]},
+    "p02": {"speaker": "narrador", "cue": "exit", "text": "Bajas las escaleras de tres en tres. Fuera, el viernes huele a gasolina y a churros de la feria.", "goto_scene": "bus"},
+    "p03": {"speaker": "adri", "text": "(Un momento más. El sol no se va a poner ya. Creo.)"}
+  }
+}

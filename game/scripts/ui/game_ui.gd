@@ -643,7 +643,21 @@ func mission_banner() -> void:
 	tw.tween_property(banner, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(func():
 		banner.visible = false
-		objective("Compra pan en la panadería Valero antes de las 21:00"))
+		objective(_banner_objective))
+
+
+var _banner_objective := "Compra pan en la panadería Valero antes de las 21:00"
+
+
+## Cartel de misión con otros textos (misiones 2 en adelante)
+func mission_banner_text(kicker: String, title: String, obj: String) -> void:
+	var labels := {"K": kicker, "T": title, "O": obj}
+	for n in labels:
+		var l := banner.get_node(n) as Label
+		if l:
+			l.text = labels[n]
+	_banner_objective = obj
+	mission_banner()
 
 
 func phone(msgs: Array, clock_text: String) -> void:
@@ -683,7 +697,13 @@ func phone_off() -> void:
 		c.queue_free()
 
 
-func item_popup() -> void:
+func item_popup(item_name := "", tex: Texture2D = null) -> void:
+	var nl := item_panel.get_node_or_null("Label") as Label
+	if nl: nl.text = item_name if item_name != "" else "Panecillo marcado"
+	var tr := item_panel.get_node_or_null("TextureRect") as TextureRect
+	if tr:
+		if not tr.has_meta("t0"): tr.set_meta("t0", tr.texture)
+		tr.texture = tex if tex else tr.get_meta("t0")
 	item_panel.visible = true
 	item_panel.modulate.a = 0.0
 	item_panel.scale = Vector2(0.6, 0.6)

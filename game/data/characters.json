@@ -7,5 +7,6 @@
   "narrador": {"name": "", "color": "#ffffff", "portrait": false},
   "dalmau": {"name": "Dalmau", "color": "#f0a43a", "portrait": true},
   "joan": {"name": "Joan Botella", "color": "#6fb6e8", "portrait": true},
-  "valero": {"name": "Sr. Valero", "color": "#e9d2a0", "portrait": true}
+  "valero": {"name": "Sr. Valero", "color": "#e9d2a0", "portrait": true},
+  "quimet": {"name": "Quimet", "color": "#c9a46a", "portrait": false}
 }

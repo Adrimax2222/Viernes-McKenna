@@ -1,0 +1,80 @@
+{
+  "scene": "escena8_arenes",
+  "description": "MISIÓN 2 (3/3). Les Arenes al atardecer. Zona jugable: la fuente (punto de guardado), Aleix haciendo fotos, palomas, el quiosco. En un banco junto a la fuente espera Quimet, un hombre que lleva años atrapado en su propio viernes. Le das el panecillo, el sol se convierte en el ojo del Ente y la misión 2 se cumple.",
+  "start": "r01",
+  "entries": {
+    "quimet": "q01", "quimet_again": "q_again",
+    "aleix": "al01", "aleix_again": "al_again",
+    "fuente": "f01",
+    "x_quiosco": "x_quiosco", "x_palomas": "x_palomas", "x_bloques": "x_bloques",
+    "x_placa": "x_placa", "x_sol": "x_sol"
+  },
+  "nodes": {
+    "r01": {"speaker": "narrador", "cue": "intro", "text": "Les Arenes, 18:41. El sol se descuelga detrás de los bloques y lo pinta todo de naranja: los bancos, las palomas, el agua de la fuente.", "next": "r02"},
+    "r02": {"speaker": "adri", "cue": "objective", "text": "(La fuente está en el centro de la plaza. Alguien tiene hambre desde hace mucho. Veamos quién.)"},
+
+    "q_again": {"speaker": "quimet", "cue": "talk_quimet", "text": "Has vuelto. Siempre vuelves.", "next": "q07d"},
+    "q01": {"speaker": "narrador", "cue": "talk_quimet", "effects": [{"set": "flags.quimet_met", "value": true}], "text": "En el banco junto a la fuente hay un hombre mayor con un abrigo demasiado grueso para septiembre, una barba blanca como de algodón y un gorro de lana con una borla.", "next": "q02"},
+    "q02": {"speaker": "quimet", "expression": "contento", "text": "Hombre. Por fin. Llevas un rato largo dando vueltas por la plaza. Siempre das las mismas vueltas, ¿lo sabías? Primero el quiosco, luego las palomas...", "next": "q03"},
+    "q03": {"speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "¿Me conoce?", "next": "q04a"},
+        {"text": "Me han dicho que alguien tenía hambre.", "next": "q04b", "effects": [{"add": "stats.confianza", "value": 1}]},
+        {"text": "Perdone, no le había visto.", "next": "q04c"}
+      ]},
+    "q04a": {"speaker": "quimet", "text": "Conocerte, conocerte... Te he visto llegar muchas tardes. Esta. Siempre esta. Me llamo Quimet. Antes tenía otro nombre, uno de esos que te pone él.", "next": "q05"},
+    "q04b": {"speaker": "quimet", "expression": "contento", "text": "Hambre. Ja. Hambre es poco. Me llamo Quimet. Y llevo esperando ese panecillo desde que había pesetas.", "next": "q05"},
+    "q04c": {"speaker": "quimet", "text": "Nadie me ve hasta que toca. Es una de las ventajas. Me llamo Quimet.", "next": "q05"},
+    "q05": {"speaker": "quimet", "expression": "preocupado", "text": "Yo también compré pan un viernes. Para unos amigos. Luego me pidió otra cosa, y otra. Y un viernes no llegué a tiempo.", "next": "q06"},
+    "q06": {"speaker": "quimet", "text": "Desde entonces vivo en esa semana. La misma. Las palomas son las mismas palomas, chaval. Les he puesto nombre a todas.", "next": "q07"},
+    "q07": {"speaker": "quimet", "cue": "ask_bun", "text": "Bueno. Lo que traes en la chaqueta. Valero lo hace con harina de la que ya no se vende. ¿Me lo das?",
+      "choices": [
+        {"text": "(Darle el panecillo marcado)", "next": "q08", "if": "flags.panecillo", "effects": [{"set": "flags.entregado", "value": true}]},
+        {"text": "Antes, dígame qué es el Cliente.", "next": "q07b", "effects": [{"add": "stats.confianza", "value": 1}]},
+        {"text": "¿Y si no se lo doy?", "next": "q07c", "effects": [{"add": "stats.cordura", "value": -1}]}
+      ]},
+    "q07b": {"speaker": "quimet", "expression": "preocupado", "text": "El Cliente es el que pide. Pide y pide, y nunca dice para qué. Valero cree que es un dios. Yo creo que es alguien que se aburre muchísimo.", "next": "q07d"},
+    "q07c": {"speaker": "quimet", "text": "Pues se pone el sol, te vuelves a casa con el panecillo, y el viernes que viene tú y yo tenemos esta misma conversación. Palabra por palabra. Ya la hemos tenido así alguna vez.", "next": "q07d"},
+    "q07d": {"speaker": "quimet", "text": "El sol no espera, chaval. ¿Me lo das?",
+      "choices": [
+        {"text": "(Darle el panecillo marcado)", "next": "q08", "effects": [{"set": "flags.entregado", "value": true}]},
+        {"text": "Todavía no.", "next": "q07e"}
+      ]},
+    "q07e": {"speaker": "quimet", "text": "Como quieras. Estaré aquí. Siempre estoy aquí."},
+    "q08": {"speaker": "narrador", "cue": "give_bun", "text": "Le das el panecillo. Quimet lo sostiene con las dos manos, como si fuera un pájaro herido. El corte de la corteza brilla un momento. Dorado.", "next": "q09"},
+    "q09": {"speaker": "quimet", "expression": "contento", "text": "Huele igual. Igual que aquel viernes. Gracias, {chosen_name}.", "next": "q10"},
+    "q10": {"speaker": "narrador", "cue": "eat", "text": "Lo parte por la mitad. Dentro no hay miga. Hay un papel doblado, pequeño, caliente. Quimet te lo pone en la mano y se come el resto en dos bocados.", "next": "q11"},
+    "q11": {"speaker": "narrador", "cue": "note", "text": "El papel es un billete de bus antiguo, de los de cartón. Tiene una sola casilla sin picar. Escrito a mano: «VIERNES 15».", "next": "q12"},
+    "q12": {"speaker": "quimet", "text": "Eso es para ti. Para la próxima. A mí ya no me hace falta.", "next": "q13"},
+    "q13": {"speaker": "quimet", "expression": "preocupado", "text": "Una cosa, chaval. Cuando te pida algo que no quieras dar... no corras. Yo corrí. Mírame.", "next": "q14"},
+    "q14": {"speaker": "narrador", "cue": "sun_eye", "text": "Entonces el sol, que ya tocaba los bloques, se para. Se estira. Se abre en vertical como un párpado.", "next": "q15"},
+    "q15": {"speaker": "ente", "text": "Bien, {chosen_name}.", "next": "q16"},
+    "q16": {"speaker": "ente", "text": "Quimet ya puede dormir. Llevaba mil viernes despierto. Tú le has traído el último pan.", "next": "q17"},
+    "q17": {"speaker": "adri", "text": "...",
+      "choices": [
+        {"text": "¿Qué va a pasar con él?", "next": "q18a", "effects": [{"add": "stats.cordura", "value": 1}]},
+        {"text": "¿Esto me va a pasar a mí?", "next": "q18b", "effects": [{"add": "stats.confianza", "value": -1}]},
+        {"text": "¿Qué quiere el Cliente?", "next": "q18c", "effects": [{"add": "stats.confianza", "value": 2}]}
+      ]},
+    "q18a": {"speaker": "ente", "text": "Mañana será sábado para él. Por primera vez en mucho tiempo. No es poco.", "next": "q19"},
+    "q18b": {"speaker": "ente", "text": "Depende de ti. Quimet corrió. Valero se quedó detrás del mostrador. Tú todavía no has elegido nada.", "next": "q19"},
+    "q18c": {"speaker": "ente", "text": "Lo mismo que todos. Que alguien cierre lo que dejó abierto. Pero eso aún no puedes entenderlo.", "next": "q19"},
+    "q19": {"speaker": "ente", "cue": "eye_close", "text": "Segunda parte cumplida. Nos vemos el viernes.", "next": "q20"},
+    "q20": {"speaker": "narrador", "cue": "quimet_gone", "text": "Y el sol se pone. Normal. Como cualquier sol. En el banco solo quedan unas migas y una paloma que se las come como si nada.", "next": "q21"},
+    "q21": {"speaker": "aleix", "expression": "sorprendido", "text": "¡¡Bro!! ¿¡Has visto el sol!? ¡Lo tengo! ¡Lo tengo en el carrete! Ha hecho una cosa... ¡ha hecho una cosa rarísima!", "next": "q22"},
+    "q22": {"speaker": "adri", "text": "(Viernes 15. Una casilla sin picar. Y lo que el Cliente pida.)", "effects": [{"set": "flags.mision2", "value": true}], "goto_scene": "mision"},
+
+    "al01": {"speaker": "aleix", "expression": "contento", "cue": "talk", "text": "Bro, esta luz. ESTA LUZ. Mira la fuente: parece que tiene fuego dentro. No me hables, que pierdo el momento.", "effects": [{"set": "flags.al_arenes", "value": true}], "next": "al02"},
+    "al02": {"speaker": "aleix", "text": "Por cierto, el señor del banco lleva toda la tarde mirándote. Rollo... como si te conociera. Ve, ve, que yo hago fotos."},
+    "al_again": {"speaker": "aleix", "text": "Shhh. Golden hour. Habla con el abuelo del banco, que te está esperando, man."},
+
+    "f01": {"speaker": "narrador", "cue": "save", "text": "El agua de la fuente brilla demasiado para ser solo el sol. Cuando la miras, oyes tu propio nombre. El de verdad. Te sientes... guardado.", "next": "f02"},
+    "f02": {"speaker": "narrador", "text": "PARTIDA GUARDADA."},
+
+    "x_quiosco": {"speaker": "narrador", "text": "El quiosco de prensa lleva cerrado desde que la gente dejó de comprar periódicos. En la persiana, un grafiti: un ojo con tres pestañas. Igual que el del panecillo."},
+    "x_palomas": {"speaker": "narrador", "cue": "pigeons", "text": "Las palomas salen volando todas a la vez. Todas menos una, que te mira fijamente. Quimet dijo que les había puesto nombre a todas. Esta tiene cara de llamarse Montse."},
+    "x_bloques": {"speaker": "narrador", "text": "Los bloques de Les Arenes, de los años setenta, con las persianas a medio bajar. En un balcón alguien riega geranios. En otro, una bandera del Egara."},
+    "x_placa": {"speaker": "narrador", "text": "Una placa en el borde de la fuente: «Font de les Arenes · Restaurada el 1999». Debajo, rayado con una llave: «QUIMET VA SER AQUÍ (MOLTES VEGADES)»."},
+    "x_sol": {"speaker": "narrador", "text": "El sol está a un dedo de los tejados. Te quedan minutos, no más."}
+  }
+}
