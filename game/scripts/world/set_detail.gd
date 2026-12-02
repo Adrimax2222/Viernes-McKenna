@@ -57,3 +57,29 @@ static func clear(root: Node) -> void:
 		if m.mesh:
 			for s in m.mesh.get_surface_count():
 				m.set_surface_override_material(s, null)
+
+
+## Carteles y ventanas iluminadas: más energía en lo emisivo (con el halo PS2
+## "sangran" luz como en los juegos de la época). Devuelve los materiales de los
+## carteles de colores (saturados), para que la escena pueda hacerlos parpadear.
+static func boost_emissive(root: Node, k := 1.7) -> Array:
+	var done := {}
+	var signs: Array = []
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null:
+			continue
+		for s in m.mesh.get_surface_count():
+			var mat := m.get_active_material(s) as StandardMaterial3D
+			if mat == null or not mat.emission_enabled:
+				continue
+			var id := mat.get_instance_id()
+			if not done.has(id):
+				var n := mat.duplicate() as StandardMaterial3D
+				n.emission_energy_multiplier = mat.emission_energy_multiplier * k
+				done[id] = n
+				var c := mat.albedo_color * mat.emission
+				if c.s > 0.55 and c.v > 0.4:
+					signs.append(n)
+			m.set_surface_override_material(s, done[id])
+	return signs

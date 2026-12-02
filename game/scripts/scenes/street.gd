@@ -19,6 +19,8 @@ var explorer: Explorer
 var meet: Person
 var talker := ""
 var _last_cut := ""
+var neon: Array = []      # carteles de neón (estilo PS2): uno parpadea de vez en cuando
+var _neon_e := {}
 var seen := {}
 var leaving := false
 var auto := {}
@@ -89,6 +91,8 @@ func build() -> void:
 	if not has_node("Props/Moon"):
 		moon.position = Vector3(-8, 75, -115)
 	moon_mat = moon.material_override as ShaderMaterial
+	if GameState.ps2_style:
+		neon = SetDetail.boost_emissive(st)
 	fx = StreetFX.new()
 	add_child(fx)
 	fx.setup(st, env, lvl.get("trees", []))
@@ -407,8 +411,21 @@ func _eye_close() -> void:
 # ---------------------------------------------------------------------------
 # Bucle
 # ---------------------------------------------------------------------------
+## Neón viejo: el primer cartel parpadea a ratos, los demás zumban un poco
+func _flicker() -> void:
+	for i in neon.size():
+		var m: StandardMaterial3D = neon[i]
+		if not _neon_e.has(m):
+			_neon_e[m] = m.emission_energy_multiplier
+		var k := 1.0 + sin(t * 31.0 + i) * 0.03
+		if i == 0 and fmod(t, 7.0) > 6.2:
+			k = 0.15 if sin(t * 47.0) > 0.0 else 1.0
+		m.emission_energy_multiplier = _neon_e[m] * k
+
+
 func _process(dt: float) -> void:
 	t += dt
+	_flicker()
 	if adri == null:
 		return
 	var p := adri.position
