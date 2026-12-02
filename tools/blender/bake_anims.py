@@ -9,6 +9,9 @@ Se usa desde make_character.py: bake_library(rig, ual_path, nombres)
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 
+import os
+LOCAL_COPY = os.environ.get("VMK_LEG_LOCAL", "0") == "1"   # probado: peor (piernas abiertas)
+
 DEFAULT = {
     "Idle_Loop": "idle", "Idle_Talking_Loop": "talk", "Walk_Loop": "walk", "Jog_Fwd_Loop": "run",
     "Walk_Formal_Loop": "walk_formal", "Sitting_Idle_Loop": "sit", "Sitting_Talking_Loop": "sit_talk",
@@ -99,10 +102,15 @@ def bake_library(tgt_arm, ual_path, names=None):
                     base = rest_local
                 if name in want:
                     q = base.inverted() @ want[name]
+                    if LOCAL_COPY and any(name.startswith(p) for p in ("thigh", "calf", "foot", "ball")):
+                        # piernas: mismo convenio de ejes (tipo Unreal) en los dos esqueletos
+                        sp = src_arm.pose.bones[mapped[name]]
+                        sp_q = sp.rotation_quaternion if sp.rotation_mode == "QUATERNION" else sp.rotation_euler.to_quaternion()
+                        q = sp_q.copy()
                     pb.rotation_mode = "QUATERNION"
                     pb.rotation_quaternion = q
                     pb.keyframe_insert("rotation_quaternion", frame=fr - f0)
-                    posed[name] = want[name]
+                    posed[name] = base @ q
                 else:
                     posed[name] = base @ pb.rotation_quaternion
             # cadera: posición

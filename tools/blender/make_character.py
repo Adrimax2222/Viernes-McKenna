@@ -73,7 +73,7 @@ CHARACTERS = {
     "dalmau": {
         "phenotype": {"gender": 1.0, "age": age(42), "muscle": 0.4, "weight": 0.25, "height": 0.92, "proportions": 0.7, "race": CAUC},
         "skin": "middleage_caucasian_male/middleage_caucasian_male.mhmat", "eyes": "brown",
-        "hair": "bob01/bob01.mhclo", "hair_tint": (0.0, 0.0, 0.08),
+        "hair": "short03/short03.mhclo", "hair_tint": (0.0, 0.0, 0.07),
         "eyebrows": "eyebrow006/eyebrow006.mhclo",
         "clothes": ["male_elegantsuit01/male_elegantsuit01.mhclo", "shoes03/shoes03.mhclo"],
         "tint": {},

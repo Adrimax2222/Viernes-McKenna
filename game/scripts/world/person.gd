@@ -63,7 +63,7 @@ func _ready() -> void:
 	if hips == null:
 		if id == "":
 			id = String(name).to_lower()
-		if ResourceLoader.exists(HD_PATH % id):
+		if not force_legacy and ResourceLoader.exists(HD_PATH % id):
 			_setup_hd()
 			return
 		var model := get_node_or_null("Model")
@@ -79,6 +79,7 @@ func _ready() -> void:
 # se ignora (de eso se encargan ahora las animaciones).
 # ---------------------------------------------------------------------------
 const HD_PATH := "res://assets/characters/%s.glb"
+static var force_legacy := false   # pruebas: usar los modelos antiguos
 var hd := false
 var hd_model: Node3D
 var skel: Skeleton3D
